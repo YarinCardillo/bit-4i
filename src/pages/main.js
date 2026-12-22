@@ -106,7 +106,17 @@ const tvCodePage = () => login(postingForm({ action: '/tv' }, [
   bigField(text('tvCodeLabel'), { name: 'code', class: 'login-input tv-code-input', placeholder: 'XXXX-XXXX', maxlength: '16', required: true, autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false' }),
   data.hasError ? error(text('tvCodeWrong')) : null], text('signIn')));
 
-const DEAD_ENDS = new Set(['invalid', 'pageNotFound']);
+/** The owner of an address somebody typed says whether that account is theirs. */
+function addressPage() {
+  const answerWith = (value) => h('input', { type: 'hidden', name: 'answer', value });
+  return login(h('div', { class: 'login-block' }, h('h1', { class: 'login-question' }, text('addressTitle')),
+    h('p', { class: 'login-hint' }, `${text('addressName')}: `, h('strong', {}, data.name)),
+    h('p', { class: 'login-hint' }, 'Email: ', h('strong', {}, data.email)),
+    actions(...['Yes', 'No'].map((value) => h('form', { method: 'post', action: data.action }, answerWith(value.toLowerCase()),
+      h('button', { class: value === 'Yes' ? 'btn is-primary' : 'btn', type: 'submit' }, text(`address${value}`)))))));
+}
+
+const DEAD_ENDS = new Set(['invalid', 'pageNotFound', 'addressConfirmed', 'addressReleased']);
 
 const PAGES = {
   invite: () => login(postingForm({ action: data.action }, data.isRenewal ? welcomeBack() : [
@@ -114,12 +124,13 @@ const PAGES = {
     data.errorKey ? error(text(data.errorKey)) : null,
     bigField(text('inviteName'), { name: 'name', value: data.name ?? '', placeholder: 'Mara Rossi', maxlength: '24', required: true, autocomplete: 'nickname' }),
     data.isNamePublic ? h('p', { class: 'login-hint' }, text('invitePublicName')) : null,
-    data.askEmail ? [emailField(text('requestEmail'), data.email ?? ''), h('p', { class: 'login-hint' }, text('inviteEmailHint'))] : null],
+    data.askEmail ? [emailField(text('requestEmail'), data.email ?? ''), h('input', { type: 'hidden', name: 'lang', value: LANGUAGE }), h('p', { class: 'login-hint' }, text(data.hasMail ? 'inviteEmailHint' : 'inviteEmailNoMailHint'))] : null],
   text(data.isRenewal ? 'signIn' : 'inviteJoin'))),
   // A dead end names its way on: the map, whose gate holds the request for access when the human has no session.
   message: () => login(h('div', { class: 'login-block' }, title(text('officeName')), h('p', { class: 'login-question' }, text(data.key)),
     DEAD_ENDS.has(data.key) ? actions(h('a', { class: 'btn is-primary', href: '/' }, text('goToMap'), arrow())) : null)),
   gate: gatePage,
+  address: addressPage,
   tvCode: tvCodePage,
   email: () => login(postingForm({ action: '/login' }, [title(text('officeName')), emailField(say('email'), '')], say('send'))),
   consent: () => login(postingForm(data.action ? { action: data.action } : {}, [

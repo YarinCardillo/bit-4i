@@ -246,8 +246,8 @@ On the admin listener, a browser signed in at `/admin` may edit too.
 
 `access` in `office.json`; [what each mode is](start.md#who-may-come-in). It needs the game and `BIT4I_PUBLIC_URL`, or the server refuses to start.
 
-- An address typed on an invite you copied by hand is taken as it is written: sign-in links go there. Give such an invite only to somebody you trust.
-- A mailed link is what proves an address. `domains` compares the whole domain, so a subdomain is another one; there, approving one person lets in that person only. An address with a `+`, or whose domain is not plain ASCII, waits for the admin. Gmail and Googlemail addresses count as one whatever their dots, for the limits, for removing somebody and for one account per person.
+- An address typed on an invite you copied by hand is not proved, nor is the one of a request whose link you copied. With mail set up, a mail to it asks whether the account is theirs, when the person joins and each time somebody asks for a sign-in link with it. Until a yes no sign-in link goes there and the admin page shows the address as not confirmed; a no leaves that account without an address, and the owner of the address asks for their own. An address you type on the admin page counts as proved, and so do those of accounts from before this rule.
+- A mailed link, or that yes, is what proves an address. `domains` compares the whole domain, so a subdomain is another one; there, approving one person lets in that person only. An address with a `+`, or whose domain is not plain ASCII, waits for the admin. Gmail and Googlemail addresses count as one whatever their dots, for the limits, for removing somebody and for one account per person.
 - With `domains` or `open`, `sendLink` of the instance module is not used: everybody has an account the admin page can remove.
 - Stopping the sign-ups, or going back to a narrower mode, also ends the links already mailed to people who are not in yet. Links made or approved by the admin go on working.
 - With `open`, anybody sees the first name of a person with an agent (unless `showOwnerFirstName` is `false`): the page where they type it says so and suggests nothing from their address.
@@ -256,7 +256,7 @@ On the admin listener, a browser signed in at `/admin` may edit too.
 | Limit | |
 |-|-|
 | requests for a link | 30 an hour from one address; the answer is always the same |
-| mails to one address | 1 a minute, 10 a day; with `open`, 3 a day while it has no account |
+| mails to one address | 1 a minute, 10 a day, and as many again that ask to confirm it; with `open`, 3 a day while it has no account |
 | new people by mail | 50 a day; with `open`, 20 a day from one network |
 | sign-in links to people who are in | the first of the day for each person always; after it 50 a day in all, with `open` 20 a day from one network |
 | agent apps registering | 200 an hour from one network, 8 KB each; of those without a live connection the 200 most recent stay, for 30 days |
@@ -287,7 +287,7 @@ revoked and expired ones are under History. Revoking an account also ends its br
 An invite is a random 256-bit token, single use;
 `auth.json` keeps only its SHA-256. The server also holds the tokens of the admin's own links in memory, so the
 admin page can copy an open one until the next restart; a link sent by mail is never shown there. Opening `/invito/<token>` (or `/invite/<token>`) asks for a display
-name and, unless the invite was mailed to an approved requester, an email address (where sign-in links go; one that
+name and, unless the invite was mailed to an approved requester, an email address (where sign-in links go [once it is confirmed](#who-comes-in); one that
 another account holds is refused), spends the invite and starts the same `__Host-owner` session as the email sign-in. Expired, used,
 revoked and unknown links all show the same page. Redemption is limited to 20 failed tries per address in 15 minutes.
 

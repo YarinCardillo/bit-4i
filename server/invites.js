@@ -28,6 +28,9 @@ const codeKey = typed => String(typed).toUpperCase().replace(/[^A-Z0-9]/g, '');
  * isListed(email), when the office lets people in by address (access "domains" or "open"), says who comes in without the
  * admin; it replaces the rule of the approved companies. What it let in but is not an account yet follows it: a link
  * already sent stops working when the admin stops new sign-ups or the office is closed again.
+ * An address typed on an invite, or on a request whose link was copied by hand, is not proved (emailUnproved): no sign-in link
+ * goes there until its owner says, from a link mailed to it (an invite with proves: the address), that the account is theirs.
+ * Accounts from before that have no mark and count as proved.
  */
 export function createInviteBook(now, isListed = /** @type {((email: string) => boolean) | undefined} */ (undefined)) {
   let isStopped = false;
@@ -40,19 +43,29 @@ export function createInviteBook(now, isListed = /** @type {((email: string) => 
     return active.find(account => account.email === email) ?? active.find(account => isSame(account.email, email));
   }
   const requestsOf = email => [...requests.values()].filter(request => isSame(request.email, email));
-  // A renewal link follows its account: once the account is revoked the link is revoked too.
-  const isRenewable = invite => !invite.renews || accounts.has(invite.renews) && !accounts.get(invite.renews).revoked;
+  // A renewal link follows its account: once the account is revoked the link is revoked too. A confirm link also ends with its question.
+  function isRenewable({ renews, proves }) {
+    if (!renews) return true;
+    const account = accounts.get(renews);
+    return !!account && !account.revoked && (!proves || account.email === proves && !!account.emailUnproved);
+  }
   const stateOf = invite => invite.revoked ? 'revoked' : invite.usedAt ? 'used' : !isRenewable(invite) ? 'revoked' : invite.expiresAt <= now() ? 'expired' : 'open';
   const byId = id => [...invites.values()].find(invite => invite.id === id);
+  function writeEmail(account, email, isUnproved) {
+    delete account.email;
+    delete account.emailUnproved;
+    if (email) account.email = email;
+    if (isUnproved) account.emailUnproved = true;
+  }
   /** An address signs in to one account: giving it to this one takes it from the others. Returns the undo. */
-  function setEmail(account, email) {
-    const changed = [...accounts.values()].filter(other => other === account || isSame(other.email, email)).map(other => [other, other.email]);
+  function setEmail(account, email, isUnproved = false) {
+    const changed = [...accounts.values()].filter(other => other === account || isSame(other.email, email)).map(other => [other, other.email, other.emailUnproved]);
     const { pastEmails } = account, replaced = account.email;
-    for (const [other] of changed) delete other.email;
-    account.email = email;
+    for (const [other] of changed) writeEmail(other);
+    writeEmail(account, email, isUnproved);
     if (replaced && replaced !== email) account.pastEmails = [...pastEmails ?? [], replaced];
     return () => {
-      for (const [other, previous] of changed) if (previous) other.email = previous; else delete other.email;
+      for (const [other, previous, wasUnproved] of changed) writeEmail(other, previous, wasUnproved);
       if (pastEmails) account.pastEmails = pastEmails; else delete account.pastEmails;
     };
   }
@@ -95,10 +108,11 @@ export function createInviteBook(now, isListed = /** @type {((email: string) => 
     forName: accounts.get(invite.renews)?.name, token: stateOf(invite) === 'open' ? tokens.get(invite.hash) : undefined, code: stateOf(invite) === 'open' ? codes.get(invite.hash) : undefined });
   return {
     create,
-    createSignIn(days, accountId) {
+    /** proves is the address a confirm link asks about: it signs nobody in. */
+    createSignIn(days, accountId, proves) {
       for (const [hash, invite] of invites) if (invite.signIn && invite.expiresAt <= now()) invites.delete(hash);
       const made = create(days, accountId);
-      invites.get(hashOf(made.token)).signIn = true;
+      Object.assign(invites.get(hashOf(made.token)), { signIn: true, ...(proves && { proves }) });
       return made;
     },
     isWelcome,
@@ -119,10 +133,24 @@ export function createInviteBook(now, isListed = /** @type {((email: string) => 
       } };
     },
     setEmail,
-    /** A link sent by mail is the recipient's alone: the admin page cannot copy it. */
-    forgetToken(id) {
+    /** The owner of an unproved address says the account is not theirs: it stays without one. Returns the undo. */
+    releaseEmail(account) {
+      const { email } = account;
+      writeEmail(account);
+      return () => writeEmail(account, email, true);
+    },
+    /** An invite for an approved request: until its link is known to have gone by mail, the admin may have copied it. */
+    createApproved(email) {
+      const made = create(DEFAULT_INVITE_DAYS, undefined, false, email);
+      invites.get(hashOf(made.token)).byHand = true;
+      return made;
+    },
+    /** A link sent by mail is the recipient's alone: the admin page cannot copy it, and it proves the address. */
+    markMailed(id) {
       const invite = byId(id);
-      if (invite) tokens.delete(invite.hash);
+      if (!invite) return;
+      tokens.delete(invite.hash);
+      delete invite.byHand;
     },
     accountByEmail,
     open(token) {
@@ -143,7 +171,9 @@ export function createInviteBook(now, isListed = /** @type {((email: string) => 
       invite.usedAt = now();
       invite.accountId = account.agentId;
       accounts.set(account.agentId, account);
-      if (email) setEmail(account, email);
+      const isUnproved = !!invite.byHand || !invite.email, holder = email && accountByEmail(email);
+      // An address nobody proved is never taken from an account that has it for sure.
+      if (email && (!isUnproved || !holder || holder.emailUnproved)) setEmail(account, email, isUnproved);
       if (invite.signIn) for (const [hash, other] of invites) if (other.signIn && other.renews === invite.renews) invites.delete(hash);
     },
     discard(id) {

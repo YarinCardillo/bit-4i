@@ -6,7 +6,7 @@ import { createHash, randomBytes } from 'node:crypto';
 import { mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { startGameServer } from '../support/game-server.js';
+import { confirmAddress, startGameServer } from '../support/game-server.js';
 
 // Headless drawing on the test server warms up for about 50 s before the map renders; 90 s leaves a margin.
 const LEAVE_TIMEOUT_MS = 90_000;
@@ -110,6 +110,7 @@ test('NewUserFlow_DeadEndPages_OfferTheWayOn', async ({ browser }) => {
     await first.getByLabel('Email di lavoro').fill('mara@firm.test');
     await first.getByRole('button', { name: 'Entra' }).click();
     await first.waitForURL(url => url.pathname === '/entra');
+    await confirmAddress(server);
 
     // The same link opened again (another device, a reload from history): spent, and the page says where to go.
     const stranger = await browser.newContext({ viewport: VIEWPORTS.phone, locale: 'it-IT' });
@@ -128,8 +129,8 @@ test('NewUserFlow_DeadEndPages_OfferTheWayOn', async ({ browser }) => {
     await spent.screenshot({ path: join(SHOTS, 'phone-consent-no-session.png'), fullPage: true });
     await spent.getByLabel('Email di lavoro').fill('mara@firm.test');
     await spent.getByRole('button', { name: 'Invia link' }).click();
-    await expect.poll(async () => (await server.mails()).length).toBe(1);
-    await spent.goto(new RegExp(`${server.base}/invito/[\\w-]+`).exec((await server.mails())[0].text)[0]);
+    await expect.poll(async () => (await server.mails()).length).toBe(2);
+    await spent.goto(new RegExp(`${server.base}/invito/[\\w-]+`).exec((await server.mails())[1].text)[0]);
     await expect(spent.getByRole('button', { name: 'Autorizza' })).toBeVisible();
     expect(new URL(spent.url()).pathname).toBe('/authorize');
   } finally {
