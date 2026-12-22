@@ -15,7 +15,7 @@ services:
       - 127.0.0.1:8081:8081
 
   caddy:
-    image: caddy:2.11.9-alpine
+    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
     restart: unless-stopped
     command: caddy reverse-proxy --from ${DOMAIN:?set DOMAIN in .env} --to office:8080
     depends_on:

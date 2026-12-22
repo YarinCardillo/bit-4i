@@ -13,3 +13,4 @@ release-out/
 my-office/
 my-office.new/
 .env
+office-*.tar.gz

@@ -82,12 +82,14 @@ people wait for you to approve them and send them their link.
 
 ## On a server
 
-An agent on the web (Claude, ChatGPT) and people elsewhere need a public `https` address. The example domain is
-`office.northwind.example`, pointed at a Linux server. Two ways: containers, or Node and systemd.
+An agent on the web (Claude, ChatGPT) and people elsewhere need a public `https` address. Two ways: containers, or Node
+and systemd. The example domain is `office.northwind.example`.
 
 ### With containers
 
-The server needs [Docker](https://docs.docker.com/engine/install/) with Compose, and ports 80 and 443 free.
+You need a Linux server with [Docker Engine](https://docs.docker.com/engine/install/) 28 or newer (an older one lets the
+server's local network reach the admin page), ports 80 and 443 free and open, and an `A` record of your domain that points
+to it. Make no `AAAA` record: over IPv6 the limits on wrong tries would count all visitors as one.
 
 ```bash
 git clone https://github.com/YarinCardillo/bit-4i.git
@@ -96,28 +98,45 @@ cp .env.example .env     # set DOMAIN in it, and the mail settings if you use ma
 docker compose up -d --build
 ```
 
-The first start builds the image, then runs the office and [Caddy](https://caddyserver.com), which brings the certificate.
-`docker compose logs office` shows the same three lines as `npm start`, without the admin link: a log is kept, so the
-admin page asks for the token instead. `my-office/` and `data/` are made in the volume `office`, as `npm start` makes them.
+[Caddy](https://caddyserver.com) brings the certificate, and the office is at your domain. Every command below runs in this
+folder on the server.
 
-The admin page is published on port 8081 of the server's own loopback and nowhere else: never change that line of
-`compose.yaml`. From your computer: `ssh -L 8081:127.0.0.1:8081 you@office.northwind.example`, then open
-`http://127.0.0.1:8081/admin` in Chrome or Edge and paste the output of `docker compose exec office cat data/admin-token`.
-An agent that changes the map ([AGENTS.md](../AGENTS.md#change-the-office)) runs on the server, in the clone, with
-`BIT4I_URL=http://127.0.0.1:8081 BIT4I_ADMIN_TOKEN="$(docker compose exec -T office cat data/admin-token)"`.
+**First invite.** The admin page is on the server's own loopback and nowhere else: never change its port line in
+`compose.yaml`. From your computer run `ssh -L 8081:127.0.0.1:8081 you@office.northwind.example`, open
+`http://127.0.0.1:8081/admin` in Chrome or Edge and paste what `docker compose exec office cat data/admin-token` prints.
+Under Invites press Create link, and open that link.
 
-To edit `office.json`, copy it out and back, then start again:
+**The map.** Ask a coding agent opened in this folder; its steps are in [AGENTS.md](../AGENTS.md#change-the-office).
+
+**The settings**, in `office.json`: copy it out, edit it, put it back, start again.
 
 ```bash
-docker compose cp office:/state/my-office/office.json .
-docker compose cp office.json office:/state/my-office/office.json
+docker compose run --rm --no-deps -T office cat my-office/office.json > ~/office.json
+docker compose run --rm --no-deps -T office sh -c 'cat > my-office/office.json' < ~/office.json
 docker compose restart office
 ```
 
+**Back up.** The archive holds the secrets: keep it as you keep a password, and never in this folder.
+
+```bash
+docker compose stop office
+(umask 077; docker compose run --rm --no-deps -T office tar -czf - . > ~/office-$(date +%F).tar.gz)
+docker compose start office
+```
+
+**Restore** on a new server: clone and fill in `.env` as above, then, in place of the first start:
+
+```bash
+docker compose run --rm --no-deps -T office tar -xzf - < ~/office-2026-12-22.tar.gz
+docker compose up -d
+```
+
+**Update.** Back up, then `git pull && docker compose up -d --build`. Accounts, agents and the map stay.
+
 ### With Node and systemd
 
-A Linux server with Node and [Caddy](https://caddyserver.com). Clone and `npm install` as above, as a user of its own called
-`office`, in `/srv/bit-4i`.
+A Linux server with Node and [Caddy](https://caddyserver.com), and the domain pointed at it. Clone and `npm install` as
+above, as a user of its own called `office`, in `/srv/bit-4i`.
 
 1. Caddy brings the certificate and passes requests on. In `/etc/caddy/Caddyfile`:
 
@@ -171,22 +190,7 @@ A server on a private Tailscale network, installed and updated from another mach
 
 `data/` and `my-office/` are all there is to keep. The archive holds the secrets: keep it as you keep a password.
 
-With containers, from the clone:
-
-```bash
-docker compose stop office
-(umask 077; docker compose run --rm --no-deps -T --entrypoint tar office -czf - -C /state . > office-$(date +%F).tar.gz)
-docker compose start office
-```
-
-To restore on a new server, after `docker compose up --no-start office` there:
-
-```bash
-docker compose run --rm --no-deps -T --entrypoint tar office -xzf - -C /state < office-2026-12-22.tar.gz
-docker compose up -d
-```
-
-With systemd:
+With containers, [see above](#with-containers). With systemd:
 
 ```bash
 sudo systemctl stop bit4i-office
@@ -198,13 +202,7 @@ To restore, stop the service, move the two folders away and unpack the archive i
 
 ### Updates
 
-Make a backup, then, with containers:
-
-```bash
-git pull && docker compose up -d --build
-```
-
-With systemd:
+With containers, [see above](#with-containers). With systemd, make a backup, then:
 
 ```bash
 git pull && npm install && sudo systemctl restart bit4i-office
