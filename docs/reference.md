@@ -251,7 +251,7 @@ On the admin listener, a browser signed in at `/admin` may edit too.
 - With `domains` or `open`, `sendLink` of the instance module is not used: everybody has an account the admin page can remove.
 - Stopping the sign-ups, or going back to a narrower mode, also ends the links already mailed to people who are not in yet. Links made or approved by the admin go on working.
 - With `open`, anybody sees the first name of a person with an agent (unless `showOwnerFirstName` is `false`): the page where they type it says so and suggests nothing from their address.
-- A person removed or refused gets no link by themselves again at that address, and the links made for it before stop working.
+- A person removed or refused gets no link by themselves again at that address, and the links made for it before stop working. When nobody had confirmed the address of a removed account, whoever asks with it is a new request for the admin, also if one was approved before.
 
 | Limit | |
 |-|-|

@@ -841,3 +841,65 @@ test('ApprovedLinkCopiedByHand_ForAnAddressProvedMeanwhile_DoesNotTakeIt', async
   assert.deepEqual((await h.accounts()).map(({ name, email }) => [name, email]), [['Somebody Else', undefined], ['Nadia Conti', CLAIMED]]);
   assert.deepEqual(await h.open((await h.ask(CLAIMED)).link), { status: 303, agentId: owner });
 });
+
+for (const mode of ['invite', 'open', 'domains']) {
+  test(`RemovedAccount_ThatHeldAnUnprovedAddress_LeavesItsOwnerARequestTheAdminSees_${mode}`, async t => {
+    const h = await handOffice(t, mode === 'invite' ? {} : { access: { mode } });
+    if (mode === 'domains') h.instance.allowedDomains = ['firm.test'];
+    const requests = async () => JSON.parse(await h.dashboard(h.cookie)).requests;
+    if (mode === 'invite') {
+      await h.request(CLAIMED);
+      await h.adminPost(`/admin/requests/${(await requests())[0].id}/approve`, h.cookie);
+    } else assert.equal((await h.ask(CLAIMED)).kind, 'welcome');
+    const [{ link: earlier }] = h.sent;
+    const other = await h.byHand(CLAIMED, 'Somebody Else');
+    await h.adminPost(`/admin/accounts/${other}/revoke`, h.cookie);
+    // The removed person may be the owner of the address, so nothing lets them in before the admin has decided.
+    assert.equal((await h.open(earlier)).status, 404, 'a link mailed before is over');
+    const mails = h.sent.length;
+    for (let i = 0; i < 2; i++) await h.ask(CLAIMED);
+    assert.equal(h.sent.length, mails, 'nobody comes back by themselves');
+    const asked = await requests();
+    assert.deepEqual(asked.map(request => request.email), [CLAIMED], 'the admin sees one request');
+    await h.adminPost(`/admin/requests/${asked[0].id}/approve`, h.cookie);
+    assert.notEqual(await h.join(h.sent.at(-1).link, { name: 'Nadia Conti' }), other);
+    assert.equal((await h.ask(CLAIMED)).kind, 'signIn');
+  });
+}
+
+test('RemovedAccount_WhoseUnprovedAddressTheAdminHadReplaced_LeavesItsOwnerARequestToo', async t => {
+  const store = createAuthMemoryStore();
+  const before = await handOffice(t, { store });
+  await before.request(CLAIMED);
+  await before.adminPost(`/admin/requests/${idOf(await before.dashboard(before.cookie))}/approve`, before.cookie);
+  const other = await before.byHand(CLAIMED, 'Somebody Else');
+  await before.adminPost(`/admin/accounts/${other}/email`, before.cookie, { email: 'else@firm.test' });
+  await before.adminPost(`/admin/accounts/${other}/revoke`, before.cookie);
+  const h = await handOffice(t, { store });
+  await h.ask(CLAIMED);
+  assert.deepEqual(JSON.parse(await h.dashboard(h.cookie)).requests.map(request => request.email), [CLAIMED]);
+  assert.equal(h.sent.length, 0);
+});
+
+test('RemovedAccount_ThatHeldAnUnprovedAddress_ARefusedOwnerStaysRefused', async t => {
+  const h = await handOffice(t);
+  const other = await h.byHand(CLAIMED, 'Somebody Else');
+  await h.adminPost(`/admin/accounts/${other}/revoke`, h.cookie);
+  await h.ask(CLAIMED);
+  await h.adminPost(`/admin/requests/${idOf(await h.dashboard(h.cookie))}/reject`, h.cookie);
+  await h.ask(CLAIMED);
+  assert.equal(pending(await h.dashboard(h.cookie)), 0);
+});
+
+for (const mode of ['open', 'domains']) {
+  test(`RemovedPerson_WhoHadProvedTheirAddress_DoesNotComeBackByThemselves_${mode}`, async t => {
+    const h = await handOffice(t, { access: { mode } });
+    if (mode === 'domains') h.instance.allowedDomains = ['firm.test'];
+    const agentId = await h.byHand(CLAIMED);
+    await h.answer(h.sent[0].link, 'yes');
+    await h.adminPost(`/admin/accounts/${agentId}/revoke`, h.cookie);
+    await h.ask(CLAIMED);
+    assert.equal(h.sent.length, 1);
+    assert.equal(pending(await h.dashboard(h.cookie)), 1, 'the admin decides');
+  });
+}

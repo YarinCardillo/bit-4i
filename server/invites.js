@@ -60,19 +60,26 @@ export function createInviteBook(now, isListed = /** @type {((email: string) => 
   /** An address signs in to one account: giving it to this one takes it from the others. Returns the undo. */
   function setEmail(account, email, isUnproved = false) {
     const changed = [...accounts.values()].filter(other => other === account || isSame(other.email, email)).map(other => [other, other.email, other.emailUnproved]);
-    const { pastEmails } = account, replaced = account.email;
+    const { pastEmails, pastUnproved, emailUnproved: wasUnproved } = account, replaced = account.email;
     for (const [other] of changed) writeEmail(other);
     writeEmail(account, email, isUnproved);
-    if (replaced && replaced !== email) account.pastEmails = [...pastEmails ?? [], replaced];
+    if (replaced && replaced !== email) {
+      account.pastEmails = [...pastEmails ?? [], replaced];
+      if (wasUnproved) account.pastUnproved = [...pastUnproved ?? [], replaced];
+    }
     return () => {
       for (const [other, previous, wasUnproved] of changed) writeEmail(other, previous, wasUnproved);
       if (pastEmails) account.pastEmails = pastEmails; else delete account.pastEmails;
+      if (pastUnproved) account.pastUnproved = pastUnproved; else delete account.pastUnproved;
     };
   }
   /** The admin sent this person away: their account, under this address or a later one, or the invite they never opened. */
   const isRevoked = email => !accountByEmail(email)
     && ([...accounts.values()].some(account => account.revoked && [account.email, ...account.pastEmails ?? []].some(address => isSame(address, email)))
       || [...invites.values()].some(invite => invite.revoked && isSame(invite.email, email)));
+  /** A removed account had this address and nobody had proved it: it may be somebody else's, so its owner may ask the admin again. */
+  const isRemovedUnproved = email => isRevoked(email) && [...accounts.values()].some(account => account.revoked
+    && (account.emailUnproved && isSame(account.email, email) || account.pastUnproved?.some(address => isSame(address, email))));
   /**
    * Whether an address may have a link without asking the admin again: it was let in before, or the admin approved somebody of the same company.
    * Only the admin's own approvals open a company, so revoking those people closes it.
@@ -205,10 +212,11 @@ export function createInviteBook(now, isListed = /** @type {((email: string) => 
     isStopped: () => isStopped,
     /** Stop or allow the sign-ups that need no admin. */
     setStopped(value) { isStopped = value; },
-    /** Store an access request (status pending); false when the address already has one, unless only the list had let it in. */
+    /** Store an access request (status pending); false when the address already has one that still counts. */
     addRequest(email, lang) {
       const known = requestsOf(email);
-      if (known.some(request => request.status !== 'listed')) return false;
+      const isOver = ({ status }) => status === 'listed' || (status === 'approved' || status === 'welcome') && isRemovedUnproved(email);
+      if (!known.every(isOver)) return false;
       for (const { id } of known) requests.delete(id);
       const id = randomBytes(ID_LENGTH / 2).toString('hex');
       requests.set(id, { id, email, lang, createdAt: now(), status: 'pending' });

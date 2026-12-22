@@ -22,11 +22,15 @@ const bigField = (label, attributes) => [
   h('input', { class: 'login-input', id: `login-${attributes.name}`, ...attributes })];
 const emailField = (label, value) => bigField(label, { type: 'email', name: 'email', value, placeholder: text('emailPlaceholder'), maxlength: '254', required: true, autocomplete: 'email', spellcheck: 'false' });
 const sendButton = (label) => h('button', { class: 'btn is-primary', type: 'submit' }, label, arrow());
-/** A form the browser posts itself: the button waits, so one press is one request. */
+/** For forms the browser posts itself: from the submit on the buttons wait, so one press is one request. */
+function onePress(...buttons) {
+  const setDisabled = (isDisabled) => () => { for (const button of buttons) button.disabled = isDisabled; };
+  addEventListener('pageshow', setDisabled(false));
+  return setDisabled(true);
+}
 function postingForm(attributes, fields, label) {
   const button = sendButton(label);
-  addEventListener('pageshow', () => { button.disabled = false; });
-  return h('form', { class: 'login-block', method: 'post', ...attributes, onSubmit: () => { button.disabled = true; } }, fields, actions(button));
+  return h('form', { class: 'login-block', method: 'post', ...attributes, onSubmit: onePress(button) }, fields, actions(button));
 }
 
 /** The request for a link: posted from the page, so the answer replaces the form where it stands. */
@@ -108,12 +112,13 @@ const tvCodePage = () => login(postingForm({ action: '/tv' }, [
 
 /** The owner of an address somebody typed says whether that account is theirs. */
 function addressPage() {
-  const answerWith = (value) => h('input', { type: 'hidden', name: 'answer', value });
+  const answers = ['yes', 'no'];
+  const buttons = answers.map((value) => h('button', { class: value === 'yes' ? 'btn is-primary' : 'btn', type: 'submit' }, text(value === 'yes' ? 'addressYes' : 'addressNo')));
+  const onSubmit = onePress(...buttons);
   return login(h('div', { class: 'login-block' }, h('h1', { class: 'login-question' }, text('addressTitle')),
     h('p', { class: 'login-hint' }, `${text('addressName')}: `, h('strong', {}, data.name)),
     h('p', { class: 'login-hint' }, 'Email: ', h('strong', {}, data.email)),
-    actions(...['Yes', 'No'].map((value) => h('form', { method: 'post', action: data.action }, answerWith(value.toLowerCase()),
-      h('button', { class: value === 'Yes' ? 'btn is-primary' : 'btn', type: 'submit' }, text(`address${value}`)))))));
+    actions(...answers.map((value, i) => h('form', { method: 'post', action: data.action, onSubmit }, h('input', { type: 'hidden', name: 'answer', value }), buttons[i])))));
 }
 
 const DEAD_ENDS = new Set(['invalid', 'pageNotFound', 'addressConfirmed', 'addressReleased']);
