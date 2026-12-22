@@ -56,7 +56,7 @@ const HOST = process.env.BIT4I_HOST ?? '127.0.0.1';
 const DATA_DIR = process.env.BIT4I_DATA ?? join(ROOT, 'data');
 const DIST = process.env.BIT4I_DIST ?? join(ROOT, 'dist');
 const joinShell = loadShell(DIST, 'join.html');
-const ORGANIC_MODEL = /^\/models\/(?:organico|creature|office)\/[a-z0-9_-]+\.glb$/;
+const ORGANIC_MODEL = /^\/models\/(?:organico|office)\/[a-z0-9_-]+\.glb$/;
 const BUILD_ASSET = /^\/assets\/[\w-]+-[\w-]{8}\.(js|css|woff2?)$/;
 // TV mode's prerendered office (scripts/render-tv-office.mjs): the manifest, and pictures named by its id in the query.
 const TV_OFFICE_FILE = /^\/tv-office\/(manifest\.json|[0-9]+[wo]?\/[0-9]+-[0-9]+-[0-9]+-(?:colour|unlit|normals|depth)\.png)$/;
