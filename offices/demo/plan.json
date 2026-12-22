@@ -1,0 +1,28 @@
+{
+  "company": "Quillmere Studio",
+  "rooms": [
+    { "name": "Alder room", "kind": "team", "at": [0, 0], "size": [8, 6.5], "desks": 4, "door": { "side": "s", "at": 6.6 } },
+    { "name": "Birch room", "kind": "team", "at": [8, 0], "size": [8, 6.5], "desks": 4, "door": { "side": "s", "at": 1.5 } },
+    { "name": "Cedar room", "kind": "team", "at": [16, 0], "size": [8, 6.5], "desks": 4, "door": { "side": "s", "at": 6.6 } },
+    { "name": "Harbour meeting room", "kind": "meeting", "at": [24, 0], "size": [9, 6.5], "seats": 8, "door": { "side": "s", "at": 1.4 } },
+    { "name": "Phone booths", "kind": "booths", "at": [33, 0], "size": [5, 6.5] },
+    { "name": "Lantern meeting room", "kind": "meeting", "at": [38, 0], "size": [6, 6.5], "seats": 4, "door": { "side": "s", "at": 1.4 } },
+    { "name": "Main corridor", "kind": "corridor", "at": [0, 6.5], "size": [44, 2] },
+    { "name": "Fern office", "kind": "office", "at": [0, 8.5], "size": [5.5, 6.5], "desks": 2, "door": { "side": "n", "at": 4.4 } },
+    { "name": "Gorse office", "kind": "office", "at": [5.5, 8.5], "size": [5.5, 6.5], "desks": 2, "door": { "side": "n", "at": 4.2 } },
+    { "name": "Spine", "kind": "corridor", "at": [11, 8.5], "size": [2, 6.5] },
+    { "name": "Storage", "kind": "storage", "at": [13, 8.5], "size": [3, 6.5], "door": { "side": "n", "at": 1.5 } },
+    { "name": "Toilets", "kind": "toilets", "at": [16, 8.5], "size": [4.5, 6.5], "door": { "side": "n", "at": 1.2 } },
+    { "name": "Kitchen", "kind": "kitchen", "at": [20.5, 8.5], "size": [8, 6.5],
+      "doors": [{ "side": "n", "at": 1.4 }, { "side": "s", "at": 1.4 }] },
+    { "name": "Hazel office", "kind": "office", "at": [28.5, 8.5], "size": [3.5, 6.5], "desks": 1, "door": { "side": "n", "at": 0.9 } },
+    { "name": "Ivy office", "kind": "office", "at": [32, 8.5], "size": [3.5, 6.5], "desks": 1, "door": { "side": "n", "at": 0.9 } },
+    { "name": "Reception", "kind": "reception", "at": [35.5, 8.5], "size": [8.5, 6.5],
+      "doors": [{ "side": "s", "at": 7.4, "entry": true }, { "side": "n", "at": 7 }] },
+    { "name": "Open space", "kind": "open", "at": [0, 15], "size": [14, 9], "desks": 12 },
+    { "name": "Lounge", "kind": "lounge", "at": [0, 24], "size": [14, 5],
+      "doors": [{ "side": "n", "at": 9.6 }, { "side": "e", "at": 4 }] },
+    { "name": "Courtyard", "kind": "courtyard", "at": [14, 15], "size": [23, 14] },
+    { "name": "Terrace", "kind": "terrace", "at": [37, 15], "size": [7, 14] }
+  ]
+}

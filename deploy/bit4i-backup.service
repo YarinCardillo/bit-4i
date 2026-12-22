@@ -1,0 +1,10 @@
+[Unit]
+Description=bit-4i daily state backup
+
+[Service]
+Type=oneshot
+User=bit4i
+Group=bit4i
+Environment=BIT4I_DATA=/var/lib/bit4i
+EnvironmentFile=/etc/bit4i/bit4i.env
+ExecStart=/opt/bit4i/deploy/backup.sh

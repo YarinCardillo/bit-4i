@@ -1,0 +1,14 @@
+node_modules
+dist/
+dist-standalone/
+test-results/
+playwright-report/
+.DS_Store
+dist-ui-kit/
+__pycache__/
+release-out/
+/server/widget/office.json
+/server/widget/office.json.tmp
+/data/
+my-office/
+my-office.new/

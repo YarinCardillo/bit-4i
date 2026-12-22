@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>bit-4i</title>
+<style>__STYLE__</style>
+</head>
+<body>
+<main id="card" aria-busy="true">
+  <div id="stage">
+    <img id="office" __OFFICE__ alt="" hidden>
+    <canvas id="map" role="img"></canvas>
+    <p id="thought" hidden></p>
+    <button id="zoom" type="button" class="chip" hidden></button>
+  </div>
+  <header id="who" hidden>
+    <div><h1 id="name"></h1><p id="status"></p></div>
+    <p id="buzz"></p>
+  </header>
+  <p id="problem" role="alert" hidden></p>
+  <section id="news" hidden aria-labelledby="news-title">
+    <h2 id="news-title"></h2>
+    <ul id="rows"></ul>
+    <p id="more" hidden></p>
+  </section>
+  <button id="drop" type="button" hidden>
+    <span id="prize-box" aria-hidden="true"><canvas id="crate"></canvas><canvas id="prize"></canvas><canvas id="lid"></canvas></span>
+    <span id="drop-words" aria-live="polite"><strong id="drop-title"></strong><span id="drop-note"></span><span id="drop-lore"></span></span>
+  </button>
+  <button id="link" type="button" hidden></button>
+  <p id="address" hidden></p>
+</main>
+<script type="application/json" id="data">__DATA__</script>
+<script>__SCRIPT__</script>
+</body>
+</html>

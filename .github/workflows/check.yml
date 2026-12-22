@@ -1,0 +1,35 @@
+name: check
+
+# Lint, types, the public check, unit tests and build. The browser tests run on the contributor's machine: npm run check.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
+    concurrency:
+      group: check-${{ github.ref }}
+      cancel-in-progress: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: node scripts/publish-check.mjs
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint
+      - run: npm run types
+      - run: node --test --test-concurrency=2 'test/unit/*.test.js' # the runner has 2 cores; Node's default would use 1
+      - run: npm run build

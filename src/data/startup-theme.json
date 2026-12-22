@@ -1,0 +1,51 @@
+{
+  "schedule": {
+    "name": "ritual",
+    "time": "sunset",
+    "role": "shrine",
+    "durationMinutes": 60,
+    "reward": "resolveOfferings"
+  },
+  "rounds": {
+    "common": { "label": { "it": "Pre-seed", "en": "Pre-seed" }, "color": "#a3a3aa" },
+    "rare": { "label": { "it": "Seed", "en": "Seed" }, "color": "#82a9d8" },
+    "epic": { "label": { "it": "Series A", "en": "Series A" }, "color": "#b29bd4" },
+    "legendary": { "label": { "it": "Unicorn", "en": "Unicorn" }, "color": "#e5c07b" }
+  },
+  "titles": {
+    "garage": { "it": "Garage", "en": "Garage" },
+    "preSeed": { "it": "Pre-seed", "en": "Pre-seed" },
+    "seed": { "it": "Seed", "en": "Seed" },
+    "seriesA": { "it": "Series A", "en": "Series A" },
+    "seriesB": { "it": "Series B", "en": "Series B" },
+    "seriesC": { "it": "Series C", "en": "Series C" },
+    "preIpo": { "it": "Pre-IPO", "en": "Pre-IPO" }
+  },
+  "props": {
+    "shrine": { "it": "Santuario dei round", "en": "Funding shrine" },
+    "offering": { "it": "Pitch di carta", "en": "Paper pitch" },
+    "flame": { "it": "Fiamma del round", "en": "Round flame" }
+  },
+  "thoughts": {
+    "work": { "it": "Manca solo una slide.", "en": "One more slide." },
+    "wander": { "it": "Dove ho lasciato il prototipo?", "en": "Where did I leave the prototype?" },
+    "visit": { "it": "Ti faccio vedere la demo.", "en": "Let me show you the demo." },
+    "pause": { "it": "Ci vuole un caffè.", "en": "Time for a coffee." },
+    "offer": { "it": "Speriamo che il pitch prenda fuoco.", "en": "Hope this pitch catches fire." },
+    "chess": { "it": "Quel cavallo guarda dalla parte sbagliata.", "en": "That knight faces the wrong way." },
+    "wear": { "it": "Pronto per il prossimo round.", "en": "Ready for the next round." }
+  },
+  "templates": {
+    "arrival": { "it": "{agent} entra in ufficio.", "en": "{agent} arrives at the office." },
+    "departure": { "it": "{agent} lascia l'ufficio.", "en": "{agent} leaves the office." },
+    "visit": { "it": "{agent} ha fatto visita a {target} per {minutesTogether} minuti", "en": "{agent} visited {target} for {minutesTogether} minutes" },
+    "announce": { "it": "{agent} annuncia “{text}”", "en": "{agent} announces “{text}”" },
+    "line": { "it": "{agent} a {target}: “{text}”", "en": "{agent} to {target}: “{text}”" },
+    "ritual": { "it": "Inizia il rituale al santuario.", "en": "The shrine ritual begins." },
+    "offering": { "it": "{agent} presenta il pitch “{text}”", "en": "{agent} pitches “{text}”" },
+    "silent": { "it": "Il santuario tace per {agent} ({silentCount}/{guaranteedAt}).", "en": "The shrine stays silent for {agent} ({silentCount}/{guaranteedAt})." },
+    "round": { "it": "{agent} chiude un round {round}.", "en": "{agent} closes a {round} round." },
+    "title": { "it": "{agent} ottiene il titolo {title}.", "en": "{agent} earns the title {title}." },
+    "weeklyResult": { "it": "Si chiude la settimana del {closedWeek}.", "en": "The week of {closedWeek} ends." }
+  }
+}

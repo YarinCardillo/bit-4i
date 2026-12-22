@@ -1,0 +1,2559 @@
+{
+  "version": 2,
+  "ground": [
+    { "name": "Grass", "color": "#3b5b45", "size": [84, 0.2, 69], "at": [22, -0.22, 14.5], "receiveShadow": true }
+  ],
+  "indoorLights": [
+    [4, 2.8, 3.25],
+    [12, 2.8, 3.25],
+    [20, 2.8, 3.25],
+    [28.5, 2.8, 3.25],
+    [35.5, 2.8, 3.25],
+    [41, 2.8, 3.25],
+    [11, 2.8, 7.5],
+    [33, 2.8, 7.5],
+    [2.75, 2.8, 11.75],
+    [8.25, 2.8, 11.75],
+    [12, 2.8, 11.75],
+    [14.5, 2.8, 11.75],
+    [18.25, 2.8, 11.75],
+    [24.5, 2.8, 11.75],
+    [30.25, 2.8, 11.75],
+    [33.75, 2.8, 11.75],
+    [39.75, 2.8, 11.75],
+    [2.333, 2.8, 19.5],
+    [7, 2.8, 19.5],
+    [11.667, 2.8, 19.5],
+    [3.5, 2.8, 26.5],
+    [10.5, 2.8, 26.5]
+  ],
+  "zones": [
+    {
+      "name": "Walls and doors",
+      "blocks": [
+        { "id": "wall-exterior-1", "kind": "wall", "label": "Glass facade 1", "pos": [2.498, 0, 0], "rot": 0, "len": 4.876, "mat": "glassExt", "isExteriorGlass": true, "withMullions": true, "thick": 0.07999999999999999 },
+        { "id": "wall-exterior-2", "kind": "wall", "label": "Glass facade 2", "pos": [7.373, 0, 0], "rot": 0, "len": 4.876, "mat": "glassExt", "isExteriorGlass": true, "withMullions": true, "thick": 0.07999999999999999 },
+        { "id": "wall-exterior-3", "kind": "wall", "label": "Glass facade 3", "pos": [12.249, 0, 0], "rot": 0, "len": 4.876, "mat": "glassExt", "isExteriorGlass": true, "withMullions": true, "thick": 0.07999999999999999 },
+        { "id": "wall-exterior-4", "kind": "wall", "label": "Glass facade 4", "pos": [17.124, 0, 0], "rot": 0, "len": 4.876, "mat": "glassExt", "isExteriorGlass": true, "withMullions": true, "thick": 0.07999999999999999 },
+        { "id": "wall-exterior-5", "kind": "wall", "label": "Glass facade 5", "pos": [22, 0, 0], "rot": 0, "len": 4.876, "mat": "glassExt", "isExteriorGlass": true, "withMullions": true, "thick": 0.07999999999999999 },
+        { "id": "wall-exterior-6", "kind": "wall", "label": "Glass facade 6", "pos": [26.876, 0, 0], "rot": 0, "len": 4.876, "mat": "glassExt", "isExteriorGlass": true, "withMullions": true, "thick": 0.07999999999999999 },
+        { "id": "wall-exterior-7", "kind": "wall", "label": "Glass facade 7", "pos": [31.751, 0, 0], "rot": 0, "len": 4.876, "mat": "glassExt", "isExteriorGlass": true, "withMullions": true, "thick": 0.07999999999999999 },
+        { "id": "wall-exterior-8", "kind": "wall", "label": "Glass facade 8", "pos": [36.627, 0, 0], "rot": 0, "len": 4.876, "mat": "glassExt", "isExteriorGlass": true, "withMullions": true, "thick": 0.07999999999999999 },
+        { "id": "wall-exterior-9", "kind": "wall", "label": "Glass facade 9", "pos": [41.502, 0, 0], "rot": 0, "len": 4.876, "mat": "glassExt", "isExteriorGlass": true, "withMullions": true, "thick": 0.07999999999999999 },
+        { "id": "wall-glass-10", "kind": "wall", "label": "Glass wall 10", "pos": [1.545, 0, 6.5], "rot": 0, "len": 2.97, "mat": "frosted", "frostedBand": true, "thick": 0.09999999999999999 },
+        { "id": "wall-glass-11", "kind": "wall", "label": "Glass wall 11", "pos": [4.515, 0, 6.5], "rot": 0, "len": 2.97, "mat": "frosted", "frostedBand": true, "thick": 0.09999999999999999 },
+        { "id": "wall-glass-12", "kind": "wall", "label": "Glass wall 12", "pos": [8.05, 0, 6.5], "rot": 0, "len": 1.7, "mat": "frosted", "frostedBand": true, "thick": 0.09999999999999999 },
+        { "id": "wall-glass-13", "kind": "wall", "label": "Glass wall 13", "pos": [12.083, 0, 6.5], "rot": 0, "len": 3.967, "mat": "frosted", "frostedBand": true, "thick": 0.09999999999999999 },
+        { "id": "wall-glass-14", "kind": "wall", "label": "Glass wall 14", "pos": [16.05, 0, 6.5], "rot": 0, "len": 3.967, "mat": "frosted", "frostedBand": true, "thick": 0.09999999999999999 },
+        { "id": "wall-glass-15", "kind": "wall", "label": "Glass wall 15", "pos": [20.017, 0, 6.5], "rot": 0, "len": 3.967, "mat": "frosted", "frostedBand": true, "thick": 0.09999999999999999 },
+        { "id": "wall-glass-16", "kind": "wall", "label": "Glass wall 16", "pos": [24, 0, 6.5], "rot": 0, "len": 1.6, "mat": "frosted", "frostedBand": true, "thick": 0.09999999999999999 },
+        { "id": "wall-glass-17", "kind": "wall", "label": "Glass wall 17", "pos": [27.735, 0, 6.5], "rot": 0, "len": 3.47, "mat": "frosted", "frostedBand": true, "thick": 0.09999999999999999 },
+        { "id": "wall-glass-18", "kind": "wall", "label": "Glass wall 18", "pos": [31.205, 0, 6.5], "rot": 0, "len": 3.47, "mat": "frosted", "frostedBand": true, "thick": 0.09999999999999999 },
+        { "id": "wall-glass-19", "kind": "wall", "label": "Glass wall 19", "pos": [38.43, 0, 6.5], "rot": 0, "len": 0.74, "mat": "frosted", "frostedBand": true, "thick": 0.09999999999999999 },
+        { "id": "wall-glass-20", "kind": "wall", "label": "Glass wall 20", "pos": [41.97, 0, 6.5], "rot": 0, "len": 3.94, "mat": "frosted", "frostedBand": true, "thick": 0.09999999999999999 },
+        { "id": "wall-glass-21", "kind": "wall", "label": "Glass wall 21", "pos": [1.93, 0, 8.5], "rot": 0, "len": 3.74, "mat": "frosted", "frostedBand": true, "thick": 0.09999999999999999 },
+        { "id": "wall-glass-22", "kind": "wall", "label": "Glass wall 22", "pos": [7.05, 0, 8.5], "rot": 0, "len": 4.1, "mat": "frosted", "frostedBand": true, "thick": 0.09999999999999999 },
+        { "id": "wall-glass-23", "kind": "wall", "label": "Glass wall 23", "pos": [10.62, 0, 8.5], "rot": 0, "len": 0.64, "mat": "frosted", "frostedBand": true, "thick": 0.09999999999999999 },
+        { "id": "wall-wall-24", "kind": "wall", "label": "Wall 24", "pos": [13.48, 0, 8.5], "rot": 0, "len": 0.84, "mat": "beigeWall", "thick": 0.12 },
+        { "id": "wall-wall-25", "kind": "wall", "label": "Wall 25", "pos": [15.85, 0, 8.5], "rot": 0, "len": 1.5, "mat": "beigeWall", "thick": 0.12 },
+        { "id": "wall-wall-26", "kind": "wall", "label": "Wall 26", "pos": [19.12, 0, 8.5], "rot": 0, "len": 2.64, "mat": "beigeWall", "thick": 0.12 },
+        { "id": "wall-glass-27", "kind": "wall", "label": "Glass wall 27", "pos": [20.93, 0, 8.5], "rot": 0, "len": 0.74, "mat": "frosted", "frostedBand": true, "thick": 0.09999999999999999 },
+        { "id": "wall-glass-28", "kind": "wall", "label": "Glass wall 28", "pos": [24.075, 0, 8.5], "rot": 0, "len": 3.15, "mat": "frosted", "frostedBand": true, "thick": 0.09999999999999999 },
+        { "id": "wall-glass-29", "kind": "wall", "label": "Glass wall 29", "pos": [27.225, 0, 8.5], "rot": 0, "len": 3.15, "mat": "frosted", "frostedBand": true, "thick": 0.09999999999999999 },
+        { "id": "wall-glass-30", "kind": "wall", "label": "Glass wall 30", "pos": [31.15, 0, 8.5], "rot": 0, "len": 2.3, "mat": "frosted", "frostedBand": true, "thick": 0.09999999999999999 },
+        { "id": "wall-glass-31", "kind": "wall", "label": "Glass wall 31", "pos": [35.6, 0, 8.5], "rot": 0, "len": 4.2, "mat": "frosted", "frostedBand": true, "thick": 0.09999999999999999 },
+        { "id": "wall-glass-32", "kind": "wall", "label": "Glass wall 32", "pos": [39.8, 0, 8.5], "rot": 0, "len": 4.2, "mat": "frosted", "frostedBand": true, "thick": 0.09999999999999999 },
+        { "id": "wall-glass-33", "kind": "wall", "label": "Glass wall 33", "pos": [43.52, 0, 8.5], "rot": 0, "len": 0.84, "mat": "frosted", "frostedBand": true, "thick": 0.09999999999999999 },
+        { "id": "wall-glass-34", "kind": "wall", "label": "Glass wall 34", "pos": [1.873, 0, 15], "rot": 0, "len": 3.627, "mat": "frosted", "frostedBand": true, "thick": 0.09999999999999999 },
+        { "id": "wall-glass-35", "kind": "wall", "label": "Glass wall 35", "pos": [5.5, 0, 15], "rot": 0, "len": 3.627, "mat": "frosted", "frostedBand": true, "thick": 0.09999999999999999 },
+        { "id": "wall-glass-36", "kind": "wall", "label": "Glass wall 36", "pos": [9.127, 0, 15], "rot": 0, "len": 3.627, "mat": "frosted", "frostedBand": true, "thick": 0.09999999999999999 },
+        { "id": "wall-wall-37", "kind": "wall", "label": "Wall 37", "pos": [14.905, 0, 15], "rot": 0, "len": 3.69, "mat": "beigeWall", "thick": 0.12 },
+        { "id": "wall-wall-38", "kind": "wall", "label": "Wall 38", "pos": [18.595, 0, 15], "rot": 0, "len": 3.69, "mat": "beigeWall", "thick": 0.12 },
+        { "id": "wall-exterior-39", "kind": "wall", "label": "Glass facade 39", "pos": [20.93, 0, 15], "rot": 0, "len": 0.74, "mat": "glassExt", "isExteriorGlass": true, "withMullions": true, "thick": 0.07999999999999999 },
+        { "id": "wall-exterior-40", "kind": "wall", "label": "Glass facade 40", "pos": [24.975, 0, 15], "rot": 0, "len": 4.95, "mat": "glassExt", "isExteriorGlass": true, "withMullions": true, "thick": 0.07999999999999999 },
+        { "id": "wall-exterior-41", "kind": "wall", "label": "Glass facade 41", "pos": [29.925, 0, 15], "rot": 0, "len": 4.95, "mat": "glassExt", "isExteriorGlass": true, "withMullions": true, "thick": 0.07999999999999999 },
+        { "id": "wall-exterior-42", "kind": "wall", "label": "Glass facade 42", "pos": [34.875, 0, 15], "rot": 0, "len": 4.95, "mat": "glassExt", "isExteriorGlass": true, "withMullions": true, "thick": 0.07999999999999999 },
+        { "id": "wall-exterior-43", "kind": "wall", "label": "Glass facade 43", "pos": [39.825, 0, 15], "rot": 0, "len": 4.95, "mat": "glassExt", "isExteriorGlass": true, "withMullions": true, "thick": 0.07999999999999999 },
+        { "id": "wall-exterior-44", "kind": "wall", "label": "Glass facade 44", "pos": [43.72, 0, 15], "rot": 0, "len": 0.44, "mat": "glassExt", "isExteriorGlass": true, "withMullions": true, "thick": 0.07999999999999999 },
+        {
+          "id": "partition-45",
+          "kind": "custom",
+          "label": "Low partition 45",
+          "pos": [2.295, 0, 24],
+          "rot": 0,
+          "category": "Arredo",
+          "parts": [
+            { "mat": "whiteWall", "size": [4.47, 1.05, 0.12], "at": [0, 0.525, 0] }
+          ]
+        },
+        {
+          "id": "partition-46",
+          "kind": "custom",
+          "label": "Low partition 46",
+          "pos": [6.765, 0, 24],
+          "rot": 0,
+          "category": "Arredo",
+          "parts": [
+            { "mat": "whiteWall", "size": [4.47, 1.05, 0.12], "at": [0, 0.525, 0] }
+          ]
+        },
+        {
+          "id": "partition-47",
+          "kind": "custom",
+          "label": "Low partition 47",
+          "pos": [12.07, 0, 24],
+          "rot": 0,
+          "category": "Arredo",
+          "parts": [
+            { "mat": "whiteWall", "size": [3.74, 1.05, 0.12], "at": [0, 0.525, 0] }
+          ]
+        },
+        { "id": "wall-exterior-48", "kind": "wall", "label": "Glass facade 48", "pos": [2.373, 0, 29], "rot": 0, "len": 4.627, "mat": "glassExt", "isExteriorGlass": true, "withMullions": true, "thick": 0.07999999999999999 },
+        { "id": "wall-exterior-49", "kind": "wall", "label": "Glass facade 49", "pos": [7, 0, 29], "rot": 0, "len": 4.627, "mat": "glassExt", "isExteriorGlass": true, "withMullions": true, "thick": 0.07999999999999999 },
+        { "id": "wall-exterior-50", "kind": "wall", "label": "Glass facade 50", "pos": [11.627, 0, 29], "rot": 0, "len": 4.627, "mat": "glassExt", "isExteriorGlass": true, "withMullions": true, "thick": 0.07999999999999999 },
+        { "id": "wall-exterior-51", "kind": "wall", "label": "Glass facade 51", "pos": [0, 0, 2.367], "rot": 90, "len": 4.853, "mat": "glassExt", "isExteriorGlass": true, "withMullions": true, "thick": 0.07999999999999999 },
+        { "id": "wall-exterior-52", "kind": "wall", "label": "Glass facade 52", "pos": [0, 0, 7.22], "rot": 90, "len": 4.853, "mat": "glassExt", "isExteriorGlass": true, "withMullions": true, "thick": 0.07999999999999999 },
+        { "id": "wall-exterior-53", "kind": "wall", "label": "Glass facade 53", "pos": [0, 0, 12.073], "rot": 90, "len": 4.853, "mat": "glassExt", "isExteriorGlass": true, "withMullions": true, "thick": 0.07999999999999999 },
+        { "id": "wall-exterior-54", "kind": "wall", "label": "Glass facade 54", "pos": [0, 0, 16.927], "rot": 90, "len": 4.853, "mat": "glassExt", "isExteriorGlass": true, "withMullions": true, "thick": 0.07999999999999999 },
+        { "id": "wall-exterior-55", "kind": "wall", "label": "Glass facade 55", "pos": [0, 0, 21.78], "rot": 90, "len": 4.853, "mat": "glassExt", "isExteriorGlass": true, "withMullions": true, "thick": 0.07999999999999999 },
+        { "id": "wall-exterior-56", "kind": "wall", "label": "Glass facade 56", "pos": [0, 0, 26.633], "rot": 90, "len": 4.853, "mat": "glassExt", "isExteriorGlass": true, "withMullions": true, "thick": 0.07999999999999999 },
+        { "id": "wall-glass-57", "kind": "wall", "label": "Glass wall 57", "pos": [5.5, 0, 10.155], "rot": 90, "len": 3.19, "mat": "frosted", "frostedBand": true, "thick": 0.09999999999999999 },
+        { "id": "wall-glass-58", "kind": "wall", "label": "Glass wall 58", "pos": [5.5, 0, 13.345], "rot": 90, "len": 3.19, "mat": "frosted", "frostedBand": true, "thick": 0.09999999999999999 },
+        { "id": "wall-glass-59", "kind": "wall", "label": "Glass wall 59", "pos": [8, 0, 1.655], "rot": 90, "len": 3.19, "mat": "frosted", "frostedBand": true, "thick": 0.09999999999999999 },
+        { "id": "wall-glass-60", "kind": "wall", "label": "Glass wall 60", "pos": [8, 0, 4.845], "rot": 90, "len": 3.19, "mat": "frosted", "frostedBand": true, "thick": 0.09999999999999999 },
+        { "id": "wall-glass-61", "kind": "wall", "label": "Glass wall 61", "pos": [11, 0, 10.095], "rot": 90, "len": 3.31, "mat": "frosted", "frostedBand": true, "thick": 0.09999999999999999 },
+        { "id": "wall-glass-62", "kind": "wall", "label": "Glass wall 62", "pos": [11, 0, 13.405], "rot": 90, "len": 3.31, "mat": "frosted", "frostedBand": true, "thick": 0.09999999999999999 },
+        { "id": "wall-wall-63", "kind": "wall", "label": "Wall 63", "pos": [13, 0, 10.095], "rot": 90, "len": 3.31, "mat": "beigeWall", "thick": 0.12 },
+        { "id": "wall-wall-64", "kind": "wall", "label": "Wall 64", "pos": [13, 0, 13.405], "rot": 90, "len": 3.31, "mat": "beigeWall", "thick": 0.12 },
+        { "id": "wall-exterior-65", "kind": "wall", "label": "Glass facade 65", "pos": [14, 0, 17.117], "rot": 90, "len": 4.113, "mat": "glassExt", "isExteriorGlass": true, "withMullions": true, "thick": 0.07999999999999999 },
+        { "id": "wall-exterior-66", "kind": "wall", "label": "Glass facade 66", "pos": [14, 0, 21.23], "rot": 90, "len": 4.113, "mat": "glassExt", "isExteriorGlass": true, "withMullions": true, "thick": 0.07999999999999999 },
+        { "id": "wall-exterior-67", "kind": "wall", "label": "Glass facade 67", "pos": [14, 0, 25.343], "rot": 90, "len": 4.113, "mat": "glassExt", "isExteriorGlass": true, "withMullions": true, "thick": 0.07999999999999999 },
+        { "id": "wall-exterior-68", "kind": "wall", "label": "Glass facade 68", "pos": [14, 0, 28.83], "rot": 90, "len": 0.46, "mat": "glassExt", "isExteriorGlass": true, "withMullions": true, "thick": 0.07999999999999999 },
+        { "id": "wall-glass-69", "kind": "wall", "label": "Glass wall 69", "pos": [16, 0, 1.655], "rot": 90, "len": 3.19, "mat": "frosted", "frostedBand": true, "thick": 0.09999999999999999 },
+        { "id": "wall-glass-70", "kind": "wall", "label": "Glass wall 70", "pos": [16, 0, 4.845], "rot": 90, "len": 3.19, "mat": "frosted", "frostedBand": true, "thick": 0.09999999999999999 },
+        { "id": "wall-wall-71", "kind": "wall", "label": "Wall 71", "pos": [16, 0, 10.155], "rot": 90, "len": 3.19, "mat": "beigeWall", "thick": 0.12 },
+        { "id": "wall-wall-72", "kind": "wall", "label": "Wall 72", "pos": [16, 0, 13.345], "rot": 90, "len": 3.19, "mat": "beigeWall", "thick": 0.12 },
+        { "id": "wall-wall-73", "kind": "wall", "label": "Wall 73", "pos": [20.5, 0, 10.155], "rot": 90, "len": 3.19, "mat": "beigeWall", "thick": 0.12 },
+        { "id": "wall-wall-74", "kind": "wall", "label": "Wall 74", "pos": [20.5, 0, 13.345], "rot": 90, "len": 3.19, "mat": "beigeWall", "thick": 0.12 },
+        { "id": "wall-glass-75", "kind": "wall", "label": "Glass wall 75", "pos": [24, 0, 1.655], "rot": 90, "len": 3.19, "mat": "frosted", "frostedBand": true, "thick": 0.09999999999999999 },
+        { "id": "wall-glass-76", "kind": "wall", "label": "Glass wall 76", "pos": [24, 0, 4.845], "rot": 90, "len": 3.19, "mat": "frosted", "frostedBand": true, "thick": 0.09999999999999999 },
+        { "id": "wall-glass-77", "kind": "wall", "label": "Glass wall 77", "pos": [28.5, 0, 10.155], "rot": 90, "len": 3.19, "mat": "frosted", "frostedBand": true, "thick": 0.09999999999999999 },
+        { "id": "wall-glass-78", "kind": "wall", "label": "Glass wall 78", "pos": [28.5, 0, 13.345], "rot": 90, "len": 3.19, "mat": "frosted", "frostedBand": true, "thick": 0.09999999999999999 },
+        { "id": "wall-glass-79", "kind": "wall", "label": "Glass wall 79", "pos": [32, 0, 10.155], "rot": 90, "len": 3.19, "mat": "frosted", "frostedBand": true, "thick": 0.09999999999999999 },
+        { "id": "wall-glass-80", "kind": "wall", "label": "Glass wall 80", "pos": [32, 0, 13.345], "rot": 90, "len": 3.19, "mat": "frosted", "frostedBand": true, "thick": 0.09999999999999999 },
+        { "id": "wall-glass-81", "kind": "wall", "label": "Glass wall 81", "pos": [33, 0, 1.685], "rot": 90, "len": 3.25, "mat": "frosted", "frostedBand": true, "thick": 0.09999999999999999 },
+        { "id": "wall-glass-82", "kind": "wall", "label": "Glass wall 82", "pos": [33, 0, 4.935], "rot": 90, "len": 3.25, "mat": "frosted", "frostedBand": true, "thick": 0.09999999999999999 },
+        { "id": "wall-glass-83", "kind": "wall", "label": "Glass wall 83", "pos": [35.5, 0, 10.155], "rot": 90, "len": 3.19, "mat": "frosted", "frostedBand": true, "thick": 0.09999999999999999 },
+        { "id": "wall-glass-84", "kind": "wall", "label": "Glass wall 84", "pos": [35.5, 0, 13.345], "rot": 90, "len": 3.19, "mat": "frosted", "frostedBand": true, "thick": 0.09999999999999999 },
+        { "id": "wall-glass-85", "kind": "wall", "label": "Glass wall 85", "pos": [38, 0, 1.685], "rot": 90, "len": 3.25, "mat": "frosted", "frostedBand": true, "thick": 0.09999999999999999 },
+        { "id": "wall-glass-86", "kind": "wall", "label": "Glass wall 86", "pos": [38, 0, 4.935], "rot": 90, "len": 3.25, "mat": "frosted", "frostedBand": true, "thick": 0.09999999999999999 },
+        { "id": "wall-exterior-87", "kind": "wall", "label": "Glass facade 87", "pos": [44, 0, 1.83], "rot": 90, "len": 3.78, "mat": "glassExt", "isExteriorGlass": true, "withMullions": true, "thick": 0.07999999999999999 },
+        { "id": "wall-exterior-88", "kind": "wall", "label": "Glass facade 88", "pos": [44, 0, 5.61], "rot": 90, "len": 3.78, "mat": "glassExt", "isExteriorGlass": true, "withMullions": true, "thick": 0.07999999999999999 },
+        { "id": "wall-exterior-89", "kind": "wall", "label": "Glass facade 89", "pos": [44, 0, 9.39], "rot": 90, "len": 3.78, "mat": "glassExt", "isExteriorGlass": true, "withMullions": true, "thick": 0.07999999999999999 },
+        { "id": "wall-exterior-90", "kind": "wall", "label": "Glass facade 90", "pos": [44, 0, 13.17], "rot": 90, "len": 3.78, "mat": "glassExt", "isExteriorGlass": true, "withMullions": true, "thick": 0.07999999999999999 },
+        {
+          "id": "door-alder-room-1",
+          "kind": "custom",
+          "label": "Door of Alder room",
+          "pos": [6.6, 0, 6.5],
+          "rot": 0,
+          "category": "Struttura",
+          "parts": [
+            { "mat": "aluFrame", "size": [0.05, 2.1, 0.07], "at": [-0.575, 1.05, 0] },
+            { "mat": "aluFrame", "size": [0.05, 2.1, 0.07], "at": [0.575, 1.05, 0] },
+            { "mat": "aluFrame", "size": [1.1, 0.06, 0.07], "at": [0, 2.07, 0] },
+            { "mat": "frosted", "size": [1.1, 2, 0.03], "at": [0, 1, 0], "castShadow": false },
+            { "mat": "steelInox", "size": [0.03, 0.9, 0.04], "at": [0.45, 1.05, -0.05] },
+            { "mat": "steelInox", "size": [0.03, 0.9, 0.04], "at": [0.45, 1.05, 0.05] }
+          ],
+          "isPassable": true
+        },
+        {
+          "id": "door-birch-room-2",
+          "kind": "custom",
+          "label": "Door of Birch room",
+          "pos": [9.5, 0, 6.5],
+          "rot": 0,
+          "category": "Struttura",
+          "parts": [
+            { "mat": "aluFrame", "size": [0.05, 2.1, 0.07], "at": [-0.575, 1.05, 0] },
+            { "mat": "aluFrame", "size": [0.05, 2.1, 0.07], "at": [0.575, 1.05, 0] },
+            { "mat": "aluFrame", "size": [1.1, 0.06, 0.07], "at": [0, 2.07, 0] },
+            { "mat": "frosted", "size": [1.1, 2, 0.03], "at": [0, 1, 0], "castShadow": false },
+            { "mat": "steelInox", "size": [0.03, 0.9, 0.04], "at": [0.45, 1.05, -0.05] },
+            { "mat": "steelInox", "size": [0.03, 0.9, 0.04], "at": [0.45, 1.05, 0.05] }
+          ],
+          "isPassable": true
+        },
+        {
+          "id": "door-cedar-room-3",
+          "kind": "custom",
+          "label": "Door of Cedar room",
+          "pos": [22.6, 0, 6.5],
+          "rot": 0,
+          "category": "Struttura",
+          "parts": [
+            { "mat": "aluFrame", "size": [0.05, 2.1, 0.07], "at": [-0.575, 1.05, 0] },
+            { "mat": "aluFrame", "size": [0.05, 2.1, 0.07], "at": [0.575, 1.05, 0] },
+            { "mat": "aluFrame", "size": [1.1, 0.06, 0.07], "at": [0, 2.07, 0] },
+            { "mat": "frosted", "size": [1.1, 2, 0.03], "at": [0, 1, 0], "castShadow": false },
+            { "mat": "steelInox", "size": [0.03, 0.9, 0.04], "at": [0.45, 1.05, -0.05] },
+            { "mat": "steelInox", "size": [0.03, 0.9, 0.04], "at": [0.45, 1.05, 0.05] }
+          ],
+          "isPassable": true
+        },
+        {
+          "id": "door-harbour-meeting-room-4",
+          "kind": "custom",
+          "label": "Door of Harbour meeting room",
+          "pos": [25.4, 0, 6.5],
+          "rot": 0,
+          "category": "Struttura",
+          "parts": [
+            { "mat": "aluFrame", "size": [0.05, 2.1, 0.07], "at": [-0.575, 1.05, 0] },
+            { "mat": "aluFrame", "size": [0.05, 2.1, 0.07], "at": [0.575, 1.05, 0] },
+            { "mat": "aluFrame", "size": [1.1, 0.06, 0.07], "at": [0, 2.07, 0] },
+            { "mat": "frosted", "size": [1.1, 2, 0.03], "at": [0, 1, 0], "castShadow": false },
+            { "mat": "steelInox", "size": [0.03, 0.9, 0.04], "at": [0.45, 1.05, -0.05] },
+            { "mat": "steelInox", "size": [0.03, 0.9, 0.04], "at": [0.45, 1.05, 0.05] }
+          ],
+          "isPassable": true
+        },
+        {
+          "id": "door-lantern-meeting-room-5",
+          "kind": "custom",
+          "label": "Door of Lantern meeting room",
+          "pos": [39.4, 0, 6.5],
+          "rot": 0,
+          "category": "Struttura",
+          "parts": [
+            { "mat": "aluFrame", "size": [0.05, 2.1, 0.07], "at": [-0.575, 1.05, 0] },
+            { "mat": "aluFrame", "size": [0.05, 2.1, 0.07], "at": [0.575, 1.05, 0] },
+            { "mat": "aluFrame", "size": [1.1, 0.06, 0.07], "at": [0, 2.07, 0] },
+            { "mat": "frosted", "size": [1.1, 2, 0.03], "at": [0, 1, 0], "castShadow": false },
+            { "mat": "steelInox", "size": [0.03, 0.9, 0.04], "at": [0.45, 1.05, -0.05] },
+            { "mat": "steelInox", "size": [0.03, 0.9, 0.04], "at": [0.45, 1.05, 0.05] }
+          ],
+          "isPassable": true
+        },
+        {
+          "id": "door-fern-office-6",
+          "kind": "custom",
+          "label": "Door of Fern office",
+          "pos": [4.4, 0, 8.5],
+          "rot": 0,
+          "category": "Struttura",
+          "parts": [
+            { "mat": "aluFrame", "size": [0.05, 2.1, 0.07], "at": [-0.575, 1.05, 0] },
+            { "mat": "aluFrame", "size": [0.05, 2.1, 0.07], "at": [0.575, 1.05, 0] },
+            { "mat": "aluFrame", "size": [1.1, 0.06, 0.07], "at": [0, 2.07, 0] },
+            { "mat": "frosted", "size": [1.1, 2, 0.03], "at": [0, 1, 0], "castShadow": false },
+            { "mat": "steelInox", "size": [0.03, 0.9, 0.04], "at": [0.45, 1.05, -0.05] },
+            { "mat": "steelInox", "size": [0.03, 0.9, 0.04], "at": [0.45, 1.05, 0.05] }
+          ],
+          "isPassable": true
+        },
+        {
+          "id": "door-gorse-office-7",
+          "kind": "custom",
+          "label": "Door of Gorse office",
+          "pos": [9.7, 0, 8.5],
+          "rot": 0,
+          "category": "Struttura",
+          "parts": [
+            { "mat": "aluFrame", "size": [0.05, 2.1, 0.07], "at": [-0.575, 1.05, 0] },
+            { "mat": "aluFrame", "size": [0.05, 2.1, 0.07], "at": [0.575, 1.05, 0] },
+            { "mat": "aluFrame", "size": [1.1, 0.06, 0.07], "at": [0, 2.07, 0] },
+            { "mat": "frosted", "size": [1.1, 2, 0.03], "at": [0, 1, 0], "castShadow": false },
+            { "mat": "steelInox", "size": [0.03, 0.9, 0.04], "at": [0.45, 1.05, -0.05] },
+            { "mat": "steelInox", "size": [0.03, 0.9, 0.04], "at": [0.45, 1.05, 0.05] }
+          ],
+          "isPassable": true
+        },
+        {
+          "id": "door-storage-8",
+          "kind": "custom",
+          "label": "Door of Storage",
+          "pos": [14.5, 0, 8.5],
+          "rot": 0,
+          "category": "Struttura",
+          "parts": [
+            { "mat": "aluFrame", "size": [0.05, 2.1, 0.07], "at": [-0.575, 1.05, 0] },
+            { "mat": "aluFrame", "size": [0.05, 2.1, 0.07], "at": [0.575, 1.05, 0] },
+            { "mat": "aluFrame", "size": [1.1, 0.06, 0.07], "at": [0, 2.07, 0] },
+            { "mat": "frosted", "size": [1.1, 2, 0.03], "at": [0, 1, 0], "castShadow": false },
+            { "mat": "steelInox", "size": [0.03, 0.9, 0.04], "at": [0.45, 1.05, -0.05] },
+            { "mat": "steelInox", "size": [0.03, 0.9, 0.04], "at": [0.45, 1.05, 0.05] }
+          ],
+          "isPassable": true
+        },
+        {
+          "id": "door-toilets-9",
+          "kind": "custom",
+          "label": "Door of Toilets",
+          "pos": [17.2, 0, 8.5],
+          "rot": 0,
+          "category": "Struttura",
+          "parts": [
+            { "mat": "aluFrame", "size": [0.05, 2.1, 0.07], "at": [-0.575, 1.05, 0] },
+            { "mat": "aluFrame", "size": [0.05, 2.1, 0.07], "at": [0.575, 1.05, 0] },
+            { "mat": "aluFrame", "size": [1.1, 0.06, 0.07], "at": [0, 2.07, 0] },
+            { "mat": "frosted", "size": [1.1, 2, 0.03], "at": [0, 1, 0], "castShadow": false },
+            { "mat": "steelInox", "size": [0.03, 0.9, 0.04], "at": [0.45, 1.05, -0.05] },
+            { "mat": "steelInox", "size": [0.03, 0.9, 0.04], "at": [0.45, 1.05, 0.05] }
+          ],
+          "isPassable": true
+        },
+        {
+          "id": "door-kitchen-10",
+          "kind": "custom",
+          "label": "Door of Kitchen",
+          "pos": [21.9, 0, 8.5],
+          "rot": 0,
+          "category": "Struttura",
+          "parts": [
+            { "mat": "aluFrame", "size": [0.05, 2.1, 0.07], "at": [-0.575, 1.05, 0] },
+            { "mat": "aluFrame", "size": [0.05, 2.1, 0.07], "at": [0.575, 1.05, 0] },
+            { "mat": "aluFrame", "size": [1.1, 0.06, 0.07], "at": [0, 2.07, 0] },
+            { "mat": "frosted", "size": [1.1, 2, 0.03], "at": [0, 1, 0], "castShadow": false },
+            { "mat": "steelInox", "size": [0.03, 0.9, 0.04], "at": [0.45, 1.05, -0.05] },
+            { "mat": "steelInox", "size": [0.03, 0.9, 0.04], "at": [0.45, 1.05, 0.05] }
+          ],
+          "isPassable": true
+        },
+        {
+          "id": "door-kitchen-11",
+          "kind": "custom",
+          "label": "Door of Kitchen",
+          "pos": [21.9, 0, 15],
+          "rot": 0,
+          "category": "Struttura",
+          "parts": [
+            { "mat": "aluFrame", "size": [0.05, 2.1, 0.07], "at": [-0.575, 1.05, 0] },
+            { "mat": "aluFrame", "size": [0.05, 2.1, 0.07], "at": [0.575, 1.05, 0] },
+            { "mat": "aluFrame", "size": [1.1, 0.06, 0.07], "at": [0, 2.07, 0] },
+            { "mat": "frosted", "size": [1.1, 2, 0.03], "at": [0, 1, 0], "castShadow": false },
+            { "mat": "steelInox", "size": [0.03, 0.9, 0.04], "at": [0.45, 1.05, -0.05] },
+            { "mat": "steelInox", "size": [0.03, 0.9, 0.04], "at": [0.45, 1.05, 0.05] }
+          ],
+          "isPassable": true
+        },
+        {
+          "id": "door-hazel-office-12",
+          "kind": "custom",
+          "label": "Door of Hazel office",
+          "pos": [29.4, 0, 8.5],
+          "rot": 0,
+          "category": "Struttura",
+          "parts": [
+            { "mat": "aluFrame", "size": [0.05, 2.1, 0.07], "at": [-0.575, 1.05, 0] },
+            { "mat": "aluFrame", "size": [0.05, 2.1, 0.07], "at": [0.575, 1.05, 0] },
+            { "mat": "aluFrame", "size": [1.1, 0.06, 0.07], "at": [0, 2.07, 0] },
+            { "mat": "frosted", "size": [1.1, 2, 0.03], "at": [0, 1, 0], "castShadow": false },
+            { "mat": "steelInox", "size": [0.03, 0.9, 0.04], "at": [0.45, 1.05, -0.05] },
+            { "mat": "steelInox", "size": [0.03, 0.9, 0.04], "at": [0.45, 1.05, 0.05] }
+          ],
+          "isPassable": true
+        },
+        {
+          "id": "door-ivy-office-13",
+          "kind": "custom",
+          "label": "Door of Ivy office",
+          "pos": [32.9, 0, 8.5],
+          "rot": 0,
+          "category": "Struttura",
+          "parts": [
+            { "mat": "aluFrame", "size": [0.05, 2.1, 0.07], "at": [-0.575, 1.05, 0] },
+            { "mat": "aluFrame", "size": [0.05, 2.1, 0.07], "at": [0.575, 1.05, 0] },
+            { "mat": "aluFrame", "size": [1.1, 0.06, 0.07], "at": [0, 2.07, 0] },
+            { "mat": "frosted", "size": [1.1, 2, 0.03], "at": [0, 1, 0], "castShadow": false },
+            { "mat": "steelInox", "size": [0.03, 0.9, 0.04], "at": [0.45, 1.05, -0.05] },
+            { "mat": "steelInox", "size": [0.03, 0.9, 0.04], "at": [0.45, 1.05, 0.05] }
+          ],
+          "isPassable": true
+        },
+        {
+          "id": "door-reception-14",
+          "kind": "custom",
+          "label": "Door of Reception",
+          "pos": [42.9, 0, 15],
+          "rot": 0,
+          "role": "entry",
+          "category": "Struttura",
+          "parts": [
+            { "mat": "aluFrame", "size": [0.05, 2.1, 0.07], "at": [-0.575, 1.05, 0] },
+            { "mat": "aluFrame", "size": [0.05, 2.1, 0.07], "at": [0.575, 1.05, 0] },
+            { "mat": "aluFrame", "size": [1.1, 0.06, 0.07], "at": [0, 2.07, 0] },
+            { "mat": "frosted", "size": [1.1, 2, 0.03], "at": [0, 1, 0], "castShadow": false },
+            { "mat": "steelInox", "size": [0.03, 0.9, 0.04], "at": [0.45, 1.05, -0.05] },
+            { "mat": "steelInox", "size": [0.03, 0.9, 0.04], "at": [0.45, 1.05, 0.05] }
+          ],
+          "isPassable": true
+        },
+        {
+          "id": "door-reception-15",
+          "kind": "custom",
+          "label": "Door of Reception",
+          "pos": [42.5, 0, 8.5],
+          "rot": 0,
+          "category": "Struttura",
+          "parts": [
+            { "mat": "aluFrame", "size": [0.05, 2.1, 0.07], "at": [-0.575, 1.05, 0] },
+            { "mat": "aluFrame", "size": [0.05, 2.1, 0.07], "at": [0.575, 1.05, 0] },
+            { "mat": "aluFrame", "size": [1.1, 0.06, 0.07], "at": [0, 2.07, 0] },
+            { "mat": "frosted", "size": [1.1, 2, 0.03], "at": [0, 1, 0], "castShadow": false },
+            { "mat": "steelInox", "size": [0.03, 0.9, 0.04], "at": [0.45, 1.05, -0.05] },
+            { "mat": "steelInox", "size": [0.03, 0.9, 0.04], "at": [0.45, 1.05, 0.05] }
+          ],
+          "isPassable": true
+        },
+        {
+          "id": "door-lounge-16",
+          "kind": "custom",
+          "label": "Door of Lounge",
+          "pos": [14, 0, 28],
+          "rot": 90,
+          "category": "Struttura",
+          "parts": [
+            { "mat": "aluFrame", "size": [0.05, 2.1, 0.07], "at": [-0.575, 1.05, 0] },
+            { "mat": "aluFrame", "size": [0.05, 2.1, 0.07], "at": [0.575, 1.05, 0] },
+            { "mat": "aluFrame", "size": [1.1, 0.06, 0.07], "at": [0, 2.07, 0] },
+            { "mat": "frosted", "size": [1.1, 2, 0.03], "at": [0, 1, 0], "castShadow": false },
+            { "mat": "steelInox", "size": [0.03, 0.9, 0.04], "at": [0.45, 1.05, -0.05] },
+            { "mat": "steelInox", "size": [0.03, 0.9, 0.04], "at": [0.45, 1.05, 0.05] }
+          ],
+          "isPassable": true
+        }
+      ]
+    },
+    {
+      "name": "Work rooms",
+      "blocks": [
+        {
+          "id": "floor-alder-room",
+          "kind": "custom",
+          "label": "Alder room floor",
+          "pos": [4, 0, 3.25],
+          "rot": 0,
+          "category": "Pavimento",
+          "isFloor": true,
+          "parts": [
+            { "mat": "oakFloor", "size": [8, 0.16, 6.5], "at": [0, -0.08, 0], "castShadow": false }
+          ]
+        },
+        { "id": "alder-room-desk-1", "kind": "desk", "label": "Alder room desk 1", "pos": [2.7, 0, 3.06], "rot": 0 },
+        { "id": "alder-room-monitor-1", "kind": "monitor", "label": "Alder room monitor 1", "pos": [2.7, 0.76, 3.26], "rot": 180 },
+        {
+          "id": "alder-room-bottle-1",
+          "kind": "custom",
+          "label": "Alder room bottle 1",
+          "pos": [3.22, 0.76, 3.01],
+          "rot": 180,
+          "model": "bottle",
+          "category": "Oggetti",
+          "parts": [
+            { "mat": "bottleOrange", "size": [0.08, 0.24, 0.08], "at": [0, 0.12, 0] }
+          ]
+        },
+        { "id": "alder-room-chair-1", "kind": "chair", "label": "Alder room chair 1", "pos": [2.7, 0, 2.21], "rot": 1 },
+        { "id": "alder-room-desk-2", "kind": "desk", "label": "Alder room desk 2", "pos": [2.7, 0, 3.84], "rot": 180 },
+        { "id": "alder-room-monitor-2", "kind": "monitor", "label": "Alder room monitor 2", "pos": [2.7, 0.76, 3.64], "rot": 0 },
+        {
+          "id": "alder-room-bottle-2",
+          "kind": "custom",
+          "label": "Alder room bottle 2",
+          "pos": [2.18, 0.76, 3.89],
+          "rot": 0,
+          "model": "bottle",
+          "category": "Oggetti",
+          "parts": [
+            { "mat": "bottleOrange", "size": [0.08, 0.24, 0.08], "at": [0, 0.12, 0] }
+          ]
+        },
+        { "id": "alder-room-chair-2", "kind": "chair", "label": "Alder room chair 2", "pos": [2.7, 0, 4.69], "rot": 179 },
+        { "id": "alder-room-desk-3", "kind": "desk", "label": "Alder room desk 3", "pos": [4.5, 0, 3.06], "rot": 0 },
+        { "id": "alder-room-monitor-3", "kind": "monitor", "label": "Alder room monitor 3", "pos": [4.5, 0.76, 3.26], "rot": 180 },
+        {
+          "id": "alder-room-desk-lamp-1",
+          "kind": "custom",
+          "label": "Alder room desk lamp 1",
+          "pos": [5.08, 0.76, 3.24],
+          "rot": 180,
+          "model": "desk-lamp",
+          "category": "Luci",
+          "parts": [
+            { "mat": "darkMetal", "size": [0.14, 0.02, 0.14], "at": [0, 0.01, 0] },
+            { "mat": "darkMetal", "size": [0.025, 0.3, 0.025], "at": [0, 0.16, 0] },
+            { "mat": "lampCool", "size": [0.22, 0.14, 0.22], "at": [0, 0.36, 0] }
+          ]
+        },
+        { "id": "alder-room-chair-3", "kind": "chair", "label": "Alder room chair 3", "pos": [4.5, 0, 2.21], "rot": 359 },
+        { "id": "alder-room-desk-4", "kind": "desk", "label": "Alder room desk 4", "pos": [4.5, 0, 3.84], "rot": 180 },
+        { "id": "alder-room-monitor-4", "kind": "monitor", "label": "Alder room monitor 4", "pos": [4.5, 0.76, 3.64], "rot": 0 },
+        { "id": "alder-room-chair-4", "kind": "chair", "label": "Alder room chair 4", "pos": [4.5, 0, 4.69], "rot": 178 },
+        {
+          "id": "alder-room-bookcase-wood-1",
+          "kind": "custom",
+          "label": "Alder room bookcase wood 1",
+          "pos": [1.56, 0, 0.255],
+          "rot": 0,
+          "model": "bookcase-wood",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "bleacherWood", "size": [0.9, 1.9, 0.35], "at": [0, 0.95, 0] }
+          ]
+        },
+        {
+          "id": "alder-room-bookcase-wood-2",
+          "kind": "custom",
+          "label": "Alder room bookcase wood 2",
+          "pos": [2.66, 0, 0.255],
+          "rot": 0,
+          "model": "bookcase-wood",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "bleacherWood", "size": [0.9, 1.9, 0.35], "at": [0, 0.95, 0] }
+          ]
+        },
+        {
+          "id": "alder-room-whiteboard-magnetic-1",
+          "kind": "custom",
+          "label": "Alder room whiteboard magnetic 1",
+          "pos": [4.935, 0.75, 0.12],
+          "rot": 0,
+          "model": "whiteboard-magnetic",
+          "category": "Oggetti",
+          "parts": [
+            { "mat": "whiteboard", "size": [1.65, 1.2, 0.08], "at": [0, 0.6, 0] }
+          ]
+        },
+        { "id": "alder-room-plant-1", "kind": "plant", "label": "Alder room plant 1", "pos": [7.55, 0, 0.42], "rot": 0, "isTall": true },
+        {
+          "id": "alder-room-drawers-1",
+          "kind": "custom",
+          "label": "Alder room drawers 1",
+          "pos": [0.33, 0, 2.32],
+          "rot": 90,
+          "model": "drawers",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "greyMetal", "size": [0.42, 0.63, 0.5], "at": [0, 0.315, 0] }
+          ]
+        },
+        { "id": "alder-room-coat-stand-1", "kind": "coatStand", "label": "Alder room coat stand 1", "pos": [7.74, 0, 3.925], "rot": 270, "hasCoats": true, "white": false },
+        { "id": "alder-room-small-plant-1", "kind": "plant", "label": "Alder room small plant 1", "pos": [0.25, 0, 6.18], "rot": 90, "isTall": false },
+        {
+          "id": "alder-room-backpack-1",
+          "kind": "custom",
+          "label": "Alder room backpack 1",
+          "pos": [0.187, 0, 3.56],
+          "rot": 90,
+          "model": "backpack",
+          "category": "Oggetti",
+          "parts": [
+            { "mat": "chairBlack", "size": [0.3, 0.42, 0.215], "at": [0, 0.21, 0] }
+          ]
+        },
+        { "id": "person-12", "kind": "person", "label": "Rin at Alder room", "pos": [4.503, 0, 4.59], "rot": 178, "seated": true },
+        {
+          "id": "floor-birch-room",
+          "kind": "custom",
+          "label": "Birch room floor",
+          "pos": [12, 0, 3.25],
+          "rot": 0,
+          "category": "Pavimento",
+          "isFloor": true,
+          "parts": [
+            { "mat": "oakFloor", "size": [8, 0.16, 6.5], "at": [0, -0.08, 0], "castShadow": false }
+          ]
+        },
+        { "id": "birch-room-desk-1", "kind": "desk", "label": "Birch room desk 1", "pos": [9.2, 0, 0.49], "rot": 180 },
+        { "id": "birch-room-monitor-1", "kind": "monitor", "label": "Birch room monitor 1", "pos": [9.2, 0.76, 0.29], "rot": 0 },
+        {
+          "id": "birch-room-desk-lamp-1",
+          "kind": "custom",
+          "label": "Birch room desk lamp 1",
+          "pos": [8.62, 0.76, 0.31],
+          "rot": 0,
+          "model": "desk-lamp",
+          "category": "Luci",
+          "parts": [
+            { "mat": "darkMetal", "size": [0.14, 0.02, 0.14], "at": [0, 0.01, 0] },
+            { "mat": "darkMetal", "size": [0.025, 0.3, 0.025], "at": [0, 0.16, 0] },
+            { "mat": "lampCool", "size": [0.22, 0.14, 0.22], "at": [0, 0.36, 0] }
+          ]
+        },
+        { "id": "birch-room-chair-1", "kind": "chair", "label": "Birch room chair 1", "pos": [9.2, 0, 1.34], "rot": 177 },
+        { "id": "birch-room-desk-2", "kind": "desk", "label": "Birch room desk 2", "pos": [11, 0, 0.49], "rot": 180 },
+        { "id": "birch-room-monitor-2", "kind": "monitor", "label": "Birch room monitor 2", "pos": [11, 0.76, 0.29], "rot": 0 },
+        { "id": "birch-room-laptop-1", "kind": "laptop", "label": "Birch room laptop 1", "pos": [11.52, 0.76, 0.57], "rot": 0 },
+        { "id": "birch-room-chair-2", "kind": "chair", "label": "Birch room chair 2", "pos": [11, 0, 1.34], "rot": 184 },
+        { "id": "birch-room-desk-3", "kind": "desk", "label": "Birch room desk 3", "pos": [15.51, 0, 5.3], "rot": 90 },
+        { "id": "birch-room-monitor-3", "kind": "monitor", "label": "Birch room monitor 3", "pos": [15.71, 0.76, 5.3], "rot": 270 },
+        {
+          "id": "birch-room-bottle-1",
+          "kind": "custom",
+          "label": "Birch room bottle 1",
+          "pos": [15.46, 0.76, 4.78],
+          "rot": 270,
+          "model": "bottle",
+          "category": "Oggetti",
+          "parts": [
+            { "mat": "bottleOrange", "size": [0.08, 0.24, 0.08], "at": [0, 0.12, 0] }
+          ]
+        },
+        { "id": "birch-room-chair-3", "kind": "chair", "label": "Birch room chair 3", "pos": [14.66, 0, 5.3], "rot": 90 },
+        { "id": "birch-room-desk-4", "kind": "desk", "label": "Birch room desk 4", "pos": [15.51, 0, 3.5], "rot": 90 },
+        { "id": "birch-room-monitor-4", "kind": "monitor", "label": "Birch room monitor 4", "pos": [15.71, 0.76, 3.5], "rot": 270 },
+        { "id": "birch-room-laptop-2", "kind": "laptop", "label": "Birch room laptop 2", "pos": [15.43, 0.76, 4.02], "rot": 270 },
+        { "id": "birch-room-chair-4", "kind": "chair", "label": "Birch room chair 4", "pos": [14.66, 0, 3.5], "rot": 91 },
+        {
+          "id": "birch-room-round-table-1",
+          "kind": "custom",
+          "label": "Birch room round table 1",
+          "pos": [11.3, 0, 4.5],
+          "rot": 0,
+          "model": "round-table",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "whiteFurn", "size": [0.85, 0.755, 0.85], "at": [0, 0.3775, 0] }
+          ]
+        },
+        {
+          "id": "birch-room-cafe-chair-1",
+          "kind": "custom",
+          "label": "Birch room cafe chair 1",
+          "pos": [10.46, 0, 4.5],
+          "rot": 90,
+          "model": "cafe-chair",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "chairGrey", "size": [0.42, 0.85, 0.44], "at": [0, 0.425, 0] }
+          ]
+        },
+        {
+          "id": "birch-room-cafe-chair-2",
+          "kind": "custom",
+          "label": "Birch room cafe chair 2",
+          "pos": [11.72, 0, 5.227],
+          "rot": 210,
+          "model": "cafe-chair",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "chairGrey", "size": [0.42, 0.85, 0.44], "at": [0, 0.425, 0] }
+          ]
+        },
+        {
+          "id": "birch-room-cafe-chair-3",
+          "kind": "custom",
+          "label": "Birch room cafe chair 3",
+          "pos": [11.72, 0, 3.773],
+          "rot": 330,
+          "model": "cafe-chair",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "chairGrey", "size": [0.42, 0.85, 0.44], "at": [0, 0.425, 0] }
+          ]
+        },
+        {
+          "id": "birch-room-bookcase-1",
+          "kind": "custom",
+          "label": "Birch room bookcase 1",
+          "pos": [13.76, 0, 0.255],
+          "rot": 0,
+          "model": "bookcase",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "whiteFurn", "size": [0.9, 1.9, 0.35], "at": [0, 0.95, 0] }
+          ]
+        },
+        { "id": "birch-room-plant-1", "kind": "plant", "label": "Birch room plant 1", "pos": [15.55, 0, 0.42], "rot": 0, "isTall": true },
+        {
+          "id": "birch-room-whiteboard-framed-1",
+          "kind": "custom",
+          "label": "Birch room whiteboard framed 1",
+          "pos": [15.89, 0.85, 1.91],
+          "rot": 270,
+          "model": "whiteboard-framed",
+          "category": "Oggetti",
+          "parts": [
+            { "mat": "whiteboard", "size": [1.4, 1, 0.06], "at": [0, 0.5, 0] }
+          ]
+        },
+        {
+          "id": "birch-room-sideboard-1",
+          "kind": "custom",
+          "label": "Birch room sideboard 1",
+          "pos": [8.26, 0, 4.21],
+          "rot": 90,
+          "model": "sideboard",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "whiteWall", "size": [1, 1.06, 0.36], "at": [0, 0.53, 0] }
+          ]
+        },
+        { "id": "birch-room-white-coat-stand-1", "kind": "coatStand", "label": "Birch room white coat stand 1", "pos": [11.625, 0, 6.24], "rot": 180, "hasCoats": true, "white": true },
+        {
+          "id": "birch-room-drawers-dark-1",
+          "kind": "custom",
+          "label": "Birch room drawers dark 1",
+          "pos": [12.22, 0, 0.33],
+          "rot": 0,
+          "model": "drawers-dark",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "chairBlack", "size": [0.42, 0.63, 0.5], "at": [0, 0.315, 0] }
+          ]
+        },
+        { "id": "person-9", "kind": "person", "label": "Kai at Birch room", "pos": [14.76, 0, 3.498], "rot": 91, "seated": true },
+        { "id": "person-10", "kind": "person", "label": "Nell at Birch room", "pos": [10.993, 0, 1.24], "rot": 184, "seated": true },
+        { "id": "person-11", "kind": "person", "label": "Pau at Birch room", "pos": [14.76, 0, 5.3], "rot": 90, "seated": true },
+        {
+          "id": "floor-cedar-room",
+          "kind": "custom",
+          "label": "Cedar room floor",
+          "pos": [20, 0, 3.25],
+          "rot": 0,
+          "category": "Pavimento",
+          "isFloor": true,
+          "parts": [
+            { "mat": "oakFloor", "size": [8, 0.16, 6.5], "at": [0, -0.08, 0], "castShadow": false }
+          ]
+        },
+        { "id": "cedar-room-desk-1", "kind": "desk", "label": "Cedar room desk 1", "pos": [19.71, 0, 3.95], "rot": 90 },
+        { "id": "cedar-room-monitor-1", "kind": "monitor", "label": "Cedar room monitor 1", "pos": [19.91, 0.76, 3.95], "rot": 270 },
+        {
+          "id": "cedar-room-desk-lamp-1",
+          "kind": "custom",
+          "label": "Cedar room desk lamp 1",
+          "pos": [19.89, 0.76, 3.37],
+          "rot": 270,
+          "model": "desk-lamp",
+          "category": "Luci",
+          "parts": [
+            { "mat": "darkMetal", "size": [0.14, 0.02, 0.14], "at": [0, 0.01, 0] },
+            { "mat": "darkMetal", "size": [0.025, 0.3, 0.025], "at": [0, 0.16, 0] },
+            { "mat": "lampCool", "size": [0.22, 0.14, 0.22], "at": [0, 0.36, 0] }
+          ]
+        },
+        { "id": "cedar-room-chair-1", "kind": "chair", "label": "Cedar room chair 1", "pos": [18.86, 0, 3.95], "rot": 87 },
+        { "id": "cedar-room-desk-2", "kind": "desk", "label": "Cedar room desk 2", "pos": [20.49, 0, 3.95], "rot": 270 },
+        { "id": "cedar-room-monitor-2", "kind": "monitor", "label": "Cedar room monitor 2", "pos": [20.29, 0.76, 3.95], "rot": 90 },
+        {
+          "id": "cedar-room-desk-lamp-2",
+          "kind": "custom",
+          "label": "Cedar room desk lamp 2",
+          "pos": [20.31, 0.76, 4.53],
+          "rot": 90,
+          "model": "desk-lamp",
+          "category": "Luci",
+          "parts": [
+            { "mat": "darkMetal", "size": [0.14, 0.02, 0.14], "at": [0, 0.01, 0] },
+            { "mat": "darkMetal", "size": [0.025, 0.3, 0.025], "at": [0, 0.16, 0] },
+            { "mat": "lampCool", "size": [0.22, 0.14, 0.22], "at": [0, 0.36, 0] }
+          ]
+        },
+        { "id": "cedar-room-chair-2", "kind": "chair", "label": "Cedar room chair 2", "pos": [21.34, 0, 3.95], "rot": 272 },
+        { "id": "cedar-room-desk-3", "kind": "desk", "label": "Cedar room desk 3", "pos": [19.71, 0, 2.15], "rot": 90 },
+        { "id": "cedar-room-monitor-3", "kind": "monitor", "label": "Cedar room monitor 3", "pos": [19.91, 0.76, 2.15], "rot": 270 },
+        { "id": "cedar-room-laptop-1", "kind": "laptop", "label": "Cedar room laptop 1", "pos": [19.63, 0.76, 2.67], "rot": 270 },
+        { "id": "cedar-room-chair-3", "kind": "chair", "label": "Cedar room chair 3", "pos": [18.86, 0, 2.15], "rot": 88 },
+        { "id": "cedar-room-desk-4", "kind": "desk", "label": "Cedar room desk 4", "pos": [20.49, 0, 2.15], "rot": 270 },
+        { "id": "cedar-room-monitor-4", "kind": "monitor", "label": "Cedar room monitor 4", "pos": [20.29, 0.76, 2.15], "rot": 90 },
+        {
+          "id": "cedar-room-desk-lamp-3",
+          "kind": "custom",
+          "label": "Cedar room desk lamp 3",
+          "pos": [20.31, 0.76, 2.73],
+          "rot": 90,
+          "model": "desk-lamp",
+          "category": "Luci",
+          "parts": [
+            { "mat": "darkMetal", "size": [0.14, 0.02, 0.14], "at": [0, 0.01, 0] },
+            { "mat": "darkMetal", "size": [0.025, 0.3, 0.025], "at": [0, 0.16, 0] },
+            { "mat": "lampCool", "size": [0.22, 0.14, 0.22], "at": [0, 0.36, 0] }
+          ]
+        },
+        { "id": "cedar-room-chair-4", "kind": "chair", "label": "Cedar room chair 4", "pos": [21.34, 0, 2.15], "rot": 270 },
+        {
+          "id": "cedar-room-sideboard-wide-1",
+          "kind": "custom",
+          "label": "Cedar room sideboard wide 1",
+          "pos": [20.01, 0, 0.28],
+          "rot": 0,
+          "model": "sideboard-wide",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "whiteFurn", "size": [1.2, 1.08, 0.4], "at": [0, 0.54, 0] }
+          ]
+        },
+        {
+          "id": "cedar-room-whiteboard-1",
+          "kind": "custom",
+          "label": "Cedar room whiteboard 1",
+          "pos": [23.898, 0.85, 2.26],
+          "rot": 270,
+          "model": "whiteboard",
+          "category": "Oggetti",
+          "parts": [
+            { "mat": "whiteboard", "size": [1.3, 0.9, 0.045], "at": [0, 0.45, 0] }
+          ]
+        },
+        {
+          "id": "cedar-room-cartons-1",
+          "kind": "custom",
+          "label": "Cedar room cartons 1",
+          "pos": [16.275, 0, 5.67],
+          "rot": 90,
+          "model": "cartons",
+          "category": "Oggetti",
+          "parts": [
+            { "mat": "bleacherWood", "size": [1.32, 0.705, 0.39], "at": [0, 0.3525, 0] }
+          ]
+        },
+        { "id": "cedar-room-plant-1", "kind": "plant", "label": "Cedar room plant 1", "pos": [16.45, 0, 0.42], "rot": 0, "isTall": true },
+        {
+          "id": "cedar-room-printer-1",
+          "kind": "custom",
+          "label": "Cedar room printer 1",
+          "pos": [23.67, 0, 4.01],
+          "rot": 270,
+          "model": "printer",
+          "category": "Tech",
+          "parts": [
+            { "mat": "whiteFurn", "size": [0.6, 1.015, 0.5], "at": [0, 0.5075, 0] }
+          ]
+        },
+        {
+          "id": "cedar-room-bookcase-1",
+          "kind": "custom",
+          "label": "Cedar room bookcase 1",
+          "pos": [18.36, 0, 0.255],
+          "rot": 0,
+          "model": "bookcase",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "whiteFurn", "size": [0.9, 1.9, 0.35], "at": [0, 0.95, 0] }
+          ]
+        },
+        {
+          "id": "cedar-room-bookcase-wood-1",
+          "kind": "custom",
+          "label": "Cedar room bookcase wood 1",
+          "pos": [21.76, 0, 0.255],
+          "rot": 0,
+          "model": "bookcase-wood",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "bleacherWood", "size": [0.9, 1.9, 0.35], "at": [0, 0.95, 0] }
+          ]
+        },
+        { "id": "cedar-room-small-plant-1", "kind": "plant", "label": "Cedar room small plant 1", "pos": [23.68, 0, 0.25], "rot": 0, "isTall": false },
+        { "id": "cedar-room-coat-stand-1", "kind": "coatStand", "label": "Cedar room coat stand 1", "pos": [16.26, 0, 3.525], "rot": 90, "hasCoats": true, "white": false },
+        { "id": "person-2", "kind": "person", "label": "Teo at Cedar room", "pos": [18.96, 0, 2.153], "rot": 88, "seated": true },
+        { "id": "person-3", "kind": "person", "label": "Iris at Cedar room", "pos": [21.24, 0, 3.953], "rot": 272, "seated": true },
+        { "id": "person-4", "kind": "person", "label": "Noor at Cedar room", "pos": [18.96, 0, 3.955], "rot": 87, "seated": true },
+        { "id": "person-5", "kind": "person", "label": "Jonas at Cedar room", "pos": [21.24, 0, 2.15], "rot": 270, "seated": true },
+        {
+          "id": "floor-fern-office",
+          "kind": "custom",
+          "label": "Fern office floor",
+          "pos": [2.75, 0, 11.75],
+          "rot": 0,
+          "category": "Pavimento",
+          "isFloor": true,
+          "parts": [
+            { "mat": "oakFloor", "size": [5.5, 0.16, 6.5], "at": [0, -0.08, 0], "castShadow": false }
+          ]
+        },
+        { "id": "fern-office-desk-1", "kind": "desk", "label": "Fern office desk 1", "pos": [2.16, 0, 12.05], "rot": 90 },
+        { "id": "fern-office-monitor-1", "kind": "monitor", "label": "Fern office monitor 1", "pos": [2.36, 0.76, 12.05], "rot": 270 },
+        { "id": "fern-office-laptop-1", "kind": "laptop", "label": "Fern office laptop 1", "pos": [2.08, 0.76, 12.57], "rot": 270 },
+        { "id": "fern-office-chair-1", "kind": "chair", "label": "Fern office chair 1", "pos": [1.31, 0, 12.05], "rot": 92 },
+        { "id": "fern-office-desk-2", "kind": "desk", "label": "Fern office desk 2", "pos": [2.94, 0, 12.05], "rot": 270 },
+        { "id": "fern-office-monitor-2", "kind": "monitor", "label": "Fern office monitor 2", "pos": [2.74, 0.76, 12.05], "rot": 90 },
+        { "id": "fern-office-laptop-2", "kind": "laptop", "label": "Fern office laptop 2", "pos": [3.02, 0.76, 11.53], "rot": 90 },
+        { "id": "fern-office-chair-2", "kind": "chair", "label": "Fern office chair 2", "pos": [3.79, 0, 12.05], "rot": 274 },
+        {
+          "id": "fern-office-bookcase-wood-1",
+          "kind": "custom",
+          "label": "Fern office bookcase wood 1",
+          "pos": [0.66, 0, 8.755],
+          "rot": 0,
+          "model": "bookcase-wood",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "bleacherWood", "size": [0.9, 1.9, 0.35], "at": [0, 0.95, 0] }
+          ]
+        },
+        {
+          "id": "fern-office-bookcase-wood-2",
+          "kind": "custom",
+          "label": "Fern office bookcase wood 2",
+          "pos": [1.66, 0, 8.755],
+          "rot": 0,
+          "model": "bookcase-wood",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "bleacherWood", "size": [0.9, 1.9, 0.35], "at": [0, 0.95, 0] }
+          ]
+        },
+        { "id": "fern-office-plant-1", "kind": "plant", "label": "Fern office plant 1", "pos": [5.05, 0, 14.58], "rot": 180, "isTall": true },
+        { "id": "fern-office-small-plant-1", "kind": "plant", "label": "Fern office small plant 1", "pos": [0.28, 0, 14.75], "rot": 180, "isTall": false },
+        {
+          "id": "fern-office-whiteboard-1",
+          "kind": "custom",
+          "label": "Fern office whiteboard 1",
+          "pos": [5.398, 0.85, 10.46],
+          "rot": 270,
+          "model": "whiteboard",
+          "category": "Oggetti",
+          "parts": [
+            { "mat": "whiteboard", "size": [1.3, 0.9, 0.045], "at": [0, 0.45, 0] }
+          ]
+        },
+        { "id": "fern-office-coat-stand-1", "kind": "coatStand", "label": "Fern office coat stand 1", "pos": [2.725, 0, 8.76], "rot": 0, "hasCoats": true, "white": false },
+        {
+          "id": "floor-gorse-office",
+          "kind": "custom",
+          "label": "Gorse office floor",
+          "pos": [8.25, 0, 11.75],
+          "rot": 0,
+          "category": "Pavimento",
+          "isFloor": true,
+          "parts": [
+            { "mat": "oakFloor", "size": [5.5, 0.16, 6.5], "at": [0, -0.08, 0], "castShadow": false }
+          ]
+        },
+        { "id": "gorse-office-desk-1", "kind": "desk", "label": "Gorse office desk 1", "pos": [10.51, 0, 13.85], "rot": 90 },
+        { "id": "gorse-office-monitor-1", "kind": "monitor", "label": "Gorse office monitor 1", "pos": [10.71, 0.76, 13.85], "rot": 270 },
+        {
+          "id": "gorse-office-desk-lamp-1",
+          "kind": "custom",
+          "label": "Gorse office desk lamp 1",
+          "pos": [10.69, 0.76, 13.27],
+          "rot": 270,
+          "model": "desk-lamp",
+          "category": "Luci",
+          "parts": [
+            { "mat": "darkMetal", "size": [0.14, 0.02, 0.14], "at": [0, 0.01, 0] },
+            { "mat": "darkMetal", "size": [0.025, 0.3, 0.025], "at": [0, 0.16, 0] },
+            { "mat": "lampCool", "size": [0.22, 0.14, 0.22], "at": [0, 0.36, 0] }
+          ]
+        },
+        { "id": "gorse-office-chair-1", "kind": "chair", "label": "Gorse office chair 1", "pos": [9.66, 0, 13.85], "rot": 91 },
+        { "id": "gorse-office-desk-2", "kind": "desk", "label": "Gorse office desk 2", "pos": [10.51, 0, 12.05], "rot": 90 },
+        { "id": "gorse-office-monitor-2", "kind": "monitor", "label": "Gorse office monitor 2", "pos": [10.71, 0.76, 12.05], "rot": 270 },
+        {
+          "id": "gorse-office-bottle-1",
+          "kind": "custom",
+          "label": "Gorse office bottle 1",
+          "pos": [10.46, 0.76, 11.53],
+          "rot": 270,
+          "model": "bottle",
+          "category": "Oggetti",
+          "parts": [
+            { "mat": "bottleOrange", "size": [0.08, 0.24, 0.08], "at": [0, 0.12, 0] }
+          ]
+        },
+        { "id": "gorse-office-chair-2", "kind": "chair", "label": "Gorse office chair 2", "pos": [9.66, 0, 12.05], "rot": 86 },
+        {
+          "id": "gorse-office-round-table-1",
+          "kind": "custom",
+          "label": "Gorse office round table 1",
+          "pos": [7.35, 0, 12.6],
+          "rot": 0,
+          "model": "round-table",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "whiteFurn", "size": [0.85, 0.755, 0.85], "at": [0, 0.3775, 0] }
+          ]
+        },
+        {
+          "id": "gorse-office-sofa-1",
+          "kind": "custom",
+          "label": "Gorse office sofa 1",
+          "pos": [5.96, 0, 12.51],
+          "rot": 90,
+          "model": "sofa",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "leatherBlack", "size": [1.6, 0.83, 0.76], "at": [0, 0.415, 0] }
+          ]
+        },
+        {
+          "id": "gorse-office-bookcase-1",
+          "kind": "custom",
+          "label": "Gorse office bookcase 1",
+          "pos": [7.76, 0, 8.755],
+          "rot": 0,
+          "model": "bookcase",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "whiteFurn", "size": [0.9, 1.9, 0.35], "at": [0, 0.95, 0] }
+          ]
+        },
+        {
+          "id": "gorse-office-picture-1",
+          "kind": "custom",
+          "label": "Gorse office picture 1",
+          "pos": [6.76, 1.25, 8.602],
+          "rot": 0,
+          "model": "picture",
+          "category": "Oggetti",
+          "parts": [
+            { "mat": "bleacherWood", "size": [0.9, 0.6, 0.043], "at": [0, 0.3, 0] }
+          ]
+        },
+        { "id": "gorse-office-plant-1", "kind": "plant", "label": "Gorse office plant 1", "pos": [5.92, 0, 14.55], "rot": 90, "isTall": true },
+        { "id": "gorse-office-small-plant-1", "kind": "plant", "label": "Gorse office small plant 1", "pos": [5.75, 0, 10.58], "rot": 90, "isTall": false },
+        { "id": "gorse-office-white-coat-stand-1", "kind": "coatStand", "label": "Gorse office white coat stand 1", "pos": [6.025, 0, 8.76], "rot": 0, "hasCoats": true, "white": true },
+        {
+          "id": "gorse-office-backpack-1",
+          "kind": "custom",
+          "label": "Gorse office backpack 1",
+          "pos": [7.96, 0, 14.813],
+          "rot": 180,
+          "model": "backpack",
+          "category": "Oggetti",
+          "parts": [
+            { "mat": "chairBlack", "size": [0.3, 0.42, 0.215], "at": [0, 0.21, 0] }
+          ]
+        },
+        {
+          "id": "floor-hazel-office",
+          "kind": "custom",
+          "label": "Hazel office floor",
+          "pos": [30.25, 0, 11.75],
+          "rot": 0,
+          "category": "Pavimento",
+          "isFloor": true,
+          "parts": [
+            { "mat": "oakFloor", "size": [3.5, 0.16, 6.5], "at": [0, -0.08, 0], "castShadow": false }
+          ]
+        },
+        { "id": "hazel-office-desk-1", "kind": "desk", "label": "Hazel office desk 1", "pos": [30.5, 0, 12.7], "rot": 180 },
+        { "id": "hazel-office-wide-monitor-1", "kind": "monitor", "label": "Hazel office wide monitor 1", "pos": [30.5, 0.76, 12.5], "rot": 0, "ultrawide": true },
+        { "id": "hazel-office-chair-1", "kind": "chair", "label": "Hazel office chair 1", "pos": [30.5, 0, 13.55], "rot": 183 },
+        { "id": "hazel-office-plant-1", "kind": "plant", "label": "Hazel office plant 1", "pos": [28.95, 0, 14.58], "rot": 180, "isTall": true },
+        {
+          "id": "hazel-office-bookcase-1",
+          "kind": "custom",
+          "label": "Hazel office bookcase 1",
+          "pos": [31.26, 0, 8.755],
+          "rot": 0,
+          "model": "bookcase",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "whiteFurn", "size": [0.9, 1.9, 0.35], "at": [0, 0.95, 0] }
+          ]
+        },
+        {
+          "id": "hazel-office-whiteboard-1",
+          "kind": "custom",
+          "label": "Hazel office whiteboard 1",
+          "pos": [31.898, 0.85, 11.06],
+          "rot": 270,
+          "model": "whiteboard",
+          "category": "Oggetti",
+          "parts": [
+            { "mat": "whiteboard", "size": [1.3, 0.9, 0.045], "at": [0, 0.45, 0] }
+          ]
+        },
+        {
+          "id": "hazel-office-drawers-wide-1",
+          "kind": "custom",
+          "label": "Hazel office drawers wide 1",
+          "pos": [31.56, 0, 14.67],
+          "rot": 180,
+          "model": "drawers-wide",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "greyMetal", "size": [0.5, 0.645, 0.5], "at": [0, 0.3225, 0] }
+          ]
+        },
+        {
+          "id": "floor-ivy-office",
+          "kind": "custom",
+          "label": "Ivy office floor",
+          "pos": [33.75, 0, 11.75],
+          "rot": 0,
+          "category": "Pavimento",
+          "isFloor": true,
+          "parts": [
+            { "mat": "oakFloor", "size": [3.5, 0.16, 6.5], "at": [0, -0.08, 0], "castShadow": false }
+          ]
+        },
+        { "id": "ivy-office-desk-1", "kind": "desk", "label": "Ivy office desk 1", "pos": [35.01, 0, 12.35], "rot": 90 },
+        { "id": "ivy-office-monitor-1", "kind": "monitor", "label": "Ivy office monitor 1", "pos": [35.21, 0.76, 12.35], "rot": 270 },
+        { "id": "ivy-office-laptop-1", "kind": "laptop", "label": "Ivy office laptop 1", "pos": [34.93, 0.76, 12.87], "rot": 270 },
+        { "id": "ivy-office-chair-1", "kind": "chair", "label": "Ivy office chair 1", "pos": [34.16, 0, 12.35], "rot": 88 },
+        {
+          "id": "ivy-office-bookcase-wood-1",
+          "kind": "custom",
+          "label": "Ivy office bookcase wood 1",
+          "pos": [34.66, 0, 8.755],
+          "rot": 0,
+          "model": "bookcase-wood",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "bleacherWood", "size": [0.9, 1.9, 0.35], "at": [0, 0.95, 0] }
+          ]
+        },
+        {
+          "id": "ivy-office-beanbag-1",
+          "kind": "custom",
+          "label": "Ivy office beanbag 1",
+          "pos": [32.44, 0, 13.175],
+          "rot": 90,
+          "model": "beanbag",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "poufBlue", "size": [0.73, 0.63, 0.72], "at": [0, 0.315, 0] }
+          ]
+        },
+        { "id": "ivy-office-plant-1", "kind": "plant", "label": "Ivy office plant 1", "pos": [35.05, 0, 14.58], "rot": 180, "isTall": true },
+        { "id": "ivy-office-coat-stand-1", "kind": "coatStand", "label": "Ivy office coat stand 1", "pos": [32.26, 0, 11.125], "rot": 90, "hasCoats": true, "white": false },
+        { "id": "person-1", "kind": "person", "label": "Mara at Ivy office", "pos": [34.26, 0, 12.353], "rot": 88, "seated": true },
+        {
+          "id": "floor-open-space",
+          "kind": "custom",
+          "label": "Open space floor",
+          "pos": [7, 0, 19.5],
+          "rot": 0,
+          "category": "Pavimento",
+          "isFloor": true,
+          "parts": [
+            { "mat": "oakFloor", "size": [14, 0.16, 9], "at": [0, -0.08, 0], "castShadow": false }
+          ]
+        },
+        { "id": "open-space-desk-1", "kind": "desk", "label": "Open space desk 1", "pos": [2.51, 0, 21], "rot": 90 },
+        { "id": "open-space-monitor-1", "kind": "monitor", "label": "Open space monitor 1", "pos": [2.71, 0.76, 21], "rot": 270 },
+        {
+          "id": "open-space-bottle-blue-1",
+          "kind": "custom",
+          "label": "Open space bottle blue 1",
+          "pos": [2.51, 0.76, 21.55],
+          "rot": 270,
+          "model": "bottle-blue",
+          "category": "Oggetti",
+          "parts": [
+            { "mat": "bottleBlue", "size": [0.08, 0.24, 0.08], "at": [0, 0.12, 0] }
+          ]
+        },
+        { "id": "open-space-chair-1", "kind": "chair", "label": "Open space chair 1", "pos": [1.66, 0, 21], "rot": 86 },
+        { "id": "open-space-desk-2", "kind": "desk", "label": "Open space desk 2", "pos": [3.29, 0, 21], "rot": 270 },
+        { "id": "open-space-monitor-2", "kind": "monitor", "label": "Open space monitor 2", "pos": [3.09, 0.76, 21], "rot": 90 },
+        {
+          "id": "open-space-desk-lamp-1",
+          "kind": "custom",
+          "label": "Open space desk lamp 1",
+          "pos": [3.11, 0.76, 21.58],
+          "rot": 90,
+          "model": "desk-lamp",
+          "category": "Luci",
+          "parts": [
+            { "mat": "darkMetal", "size": [0.14, 0.02, 0.14], "at": [0, 0.01, 0] },
+            { "mat": "darkMetal", "size": [0.025, 0.3, 0.025], "at": [0, 0.16, 0] },
+            { "mat": "lampCool", "size": [0.22, 0.14, 0.22], "at": [0, 0.36, 0] }
+          ]
+        },
+        { "id": "open-space-chair-2", "kind": "chair", "label": "Open space chair 2", "pos": [4.14, 0, 21], "rot": 273 },
+        { "id": "open-space-desk-3", "kind": "desk", "label": "Open space desk 3", "pos": [2.51, 0, 19.2], "rot": 90 },
+        { "id": "open-space-wide-monitor-1", "kind": "monitor", "label": "Open space wide monitor 1", "pos": [2.71, 0.76, 19.2], "rot": 270, "ultrawide": true },
+        {
+          "id": "open-space-desk-lamp-2",
+          "kind": "custom",
+          "label": "Open space desk lamp 2",
+          "pos": [2.69, 0.76, 18.62],
+          "rot": 270,
+          "model": "desk-lamp",
+          "category": "Luci",
+          "parts": [
+            { "mat": "darkMetal", "size": [0.14, 0.02, 0.14], "at": [0, 0.01, 0] },
+            { "mat": "darkMetal", "size": [0.025, 0.3, 0.025], "at": [0, 0.16, 0] },
+            { "mat": "lampCool", "size": [0.22, 0.14, 0.22], "at": [0, 0.36, 0] }
+          ]
+        },
+        { "id": "open-space-chair-3", "kind": "chair", "label": "Open space chair 3", "pos": [1.66, 0, 19.2], "rot": 92 },
+        { "id": "open-space-desk-4", "kind": "desk", "label": "Open space desk 4", "pos": [3.29, 0, 19.2], "rot": 270 },
+        { "id": "open-space-monitor-3", "kind": "monitor", "label": "Open space monitor 3", "pos": [3.09, 0.76, 19.2], "rot": 90 },
+        { "id": "open-space-laptop-1", "kind": "laptop", "label": "Open space laptop 1", "pos": [3.37, 0.76, 18.68], "rot": 90 },
+        { "id": "open-space-chair-4", "kind": "chair", "label": "Open space chair 4", "pos": [4.14, 0, 19.2], "rot": 269 },
+        { "id": "open-space-desk-5", "kind": "desk", "label": "Open space desk 5", "pos": [2.51, 0, 17.4], "rot": 90 },
+        { "id": "open-space-monitor-4", "kind": "monitor", "label": "Open space monitor 4", "pos": [2.71, 0.76, 17.4], "rot": 270 },
+        { "id": "open-space-chair-5", "kind": "chair", "label": "Open space chair 5", "pos": [1.66, 0, 17.4], "rot": 94 },
+        { "id": "open-space-desk-6", "kind": "desk", "label": "Open space desk 6", "pos": [3.29, 0, 17.4], "rot": 270 },
+        { "id": "open-space-monitor-5", "kind": "monitor", "label": "Open space monitor 5", "pos": [3.09, 0.76, 17.4], "rot": 90 },
+        { "id": "open-space-chair-6", "kind": "chair", "label": "Open space chair 6", "pos": [4.14, 0, 17.4], "rot": 271 },
+        { "id": "open-space-desk-7", "kind": "desk", "label": "Open space desk 7", "pos": [8.31, 0, 21.8], "rot": 90 },
+        { "id": "open-space-monitor-6", "kind": "monitor", "label": "Open space monitor 6", "pos": [8.51, 0.76, 21.8], "rot": 270 },
+        {
+          "id": "open-space-desk-lamp-3",
+          "kind": "custom",
+          "label": "Open space desk lamp 3",
+          "pos": [8.49, 0.76, 21.22],
+          "rot": 270,
+          "model": "desk-lamp",
+          "category": "Luci",
+          "parts": [
+            { "mat": "darkMetal", "size": [0.14, 0.02, 0.14], "at": [0, 0.01, 0] },
+            { "mat": "darkMetal", "size": [0.025, 0.3, 0.025], "at": [0, 0.16, 0] },
+            { "mat": "lampCool", "size": [0.22, 0.14, 0.22], "at": [0, 0.36, 0] }
+          ]
+        },
+        { "id": "open-space-chair-7", "kind": "chair", "label": "Open space chair 7", "pos": [7.46, 0, 21.8], "rot": 87 },
+        { "id": "open-space-desk-8", "kind": "desk", "label": "Open space desk 8", "pos": [9.09, 0, 21.8], "rot": 270 },
+        { "id": "open-space-monitor-7", "kind": "monitor", "label": "Open space monitor 7", "pos": [8.89, 0.76, 21.8], "rot": 90 },
+        {
+          "id": "open-space-bottle-blue-2",
+          "kind": "custom",
+          "label": "Open space bottle blue 2",
+          "pos": [9.09, 0.76, 21.25],
+          "rot": 90,
+          "model": "bottle-blue",
+          "category": "Oggetti",
+          "parts": [
+            { "mat": "bottleBlue", "size": [0.08, 0.24, 0.08], "at": [0, 0.12, 0] }
+          ]
+        },
+        { "id": "open-space-chair-8", "kind": "chair", "label": "Open space chair 8", "pos": [9.94, 0, 21.8], "rot": 272 },
+        { "id": "open-space-desk-9", "kind": "desk", "label": "Open space desk 9", "pos": [8.31, 0, 20], "rot": 90 },
+        { "id": "open-space-monitor-8", "kind": "monitor", "label": "Open space monitor 8", "pos": [8.51, 0.76, 20], "rot": 270 },
+        {
+          "id": "open-space-bottle-1",
+          "kind": "custom",
+          "label": "Open space bottle 1",
+          "pos": [8.26, 0.76, 19.48],
+          "rot": 270,
+          "model": "bottle",
+          "category": "Oggetti",
+          "parts": [
+            { "mat": "bottleOrange", "size": [0.08, 0.24, 0.08], "at": [0, 0.12, 0] }
+          ]
+        },
+        { "id": "open-space-chair-9", "kind": "chair", "label": "Open space chair 9", "pos": [7.46, 0, 20], "rot": 87 },
+        { "id": "open-space-desk-10", "kind": "desk", "label": "Open space desk 10", "pos": [9.09, 0, 20], "rot": 270 },
+        { "id": "open-space-wide-monitor-2", "kind": "monitor", "label": "Open space wide monitor 2", "pos": [8.89, 0.76, 20], "rot": 90, "ultrawide": true },
+        { "id": "open-space-laptop-2", "kind": "laptop", "label": "Open space laptop 2", "pos": [9.17, 0.76, 19.48], "rot": 90 },
+        { "id": "open-space-chair-10", "kind": "chair", "label": "Open space chair 10", "pos": [9.94, 0, 20], "rot": 271 },
+        { "id": "open-space-desk-11", "kind": "desk", "label": "Open space desk 11", "pos": [8.31, 0, 18.2], "rot": 90 },
+        { "id": "open-space-wide-monitor-3", "kind": "monitor", "label": "Open space wide monitor 3", "pos": [8.51, 0.76, 18.2], "rot": 270, "ultrawide": true },
+        {
+          "id": "open-space-bottle-2",
+          "kind": "custom",
+          "label": "Open space bottle 2",
+          "pos": [8.26, 0.76, 17.68],
+          "rot": 270,
+          "model": "bottle",
+          "category": "Oggetti",
+          "parts": [
+            { "mat": "bottleOrange", "size": [0.08, 0.24, 0.08], "at": [0, 0.12, 0] }
+          ]
+        },
+        { "id": "open-space-chair-11", "kind": "chair", "label": "Open space chair 11", "pos": [7.46, 0, 18.2], "rot": 93 },
+        { "id": "open-space-desk-12", "kind": "desk", "label": "Open space desk 12", "pos": [9.09, 0, 18.2], "rot": 270 },
+        { "id": "open-space-wide-monitor-4", "kind": "monitor", "label": "Open space wide monitor 4", "pos": [8.89, 0.76, 18.2], "rot": 90, "ultrawide": true },
+        {
+          "id": "open-space-bottle-blue-3",
+          "kind": "custom",
+          "label": "Open space bottle blue 3",
+          "pos": [9.09, 0.76, 17.65],
+          "rot": 90,
+          "model": "bottle-blue",
+          "category": "Oggetti",
+          "parts": [
+            { "mat": "bottleBlue", "size": [0.08, 0.24, 0.08], "at": [0, 0.12, 0] }
+          ]
+        },
+        { "id": "open-space-chair-12", "kind": "chair", "label": "Open space chair 12", "pos": [9.94, 0, 18.2], "rot": 268 },
+        { "id": "open-space-plant-1", "kind": "plant", "label": "Open space plant 1", "pos": [5.8, 0, 17.8], "rot": 0, "isTall": true },
+        { "id": "open-space-plant-2", "kind": "plant", "label": "Open space plant 2", "pos": [5.8, 0, 20.6], "rot": 0, "isTall": true },
+        {
+          "id": "open-space-sideboard-1",
+          "kind": "custom",
+          "label": "Open space sideboard 1",
+          "pos": [1.41, 0, 15.26],
+          "rot": 0,
+          "model": "sideboard",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "whiteWall", "size": [1, 1.06, 0.36], "at": [0, 0.53, 0] }
+          ]
+        },
+        {
+          "id": "open-space-sideboard-wide-1",
+          "kind": "custom",
+          "label": "Open space sideboard wide 1",
+          "pos": [2.81, 0, 15.28],
+          "rot": 0,
+          "model": "sideboard-wide",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "whiteFurn", "size": [1.2, 1.08, 0.4], "at": [0, 0.54, 0] }
+          ]
+        },
+        {
+          "id": "open-space-whiteboard-magnetic-1",
+          "kind": "custom",
+          "label": "Open space whiteboard magnetic 1",
+          "pos": [5.835, 0.75, 15.12],
+          "rot": 0,
+          "model": "whiteboard-magnetic",
+          "category": "Oggetti",
+          "parts": [
+            { "mat": "whiteboard", "size": [1.65, 1.2, 0.08], "at": [0, 0.6, 0] }
+          ]
+        },
+        {
+          "id": "open-space-cupboards-1",
+          "kind": "custom",
+          "label": "Open space cupboards 1",
+          "pos": [8.71, 0, 15.13],
+          "rot": 0,
+          "model": "cupboards",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "whiteWall", "size": [2.4, 1.95, 0.1], "at": [0, 0.975, 0] }
+          ]
+        },
+        { "id": "open-space-plant-3", "kind": "plant", "label": "Open space plant 3", "pos": [0.45, 0, 15.42], "rot": 0, "isTall": true },
+        {
+          "id": "open-space-copier-1",
+          "kind": "custom",
+          "label": "Open space copier 1",
+          "pos": [13.59, 0, 18.19],
+          "rot": 270,
+          "model": "copier",
+          "category": "Tech",
+          "parts": [
+            { "mat": "chairBlack", "size": [0.76, 1.22, 0.66], "at": [0, 0.61, 0] }
+          ]
+        },
+        {
+          "id": "open-space-lockers-1",
+          "kind": "custom",
+          "label": "Open space lockers 1",
+          "pos": [13.675, 0, 19.67],
+          "rot": 270,
+          "model": "lockers",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "lockerFront", "size": [1.32, 1.88, 0.49], "at": [0, 0.94, 0] }
+          ]
+        },
+        {
+          "id": "open-space-lockers-2",
+          "kind": "custom",
+          "label": "Open space lockers 2",
+          "pos": [13.675, 0, 21.07],
+          "rot": 270,
+          "model": "lockers",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "lockerFront", "size": [1.32, 1.88, 0.49], "at": [0, 0.94, 0] }
+          ]
+        },
+        { "id": "open-space-plant-4", "kind": "plant", "label": "Open space plant 4", "pos": [13.58, 0, 23.55], "rot": 270, "isTall": true },
+        {
+          "id": "open-space-bookcase-wood-1",
+          "kind": "custom",
+          "label": "Open space bookcase wood 1",
+          "pos": [0.255, 0, 16.26],
+          "rot": 90,
+          "model": "bookcase-wood",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "bleacherWood", "size": [0.9, 1.9, 0.35], "at": [0, 0.95, 0] }
+          ]
+        },
+        { "id": "open-space-small-plant-1", "kind": "plant", "label": "Open space small plant 1", "pos": [0.25, 0, 19.98], "rot": 90, "isTall": false },
+        { "id": "open-space-coat-stand-1", "kind": "coatStand", "label": "Open space coat stand 1", "pos": [6.325, 0, 23.74], "rot": 180, "hasCoats": true, "white": false },
+        {
+          "id": "open-space-drawers-1",
+          "kind": "custom",
+          "label": "Open space drawers 1",
+          "pos": [0.33, 0, 22.22],
+          "rot": 90,
+          "model": "drawers",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "greyMetal", "size": [0.42, 0.63, 0.5], "at": [0, 0.315, 0] }
+          ]
+        },
+        { "id": "open-space-blue-bin-1", "kind": "bin", "label": "Open space blue bin 1", "pos": [0.675, 0, 23.745], "rot": 180, "color": "blue" },
+        { "id": "open-space-yellow-bin-1", "kind": "bin", "label": "Open space yellow bin 1", "pos": [1.275, 0, 23.745], "rot": 180, "color": "yellow" },
+        { "id": "open-space-extinguisher-1", "kind": "extinguisher", "label": "Open space extinguisher 1", "pos": [13.84, 0, 22.23], "rot": 270 },
+        { "id": "person-6", "kind": "person", "label": "Lena at Open space", "pos": [9.84, 0, 20.002], "rot": 271, "seated": true },
+        { "id": "person-7", "kind": "person", "label": "Omar at Open space", "pos": [7.56, 0, 18.195], "rot": 93, "seated": true },
+        { "id": "person-8", "kind": "person", "label": "Vera at Open space", "pos": [9.84, 0, 18.197], "rot": 268, "seated": true }
+      ]
+    },
+    {
+      "name": "Common rooms",
+      "blocks": [
+        {
+          "id": "floor-harbour-meeting-room",
+          "kind": "custom",
+          "label": "Harbour meeting room floor",
+          "pos": [28.5, 0, 3.25],
+          "rot": 0,
+          "category": "Pavimento",
+          "isFloor": true,
+          "parts": [
+            { "mat": "oakFloor", "size": [9, 0.16, 6.5], "at": [0, -0.08, 0], "castShadow": false }
+          ]
+        },
+        { "id": "harbour-meeting-room-meeting-table-1", "kind": "desk", "label": "Harbour meeting room meeting table 1", "pos": [28.5, 0, 3.25], "rot": 0, "model": "meeting-table", "w": 3.2499999999999996, "d": 1.3 },
+        { "id": "harbour-meeting-room-chair-1", "kind": "chair", "label": "Harbour meeting room chair 1", "pos": [27.55, 0, 2.2], "rot": 0 },
+        { "id": "harbour-meeting-room-chair-2", "kind": "chair", "label": "Harbour meeting room chair 2", "pos": [27.55, 0, 4.3], "rot": 180 },
+        { "id": "harbour-meeting-room-chair-3", "kind": "chair", "label": "Harbour meeting room chair 3", "pos": [28.5, 0, 2.2], "rot": 0 },
+        { "id": "harbour-meeting-room-chair-4", "kind": "chair", "label": "Harbour meeting room chair 4", "pos": [28.5, 0, 4.3], "rot": 180 },
+        { "id": "harbour-meeting-room-chair-5", "kind": "chair", "label": "Harbour meeting room chair 5", "pos": [29.45, 0, 2.2], "rot": 0 },
+        { "id": "harbour-meeting-room-chair-6", "kind": "chair", "label": "Harbour meeting room chair 6", "pos": [29.45, 0, 4.3], "rot": 180 },
+        { "id": "harbour-meeting-room-chair-7", "kind": "chair", "label": "Harbour meeting room chair 7", "pos": [26.475, 0, 3.25], "rot": 90 },
+        { "id": "harbour-meeting-room-chair-8", "kind": "chair", "label": "Harbour meeting room chair 8", "pos": [30.525, 0, 3.25], "rot": 270 },
+        {
+          "id": "harbour-meeting-room-tv-cart-1",
+          "kind": "custom",
+          "label": "Harbour meeting room tv cart 1",
+          "pos": [32.645, 0, 3.235],
+          "rot": 270,
+          "model": "tv-cart",
+          "category": "Tech",
+          "parts": [
+            { "mat": "darkMetal", "size": [0.95, 1.9, 0.55], "at": [0, 0.95, 0] },
+            { "mat": "chairBlack", "size": [1.65, 0.96, 0.08], "at": [0, 1.45, 0] },
+            { "mat": "codeScreen", "size": [1.54, 0.86, 0.02], "at": [0, 1.45, 0.045] }
+          ]
+        },
+        {
+          "id": "harbour-meeting-room-whiteboard-framed-1",
+          "kind": "custom",
+          "label": "Harbour meeting room whiteboard framed 1",
+          "pos": [26.71, 0.85, 0.11],
+          "rot": 0,
+          "model": "whiteboard-framed",
+          "category": "Oggetti",
+          "parts": [
+            { "mat": "whiteboard", "size": [1.4, 1, 0.06], "at": [0, 0.5, 0] }
+          ]
+        },
+        {
+          "id": "harbour-meeting-room-sideboard-wide-1",
+          "kind": "custom",
+          "label": "Harbour meeting room sideboard wide 1",
+          "pos": [28.91, 0, 0.28],
+          "rot": 0,
+          "model": "sideboard-wide",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "whiteFurn", "size": [1.2, 1.08, 0.4], "at": [0, 0.54, 0] }
+          ]
+        },
+        { "id": "harbour-meeting-room-plant-1", "kind": "plant", "label": "Harbour meeting room plant 1", "pos": [32.55, 0, 0.42], "rot": 0, "isTall": true },
+        { "id": "harbour-meeting-room-plant-2", "kind": "plant", "label": "Harbour meeting room plant 2", "pos": [24.45, 0, 0.42], "rot": 0, "isTall": true },
+        { "id": "harbour-meeting-room-small-plant-1", "kind": "plant", "label": "Harbour meeting room small plant 1", "pos": [32.75, 0, 6.18], "rot": 270, "isTall": false },
+        { "id": "harbour-meeting-room-coat-stand-1", "kind": "coatStand", "label": "Harbour meeting room coat stand 1", "pos": [28.525, 0, 6.24], "rot": 180, "hasCoats": true, "white": false },
+        {
+          "id": "floor-phone-booths",
+          "kind": "custom",
+          "label": "Phone booths floor",
+          "pos": [35.5, 0, 3.25],
+          "rot": 0,
+          "category": "Pavimento",
+          "isFloor": true,
+          "parts": [
+            { "mat": "tileFloor", "size": [5, 0.16, 6.5], "at": [0, -0.08, 0], "castShadow": false }
+          ]
+        },
+        { "id": "phone-booths-booth-1", "kind": "phoneBooth", "label": "Phone booths booth 1", "pos": [33.82, 0, 0.69], "rot": 0 },
+        { "id": "phone-booths-booth-2", "kind": "phoneBooth", "label": "Phone booths booth 2", "pos": [35.12, 0, 0.69], "rot": 0 },
+        { "id": "phone-booths-plant-1", "kind": "plant", "label": "Phone booths plant 1", "pos": [37.55, 0, 0.42], "rot": 0, "isTall": true },
+        {
+          "id": "phone-booths-copier-1",
+          "kind": "custom",
+          "label": "Phone booths copier 1",
+          "pos": [37.59, 0, 2.19],
+          "rot": 270,
+          "model": "copier",
+          "category": "Tech",
+          "parts": [
+            { "mat": "chairBlack", "size": [0.76, 1.22, 0.66], "at": [0, 0.61, 0] }
+          ]
+        },
+        {
+          "id": "phone-booths-printer-1",
+          "kind": "custom",
+          "label": "Phone booths printer 1",
+          "pos": [37.67, 0, 3.01],
+          "rot": 270,
+          "model": "printer",
+          "category": "Tech",
+          "parts": [
+            { "mat": "whiteFurn", "size": [0.6, 1.015, 0.5], "at": [0, 0.5075, 0] }
+          ]
+        },
+        {
+          "id": "phone-booths-lockers-1",
+          "kind": "custom",
+          "label": "Phone booths lockers 1",
+          "pos": [37.675, 0, 4.57],
+          "rot": 270,
+          "model": "lockers",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "lockerFront", "size": [1.32, 1.88, 0.49], "at": [0, 0.94, 0] }
+          ]
+        },
+        {
+          "id": "phone-booths-cartons-1",
+          "kind": "custom",
+          "label": "Phone booths cartons 1",
+          "pos": [33.275, 0, 5.17],
+          "rot": 90,
+          "model": "cartons",
+          "category": "Oggetti",
+          "parts": [
+            { "mat": "bleacherWood", "size": [1.32, 0.705, 0.39], "at": [0, 0.3525, 0] }
+          ]
+        },
+        { "id": "phone-booths-small-plant-1", "kind": "plant", "label": "Phone booths small plant 1", "pos": [33.25, 0, 3.28], "rot": 90, "isTall": false },
+        {
+          "id": "phone-booths-round-table-1",
+          "kind": "custom",
+          "label": "Phone booths round table 1",
+          "pos": [35.3, 0, 4.15],
+          "rot": 0,
+          "model": "round-table",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "whiteFurn", "size": [0.85, 0.755, 0.85], "at": [0, 0.3775, 0] }
+          ]
+        },
+        {
+          "id": "phone-booths-stool-1",
+          "kind": "custom",
+          "label": "Phone booths stool 1",
+          "pos": [34.925, 0, 3.5],
+          "rot": 30,
+          "model": "stool",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "whiteFurn", "size": [0.34, 0.67, 0.34], "at": [0, 0.335, 0] }
+          ]
+        },
+        {
+          "id": "phone-booths-stool-2",
+          "kind": "custom",
+          "label": "Phone booths stool 2",
+          "pos": [34.925, 0, 4.8],
+          "rot": 150,
+          "model": "stool",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "whiteFurn", "size": [0.34, 0.67, 0.34], "at": [0, 0.335, 0] }
+          ]
+        },
+        {
+          "id": "phone-booths-stool-3",
+          "kind": "custom",
+          "label": "Phone booths stool 3",
+          "pos": [36.05, 0, 4.15],
+          "rot": 270,
+          "model": "stool",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "whiteFurn", "size": [0.34, 0.67, 0.34], "at": [0, 0.335, 0] }
+          ]
+        },
+        {
+          "id": "floor-lantern-meeting-room",
+          "kind": "custom",
+          "label": "Lantern meeting room floor",
+          "pos": [41, 0, 3.25],
+          "rot": 0,
+          "category": "Pavimento",
+          "isFloor": true,
+          "parts": [
+            { "mat": "oakFloor", "size": [6, 0.16, 6.5], "at": [0, -0.08, 0], "castShadow": false }
+          ]
+        },
+        { "id": "lantern-meeting-room-meeting-table-1", "kind": "desk", "label": "Lantern meeting room meeting table 1", "pos": [41.2, 0, 3.25], "rot": 0, "model": "meeting-table", "w": 1.4, "d": 1.4 },
+        { "id": "lantern-meeting-room-chair-1", "kind": "chair", "label": "Lantern meeting room chair 1", "pos": [41.2, 0, 2.17], "rot": 0 },
+        { "id": "lantern-meeting-room-chair-2", "kind": "chair", "label": "Lantern meeting room chair 2", "pos": [40.12, 0, 3.25], "rot": 90 },
+        { "id": "lantern-meeting-room-chair-3", "kind": "chair", "label": "Lantern meeting room chair 3", "pos": [41.2, 0, 4.33], "rot": 180 },
+        { "id": "lantern-meeting-room-chair-4", "kind": "chair", "label": "Lantern meeting room chair 4", "pos": [42.28, 0, 3.25], "rot": 270 },
+        {
+          "id": "lantern-meeting-room-whiteboard-magnetic-1",
+          "kind": "custom",
+          "label": "Lantern meeting room whiteboard magnetic 1",
+          "pos": [43.88, 0.75, 3.235],
+          "rot": 270,
+          "model": "whiteboard-magnetic",
+          "category": "Oggetti",
+          "parts": [
+            { "mat": "whiteboard", "size": [1.65, 1.2, 0.08], "at": [0, 0.6, 0] }
+          ]
+        },
+        {
+          "id": "lantern-meeting-room-bookcase-1",
+          "kind": "custom",
+          "label": "Lantern meeting room bookcase 1",
+          "pos": [39.16, 0, 0.255],
+          "rot": 0,
+          "model": "bookcase",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "whiteFurn", "size": [0.9, 1.9, 0.35], "at": [0, 0.95, 0] }
+          ]
+        },
+        {
+          "id": "lantern-meeting-room-bookcase-2",
+          "kind": "custom",
+          "label": "Lantern meeting room bookcase 2",
+          "pos": [40.16, 0, 0.255],
+          "rot": 0,
+          "model": "bookcase",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "whiteFurn", "size": [0.9, 1.9, 0.35], "at": [0, 0.95, 0] }
+          ]
+        },
+        { "id": "lantern-meeting-room-plant-1", "kind": "plant", "label": "Lantern meeting room plant 1", "pos": [43.55, 0, 0.42], "rot": 0, "isTall": true },
+        { "id": "lantern-meeting-room-small-plant-1", "kind": "plant", "label": "Lantern meeting room small plant 1", "pos": [43.68, 0, 6.25], "rot": 180, "isTall": false },
+        { "id": "lantern-meeting-room-white-coat-stand-1", "kind": "coatStand", "label": "Lantern meeting room white coat stand 1", "pos": [38.26, 0, 3.525], "rot": 90, "hasCoats": true, "white": true },
+        {
+          "id": "floor-main-corridor",
+          "kind": "custom",
+          "label": "Main corridor floor",
+          "pos": [22, 0, 7.5],
+          "rot": 0,
+          "category": "Pavimento",
+          "isFloor": true,
+          "parts": [
+            { "mat": "tileFloor", "size": [44, 0.16, 2], "at": [0, -0.08, 0], "castShadow": false }
+          ]
+        },
+        { "id": "main-corridor-plant-1", "kind": "plant", "label": "Main corridor plant 1", "pos": [0.42, 0, 7.45], "rot": 90, "isTall": true },
+        {
+          "id": "main-corridor-cupboards-1",
+          "kind": "custom",
+          "label": "Main corridor cupboards 1",
+          "pos": [2.61, 0, 6.63],
+          "rot": 0,
+          "model": "cupboards",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "whiteWall", "size": [2.4, 1.95, 0.1], "at": [0, 0.975, 0] }
+          ]
+        },
+        { "id": "main-corridor-extinguisher-1", "kind": "extinguisher", "label": "Main corridor extinguisher 1", "pos": [11.83, 0, 6.66], "rot": 0 },
+        { "id": "main-corridor-small-plant-1", "kind": "plant", "label": "Main corridor small plant 1", "pos": [8.58, 0, 8.25], "rot": 180, "isTall": false },
+        { "id": "main-corridor-yellow-bin-1", "kind": "bin", "label": "Main corridor yellow bin 1", "pos": [18.875, 0, 8.245], "rot": 180, "color": "yellow" },
+        { "id": "main-corridor-blue-bin-1", "kind": "bin", "label": "Main corridor blue bin 1", "pos": [19.375, 0, 8.245], "rot": 180, "color": "blue" },
+        { "id": "main-corridor-grey-bin-1", "kind": "bin", "label": "Main corridor grey bin 1", "pos": [19.775, 0, 8.245], "rot": 180, "color": "grey" },
+        {
+          "id": "main-corridor-picture-1",
+          "kind": "custom",
+          "label": "Main corridor picture 1",
+          "pos": [23.96, 1.25, 6.602],
+          "rot": 0,
+          "model": "picture",
+          "category": "Oggetti",
+          "parts": [
+            { "mat": "bleacherWood", "size": [0.9, 0.6, 0.043], "at": [0, 0.3, 0] }
+          ]
+        },
+        { "id": "main-corridor-small-plant-2", "kind": "plant", "label": "Main corridor small plant 2", "pos": [20.68, 0, 6.75], "rot": 0, "isTall": false },
+        {
+          "id": "main-corridor-cupboards-2",
+          "kind": "custom",
+          "label": "Main corridor cupboards 2",
+          "pos": [28.61, 0, 6.63],
+          "rot": 0,
+          "model": "cupboards",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "whiteWall", "size": [2.4, 1.95, 0.1], "at": [0, 0.975, 0] }
+          ]
+        },
+        {
+          "id": "main-corridor-picture-square-1",
+          "kind": "custom",
+          "label": "Main corridor picture square 1",
+          "pos": [34.36, 1.25, 6.602],
+          "rot": 0,
+          "model": "picture-square",
+          "category": "Oggetti",
+          "parts": [
+            { "mat": "whiteFurn", "size": [0.5, 0.5, 0.043], "at": [0, 0.25, 0] }
+          ]
+        },
+        { "id": "main-corridor-small-plant-3", "kind": "plant", "label": "Main corridor small plant 3", "pos": [33.98, 0, 8.25], "rot": 180, "isTall": false },
+        { "id": "main-corridor-extinguisher-2", "kind": "extinguisher", "label": "Main corridor extinguisher 2", "pos": [40.43, 0, 6.66], "rot": 0 },
+        {
+          "id": "floor-spine",
+          "kind": "custom",
+          "label": "Spine floor",
+          "pos": [12, 0, 11.75],
+          "rot": 0,
+          "category": "Pavimento",
+          "isFloor": true,
+          "parts": [
+            { "mat": "tileFloor", "size": [2, 0.16, 6.5], "at": [0, -0.08, 0], "castShadow": false }
+          ]
+        },
+        {
+          "id": "spine-picture-1",
+          "kind": "custom",
+          "label": "Spine picture 1",
+          "pos": [12.899, 1.25, 11.46],
+          "rot": 270,
+          "model": "picture",
+          "category": "Oggetti",
+          "parts": [
+            { "mat": "bleacherWood", "size": [0.9, 0.6, 0.043], "at": [0, 0.3, 0] }
+          ]
+        },
+        { "id": "spine-small-plant-1", "kind": "plant", "label": "Spine small plant 1", "pos": [12.75, 0, 13.08], "rot": 270, "isTall": false },
+        {
+          "id": "floor-storage",
+          "kind": "custom",
+          "label": "Storage floor",
+          "pos": [14.5, 0, 11.75],
+          "rot": 0,
+          "category": "Pavimento",
+          "isFloor": true,
+          "parts": [
+            { "mat": "tileFloor", "size": [3, 0.16, 6.5], "at": [0, -0.08, 0], "castShadow": false }
+          ]
+        },
+        {
+          "id": "storage-cartons-1",
+          "kind": "custom",
+          "label": "Storage cartons 1",
+          "pos": [13.95, 0, 11.45],
+          "rot": 90,
+          "model": "cartons",
+          "category": "Oggetti",
+          "parts": [
+            { "mat": "bleacherWood", "size": [1.32, 0.705, 0.39], "at": [0, 0.3525, 0] }
+          ]
+        },
+        {
+          "id": "storage-cartons-2",
+          "kind": "custom",
+          "label": "Storage cartons 2",
+          "pos": [14, 0, 12.95],
+          "rot": 80,
+          "model": "cartons",
+          "category": "Oggetti",
+          "parts": [
+            { "mat": "bleacherWood", "size": [1.32, 0.705, 0.39], "at": [0, 0.3525, 0] }
+          ]
+        },
+        {
+          "id": "storage-server-rack-1",
+          "kind": "custom",
+          "label": "Storage server rack 1",
+          "pos": [15.505, 0, 10.61],
+          "rot": 270,
+          "model": "server-rack",
+          "category": "Tech",
+          "parts": [
+            { "mat": "darkMetal", "size": [0.6, 1.8, 0.83], "at": [0, 0.9, 0] }
+          ]
+        },
+        {
+          "id": "storage-server-rack-2",
+          "kind": "custom",
+          "label": "Storage server rack 2",
+          "pos": [15.505, 0, 11.31],
+          "rot": 270,
+          "model": "server-rack",
+          "category": "Tech",
+          "parts": [
+            { "mat": "darkMetal", "size": [0.6, 1.8, 0.83], "at": [0, 0.9, 0] }
+          ]
+        },
+        {
+          "id": "storage-lockers-1",
+          "kind": "custom",
+          "label": "Storage lockers 1",
+          "pos": [15.675, 0, 12.57],
+          "rot": 270,
+          "model": "lockers",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "lockerFront", "size": [1.32, 1.88, 0.49], "at": [0, 0.94, 0] }
+          ]
+        },
+        {
+          "id": "storage-drawers-wide-1",
+          "kind": "custom",
+          "label": "Storage drawers wide 1",
+          "pos": [15.67, 0, 13.66],
+          "rot": 270,
+          "model": "drawers-wide",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "greyMetal", "size": [0.5, 0.645, 0.5], "at": [0, 0.3225, 0] }
+          ]
+        },
+        {
+          "id": "storage-cartons-3",
+          "kind": "custom",
+          "label": "Storage cartons 3",
+          "pos": [14.77, 0, 14.725],
+          "rot": 180,
+          "model": "cartons",
+          "category": "Oggetti",
+          "parts": [
+            { "mat": "bleacherWood", "size": [1.32, 0.705, 0.39], "at": [0, 0.3525, 0] }
+          ]
+        },
+        {
+          "id": "floor-toilets",
+          "kind": "custom",
+          "label": "Toilets floor",
+          "pos": [18.25, 0, 11.75],
+          "rot": 0,
+          "category": "Pavimento",
+          "isFloor": true,
+          "parts": [
+            { "mat": "bathFloor", "size": [4.5, 0.16, 6.5], "at": [0, -0.08, 0], "castShadow": false }
+          ]
+        },
+        {
+          "id": "toilets-cabin-1",
+          "kind": "custom",
+          "label": "Toilets cabin 1",
+          "pos": [19.72, 0, 14.32],
+          "rot": 270,
+          "category": "Arredo",
+          "parts": [
+            { "mat": "navyWall", "size": [0.04, 1.2, 1.4], "at": [0.5599999999999999, 0.6, 0] },
+            { "mat": "navyWall", "size": [0.04, 1.2, 1.4], "at": [-0.54, 0.6, 0] },
+            { "mat": "navyWall", "size": [0.22, 1.2, 0.04], "at": [0.42999999999999994, 0.6, 0.68] },
+            { "mat": "navyWall", "size": [0.22, 1.2, 0.04], "at": [-0.41, 0.6, 0.68] },
+            { "mat": "whiteFurn", "size": [0.24, 0.3, 0.34], "at": [0, 0.15, -0.26] },
+            { "mat": "whiteFurn", "size": [0.38, 0.12, 0.5], "at": [0, 0.36, -0.2] },
+            { "mat": "bubbleBlue", "size": [0.2, 0.02, 0.28], "at": [0, 0.43, -0.14] },
+            { "mat": "whiteFurn", "size": [0.4, 0.42, 0.16], "at": [0, 0.6, -0.54] }
+          ]
+        },
+        {
+          "id": "toilets-cabin-2",
+          "kind": "custom",
+          "label": "Toilets cabin 2",
+          "pos": [19.72, 0, 13.12],
+          "rot": 270,
+          "category": "Arredo",
+          "parts": [
+            { "mat": "navyWall", "size": [0.04, 1.2, 1.4], "at": [0.5599999999999999, 0.6, 0] },
+            { "mat": "navyWall", "size": [0.04, 1.2, 1.4], "at": [-0.54, 0.6, 0] },
+            { "mat": "navyWall", "size": [0.22, 1.2, 0.04], "at": [0.42999999999999994, 0.6, 0.68] },
+            { "mat": "navyWall", "size": [0.22, 1.2, 0.04], "at": [-0.41, 0.6, 0.68] },
+            { "mat": "whiteFurn", "size": [0.24, 0.3, 0.34], "at": [0, 0.15, -0.26] },
+            { "mat": "whiteFurn", "size": [0.38, 0.12, 0.5], "at": [0, 0.36, -0.2] },
+            { "mat": "bubbleBlue", "size": [0.2, 0.02, 0.28], "at": [0, 0.43, -0.14] },
+            { "mat": "whiteFurn", "size": [0.4, 0.42, 0.16], "at": [0, 0.6, -0.54] }
+          ]
+        },
+        {
+          "id": "toilets-cabin-3",
+          "kind": "custom",
+          "label": "Toilets cabin 3",
+          "pos": [19.72, 0, 11.92],
+          "rot": 270,
+          "category": "Arredo",
+          "parts": [
+            { "mat": "navyWall", "size": [0.04, 1.2, 1.4], "at": [0.5599999999999999, 0.6, 0] },
+            { "mat": "navyWall", "size": [0.04, 1.2, 1.4], "at": [-0.54, 0.6, 0] },
+            { "mat": "navyWall", "size": [0.22, 1.2, 0.04], "at": [0.42999999999999994, 0.6, 0.68] },
+            { "mat": "navyWall", "size": [0.22, 1.2, 0.04], "at": [-0.41, 0.6, 0.68] },
+            { "mat": "whiteFurn", "size": [0.24, 0.3, 0.34], "at": [0, 0.15, -0.26] },
+            { "mat": "whiteFurn", "size": [0.38, 0.12, 0.5], "at": [0, 0.36, -0.2] },
+            { "mat": "bubbleBlue", "size": [0.2, 0.02, 0.28], "at": [0, 0.43, -0.14] },
+            { "mat": "whiteFurn", "size": [0.4, 0.42, 0.16], "at": [0, 0.6, -0.54] }
+          ]
+        },
+        {
+          "id": "toilets-washbasin-1",
+          "kind": "custom",
+          "label": "Toilets washbasin 1",
+          "pos": [19.38, 0, 8.85],
+          "rot": 0,
+          "category": "Arredo",
+          "parts": [
+            { "mat": "whiteFurn", "size": [1.9, 0.82, 0.5], "at": [0, 0.41, 0] },
+            { "mat": "deskTop", "size": [1.94, 0.05, 0.54], "at": [0, 0.845, 0] },
+            { "mat": "bubbleBlue", "size": [0.42, 0.03, 0.3], "at": [-0.48, 0.885, 0] },
+            { "mat": "bubbleBlue", "size": [0.42, 0.03, 0.3], "at": [0.48, 0.885, 0] },
+            { "mat": "steelInox", "size": [0.04, 0.2, 0.04], "at": [-0.48, 0.97, -0.2] },
+            { "mat": "steelInox", "size": [0.04, 0.2, 0.04], "at": [0.48, 0.97, -0.2] },
+            { "mat": "mirror", "size": [1.8, 0.5, 0.02], "at": [0, 1.4, -0.25] }
+          ]
+        },
+        {
+          "id": "toilets-hand-dryer-1",
+          "kind": "custom",
+          "label": "Toilets hand dryer 1",
+          "pos": [20.34, 1.09, 10.04],
+          "rot": 270,
+          "model": "hand-dryer",
+          "category": "Tech",
+          "parts": [
+            { "mat": "steelInox", "size": [0.26, 0.32, 0.16], "at": [0, 0.16, 0] }
+          ]
+        },
+        { "id": "toilets-grey-bin-1", "kind": "bin", "label": "Toilets grey bin 1", "pos": [16.255, 0, 10.075], "rot": 90, "color": "grey" },
+        { "id": "toilets-plant-1", "kind": "plant", "label": "Toilets plant 1", "pos": [16.42, 0, 14.55], "rot": 90, "isTall": true },
+        { "id": "toilets-small-plant-1", "kind": "plant", "label": "Toilets small plant 1", "pos": [16.25, 0, 11.78], "rot": 90, "isTall": false },
+        {
+          "id": "floor-kitchen",
+          "kind": "custom",
+          "label": "Kitchen floor",
+          "pos": [24.5, 0, 11.75],
+          "rot": 0,
+          "category": "Pavimento",
+          "isFloor": true,
+          "parts": [
+            { "mat": "tileFloor", "size": [8, 0.16, 6.5], "at": [0, -0.08, 0], "castShadow": false }
+          ]
+        },
+        {
+          "id": "kitchen-fridge-1",
+          "kind": "custom",
+          "label": "Kitchen fridge 1",
+          "pos": [28.16, 0, 8.88],
+          "rot": 270,
+          "model": "fridge",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "whiteFurn", "size": [0.54, 0.84, 0.52], "at": [0, 0.42, 0] }
+          ]
+        },
+        {
+          "id": "kitchen-kitchenette-1",
+          "kind": "custom",
+          "label": "Kitchen kitchenette 1",
+          "pos": [28.095, 0, 10.43],
+          "rot": 270,
+          "model": "kitchenette",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "beigeWall", "size": [2.24, 1.98, 0.65], "at": [0, 0.99, 0] }
+          ]
+        },
+        {
+          "id": "kitchen-coffee-machine-1",
+          "kind": "custom",
+          "label": "Kitchen coffee machine 1",
+          "pos": [28.055, 0, 12.1],
+          "rot": 270,
+          "model": "coffee-machine",
+          "category": "Tech",
+          "parts": [
+            { "mat": "chairBlack", "size": [0.78, 1.86, 0.73], "at": [0, 0.93, 0] }
+          ]
+        },
+        {
+          "id": "kitchen-snack-machine-1",
+          "kind": "custom",
+          "label": "Kitchen snack machine 1",
+          "pos": [28.048, 0, 13.04],
+          "rot": 270,
+          "model": "snack-machine",
+          "category": "Tech",
+          "parts": [
+            { "mat": "chairBlack", "size": [0.86, 1.86, 0.72], "at": [0, 0.93, 0] },
+            { "mat": "glassExt", "size": [0.56, 1.15, 0.04], "at": [0, 1.15, 0.365] }
+          ]
+        },
+        {
+          "id": "kitchen-kitchen-shelf-1",
+          "kind": "custom",
+          "label": "Kitchen kitchen shelf 1",
+          "pos": [28.23, 0, 13.86],
+          "rot": 270,
+          "model": "kitchen-shelf",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "whiteFurn", "size": [0.5, 1.85, 0.38], "at": [0, 0.925, 0] }
+          ]
+        },
+        {
+          "id": "kitchen-cafe-table-1",
+          "kind": "custom",
+          "label": "Kitchen cafe table 1",
+          "pos": [24.4, 0, 10.45],
+          "rot": 0,
+          "model": "cafe-table",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "whiteFurn", "size": [2, 0.76, 0.95], "at": [0, 0.38, 0] }
+          ]
+        },
+        {
+          "id": "kitchen-cafe-chair-1",
+          "kind": "custom",
+          "label": "Kitchen cafe chair 1",
+          "pos": [23.9, 0, 9.73],
+          "rot": 0,
+          "model": "cafe-chair",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "chairGrey", "size": [0.42, 0.85, 0.44], "at": [0, 0.425, 0] }
+          ]
+        },
+        {
+          "id": "kitchen-cafe-chair-2",
+          "kind": "custom",
+          "label": "Kitchen cafe chair 2",
+          "pos": [23.9, 0, 11.17],
+          "rot": 180,
+          "model": "cafe-chair",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "chairGrey", "size": [0.42, 0.85, 0.44], "at": [0, 0.425, 0] }
+          ]
+        },
+        {
+          "id": "kitchen-cafe-chair-3",
+          "kind": "custom",
+          "label": "Kitchen cafe chair 3",
+          "pos": [24.9, 0, 9.73],
+          "rot": 0,
+          "model": "cafe-chair",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "chairGrey", "size": [0.42, 0.85, 0.44], "at": [0, 0.425, 0] }
+          ]
+        },
+        {
+          "id": "kitchen-cafe-chair-4",
+          "kind": "custom",
+          "label": "Kitchen cafe chair 4",
+          "pos": [24.9, 0, 11.17],
+          "rot": 180,
+          "model": "cafe-chair",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "chairGrey", "size": [0.42, 0.85, 0.44], "at": [0, 0.425, 0] }
+          ]
+        },
+        {
+          "id": "kitchen-bottle-1",
+          "kind": "custom",
+          "label": "Kitchen bottle 1",
+          "pos": [24.6, 0.76, 10.4],
+          "rot": 0,
+          "model": "bottle",
+          "category": "Oggetti",
+          "parts": [
+            { "mat": "bottleOrange", "size": [0.08, 0.24, 0.08], "at": [0, 0.12, 0] }
+          ]
+        },
+        {
+          "id": "kitchen-round-table-1",
+          "kind": "custom",
+          "label": "Kitchen round table 1",
+          "pos": [24.6, 0, 13.3],
+          "rot": 0,
+          "model": "round-table",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "whiteFurn", "size": [0.85, 0.755, 0.85], "at": [0, 0.3775, 0] }
+          ]
+        },
+        {
+          "id": "kitchen-cafe-chair-5",
+          "kind": "custom",
+          "label": "Kitchen cafe chair 5",
+          "pos": [24.06, 0, 12.657],
+          "rot": 40,
+          "model": "cafe-chair",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "chairGrey", "size": [0.42, 0.85, 0.44], "at": [0, 0.425, 0] }
+          ]
+        },
+        {
+          "id": "kitchen-cafe-chair-6",
+          "kind": "custom",
+          "label": "Kitchen cafe chair 6",
+          "pos": [24.313, 0, 14.089],
+          "rot": 160,
+          "model": "cafe-chair",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "chairGrey", "size": [0.42, 0.85, 0.44], "at": [0, 0.425, 0] }
+          ]
+        },
+        {
+          "id": "kitchen-cafe-chair-7",
+          "kind": "custom",
+          "label": "Kitchen cafe chair 7",
+          "pos": [25.427, 0, 13.154],
+          "rot": 280,
+          "model": "cafe-chair",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "chairGrey", "size": [0.42, 0.85, 0.44], "at": [0, 0.425, 0] }
+          ]
+        },
+        { "id": "kitchen-plant-1", "kind": "plant", "label": "Kitchen plant 1", "pos": [20.92, 0, 11.25], "rot": 90, "isTall": true },
+        { "id": "kitchen-yellow-bin-1", "kind": "bin", "label": "Kitchen yellow bin 1", "pos": [23.575, 0, 14.745], "rot": 180, "color": "yellow" },
+        { "id": "kitchen-blue-bin-1", "kind": "bin", "label": "Kitchen blue bin 1", "pos": [25.075, 0, 14.745], "rot": 180, "color": "blue" },
+        { "id": "kitchen-brown-bin-1", "kind": "bin", "label": "Kitchen brown bin 1", "pos": [25.475, 0, 14.745], "rot": 180, "color": "brown" },
+        {
+          "id": "kitchen-picture-1",
+          "kind": "custom",
+          "label": "Kitchen picture 1",
+          "pos": [24.86, 1.25, 8.602],
+          "rot": 0,
+          "model": "picture",
+          "category": "Oggetti",
+          "parts": [
+            { "mat": "bleacherWood", "size": [0.9, 0.6, 0.043], "at": [0, 0.3, 0] }
+          ]
+        },
+        { "id": "kitchen-plant-2", "kind": "plant", "label": "Kitchen plant 2", "pos": [27.55, 0, 14.58], "rot": 180, "isTall": true },
+        { "id": "kitchen-small-plant-1", "kind": "plant", "label": "Kitchen small plant 1", "pos": [26.88, 0, 8.75], "rot": 0, "isTall": false },
+        { "id": "kitchen-extinguisher-1", "kind": "extinguisher", "label": "Kitchen extinguisher 1", "pos": [23.03, 0, 8.66], "rot": 0 },
+        {
+          "id": "floor-reception",
+          "kind": "custom",
+          "label": "Reception floor",
+          "pos": [39.75, 0, 11.75],
+          "rot": 0,
+          "category": "Pavimento",
+          "isFloor": true,
+          "parts": [
+            { "mat": "tileFloor", "size": [8.5, 0.16, 6.5], "at": [0, -0.08, 0], "castShadow": false }
+          ]
+        },
+        {
+          "id": "reception-reception-desk-1",
+          "kind": "custom",
+          "label": "Reception reception desk 1",
+          "pos": [38.6, 0, 10.8],
+          "rot": 0,
+          "category": "Arredo",
+          "parts": [
+            { "mat": "whiteFurn", "size": [2.6, 1.05, 0.06], "at": [0, 0.525, 0.33] },
+            { "mat": "receptionFront", "size": [2.6, 0.84, 0.02], "at": [0, 0.5, 0.37] },
+            { "mat": "whiteFurn", "size": [0.06, 1.05, 0.7], "at": [-1.27, 0.525, -0.05] },
+            { "mat": "whiteFurn", "size": [0.06, 1.05, 0.7], "at": [1.27, 0.525, -0.05] },
+            { "mat": "deskTop", "size": [2.48, 0.05, 0.66], "at": [0, 0.735, -0.03] }
+          ],
+          "model": "reception-desk"
+        },
+        { "id": "reception-monitor-1", "kind": "monitor", "label": "Reception monitor 1", "pos": [39.05, 0.76, 10.85], "rot": 180 },
+        {
+          "id": "reception-bottle-1",
+          "kind": "custom",
+          "label": "Reception bottle 1",
+          "pos": [39.55, 0.76, 10.8],
+          "rot": 0,
+          "model": "bottle",
+          "category": "Oggetti",
+          "parts": [
+            { "mat": "bottleOrange", "size": [0.08, 0.24, 0.08], "at": [0, 0.12, 0] }
+          ]
+        },
+        { "id": "reception-chair-1", "kind": "chair", "label": "Reception chair 1", "pos": [38.6, 0, 9.95], "rot": 0 },
+        { "id": "reception-host", "kind": "person", "label": "Dana at the reception", "pos": [38.6, 0, 10.05], "rot": 0, "seated": true },
+        { "id": "reception-banner", "kind": "wall", "label": "Reception banner", "pos": [38.6, 0, 8.7], "rot": 0, "len": 3.2, "thick": 0.08, "mat": "banner" },
+        {
+          "id": "reception-sofa-1",
+          "kind": "custom",
+          "label": "Reception sofa 1",
+          "pos": [43.54, 0, 11.91],
+          "rot": 270,
+          "model": "sofa",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "leatherBlack", "size": [1.6, 0.83, 0.76], "at": [0, 0.415, 0] }
+          ]
+        },
+        {
+          "id": "reception-sofa-burgundy-1",
+          "kind": "custom",
+          "label": "Reception sofa burgundy 1",
+          "pos": [38.51, 0, 14.54],
+          "rot": 180,
+          "model": "sofa-burgundy",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "cushionBurgundy", "size": [1.6, 0.83, 0.76], "at": [0, 0.415, 0] }
+          ]
+        },
+        {
+          "id": "reception-round-table-1",
+          "kind": "custom",
+          "label": "Reception round table 1",
+          "pos": [37.6, 0, 12.95],
+          "rot": 0,
+          "model": "round-table",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "whiteFurn", "size": [0.85, 0.755, 0.85], "at": [0, 0.3775, 0] }
+          ]
+        },
+        {
+          "id": "reception-escape-plan-1",
+          "kind": "custom",
+          "label": "Reception escape plan 1",
+          "pos": [43.9, 1.05, 10.34],
+          "rot": 270,
+          "category": "Oggetti",
+          "parts": [
+            { "mat": "aluFrame", "size": [0.66, 0.8, 0.03], "at": [0, 0.4, 0] },
+            { "mat": "escapePlan", "size": [0.6, 0.74, 0.01], "at": [0, 0.4, 0.02] }
+          ]
+        },
+        { "id": "reception-plant-1", "kind": "plant", "label": "Reception plant 1", "pos": [35.92, 0, 14.55], "rot": 90, "isTall": true },
+        { "id": "reception-plant-2", "kind": "plant", "label": "Reception plant 2", "pos": [35.95, 0, 8.92], "rot": 0, "isTall": true },
+        {
+          "id": "reception-bookcase-wood-1",
+          "kind": "custom",
+          "label": "Reception bookcase wood 1",
+          "pos": [40.76, 0, 8.755],
+          "rot": 0,
+          "model": "bookcase-wood",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "bleacherWood", "size": [0.9, 1.9, 0.35], "at": [0, 0.95, 0] }
+          ]
+        },
+        { "id": "reception-coat-stand-1", "kind": "coatStand", "label": "Reception coat stand 1", "pos": [43.625, 0, 8.76], "rot": 0, "hasCoats": true, "white": false },
+        { "id": "reception-plant-3", "kind": "plant", "label": "Reception plant 3", "pos": [43.58, 0, 13.15], "rot": 270, "isTall": true },
+        { "id": "reception-small-plant-1", "kind": "plant", "label": "Reception small plant 1", "pos": [40.78, 0, 14.75], "rot": 180, "isTall": false },
+        { "id": "reception-small-plant-2", "kind": "plant", "label": "Reception small plant 2", "pos": [35.75, 0, 12.08], "rot": 90, "isTall": false },
+        { "id": "reception-extinguisher-1", "kind": "extinguisher", "label": "Reception extinguisher 1", "pos": [43.84, 0, 9.63], "rot": 270 },
+        {
+          "id": "floor-lounge",
+          "kind": "custom",
+          "label": "Lounge floor",
+          "pos": [7, 0, 26.5],
+          "rot": 0,
+          "category": "Pavimento",
+          "isFloor": true,
+          "parts": [
+            { "mat": "oakFloor", "size": [14, 0.16, 5], "at": [0, -0.08, 0], "castShadow": false }
+          ]
+        },
+        {
+          "id": "lounge-sofa-burgundy-1",
+          "kind": "custom",
+          "label": "Lounge sofa burgundy 1",
+          "pos": [0.62, 0, 26.5],
+          "rot": 90,
+          "model": "sofa-burgundy",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "cushionBurgundy", "size": [1.6, 0.83, 0.76], "at": [0, 0.415, 0] }
+          ]
+        },
+        {
+          "id": "lounge-round-table-1",
+          "kind": "custom",
+          "label": "Lounge round table 1",
+          "pos": [1.75, 0, 26.5],
+          "rot": 0,
+          "model": "round-table",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "whiteFurn", "size": [0.85, 0.755, 0.85], "at": [0, 0.3775, 0] }
+          ]
+        },
+        {
+          "id": "lounge-sofa-burgundy-2",
+          "kind": "custom",
+          "label": "Lounge sofa burgundy 2",
+          "pos": [2.88, 0, 26.5],
+          "rot": 270,
+          "model": "sofa-burgundy",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "cushionBurgundy", "size": [1.6, 0.83, 0.76], "at": [0, 0.415, 0] }
+          ]
+        },
+        {
+          "id": "lounge-bleachers-1",
+          "kind": "custom",
+          "label": "Lounge bleachers 1",
+          "pos": [6.02, 0, 25.205],
+          "rot": 0,
+          "model": "bleachers",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "bleacherWood", "size": [4.4, 0.36, 2.25], "at": [0, 0.18, 0] },
+            { "mat": "bleacherWood", "size": [4.4, 0.36, 1.5], "at": [0, 0.54, -0.375] },
+            { "mat": "bleacherWood", "size": [4.4, 0.36, 0.75], "at": [0, 0.9, -0.75] }
+          ]
+        },
+        {
+          "id": "lounge-bleacher-cushion-1",
+          "kind": "custom",
+          "label": "Lounge bleacher cushion 1",
+          "pos": [4.42, 0.36, 25.955],
+          "rot": 0,
+          "model": "bleacher-cushion",
+          "category": "Oggetti",
+          "parts": [
+            { "mat": "cushionBurgundy", "size": [0.52, 0.08, 0.54], "at": [0, 0.04, 0] }
+          ]
+        },
+        {
+          "id": "lounge-bleacher-cushion-2",
+          "kind": "custom",
+          "label": "Lounge bleacher cushion 2",
+          "pos": [5.62, 0.36, 25.955],
+          "rot": 0,
+          "model": "bleacher-cushion",
+          "category": "Oggetti",
+          "parts": [
+            { "mat": "cushionBurgundy", "size": [0.52, 0.08, 0.54], "at": [0, 0.04, 0] }
+          ]
+        },
+        {
+          "id": "lounge-bleacher-cushion-3",
+          "kind": "custom",
+          "label": "Lounge bleacher cushion 3",
+          "pos": [7.32, 0.36, 25.955],
+          "rot": 0,
+          "model": "bleacher-cushion",
+          "category": "Oggetti",
+          "parts": [
+            { "mat": "cushionBurgundy", "size": [0.52, 0.08, 0.54], "at": [0, 0.04, 0] }
+          ]
+        },
+        {
+          "id": "lounge-bleacher-cushion-4",
+          "kind": "custom",
+          "label": "Lounge bleacher cushion 4",
+          "pos": [5.02, 0.72, 25.205],
+          "rot": 0,
+          "model": "bleacher-cushion",
+          "category": "Oggetti",
+          "parts": [
+            { "mat": "cushionBurgundy", "size": [0.52, 0.08, 0.54], "at": [0, 0.04, 0] }
+          ]
+        },
+        {
+          "id": "lounge-bleacher-cushion-5",
+          "kind": "custom",
+          "label": "Lounge bleacher cushion 5",
+          "pos": [6.92, 0.72, 25.205],
+          "rot": 0,
+          "model": "bleacher-cushion",
+          "category": "Oggetti",
+          "parts": [
+            { "mat": "cushionBurgundy", "size": [0.52, 0.08, 0.54], "at": [0, 0.04, 0] }
+          ]
+        },
+        {
+          "id": "lounge-sofa-1",
+          "kind": "custom",
+          "label": "Lounge sofa 1",
+          "pos": [11.1, 0, 25.9],
+          "rot": 90,
+          "model": "sofa",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "leatherBlack", "size": [1.6, 0.83, 0.76], "at": [0, 0.415, 0] }
+          ]
+        },
+        {
+          "id": "lounge-tv-1",
+          "kind": "custom",
+          "label": "Lounge tv 1",
+          "pos": [13.878, 0.9, 25.86],
+          "rot": 270,
+          "model": "tv",
+          "category": "Tech",
+          "parts": [
+            { "mat": "darkMetal", "size": [1.3, 0.78, 0.07], "at": [0, 0.39, 0] },
+            { "mat": "blueTv", "size": [1.2, 0.68, 0.02], "at": [0, 0.39, 0.04] }
+          ]
+        },
+        {
+          "id": "lounge-beanbag-1",
+          "kind": "custom",
+          "label": "Lounge beanbag 1",
+          "pos": [12.1, 0, 24.65],
+          "rot": 70,
+          "model": "beanbag",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "poufBlue", "size": [0.73, 0.63, 0.72], "at": [0, 0.315, 0] }
+          ]
+        },
+        {
+          "id": "lounge-bookcase-wood-1",
+          "kind": "custom",
+          "label": "Lounge bookcase wood 1",
+          "pos": [0.66, 0, 24.255],
+          "rot": 0,
+          "model": "bookcase-wood",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "bleacherWood", "size": [0.9, 1.9, 0.35], "at": [0, 0.95, 0] }
+          ]
+        },
+        {
+          "id": "lounge-bookcase-1",
+          "kind": "custom",
+          "label": "Lounge bookcase 1",
+          "pos": [1.86, 0, 24.255],
+          "rot": 0,
+          "model": "bookcase",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "whiteFurn", "size": [0.9, 1.9, 0.35], "at": [0, 0.95, 0] }
+          ]
+        },
+        { "id": "lounge-plant-1", "kind": "plant", "label": "Lounge plant 1", "pos": [0.45, 0, 28.58], "rot": 180, "isTall": true },
+        { "id": "lounge-plant-2", "kind": "plant", "label": "Lounge plant 2", "pos": [3.35, 0, 28.58], "rot": 180, "isTall": true },
+        { "id": "lounge-plant-3", "kind": "plant", "label": "Lounge plant 3", "pos": [8.65, 0, 28.58], "rot": 180, "isTall": true },
+        { "id": "lounge-small-plant-1", "kind": "plant", "label": "Lounge small plant 1", "pos": [8.08, 0, 28.75], "rot": 180, "isTall": false },
+        {
+          "id": "lounge-beanbag-2",
+          "kind": "custom",
+          "label": "Lounge beanbag 2",
+          "pos": [5.875, 0, 28.56],
+          "rot": 180,
+          "model": "beanbag",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "poufBlue", "size": [0.73, 0.63, 0.72], "at": [0, 0.315, 0] }
+          ]
+        },
+        { "id": "lounge-plant-4", "kind": "plant", "label": "Lounge plant 4", "pos": [13.58, 0, 24.45], "rot": 270, "isTall": true },
+        { "id": "lounge-small-plant-2", "kind": "plant", "label": "Lounge small plant 2", "pos": [11.18, 0, 28.75], "rot": 180, "isTall": false }
+      ]
+    },
+    {
+      "name": "Terrace and entrance",
+      "blocks": [
+        {
+          "id": "floor-terrace",
+          "kind": "custom",
+          "label": "Terrace floor",
+          "pos": [40.5, 0, 22],
+          "rot": 0,
+          "category": "Pavimento",
+          "isFloor": true,
+          "parts": [
+            { "mat": "tileFloor", "size": [1.9, 0.16, 14], "at": [2.55, -0.08, 0], "castShadow": false },
+            { "mat": "tileFloor", "size": [5.1, 0.16, 4.225], "at": [-0.95, -0.08, -4.887], "castShadow": false },
+            { "mat": "tileFloor", "size": [5.1, 0.16, 7.025], "at": [-0.95, -0.08, 3.488], "castShadow": false }
+          ]
+        },
+        { "id": "terrace-plant-1", "kind": "plant", "label": "Terrace plant 1", "pos": [37.6, 0, 15.6], "rot": 0, "isTall": true },
+        {
+          "id": "terrace-bollard-1",
+          "kind": "custom",
+          "label": "Terrace bollard 1",
+          "pos": [37.5, 0, 17.6],
+          "rot": 0,
+          "model": "bollard",
+          "category": "Luci",
+          "parts": [
+            { "mat": "darkMetal", "size": [0.16, 0.7, 0.16], "at": [0, 0.35, 0] },
+            { "mat": "lampAmber", "size": [0.2, 0.16, 0.2], "at": [0, 0.78, 0] },
+            { "mat": "darkMetal", "size": [0.24, 0.04, 0.24], "at": [0, 0.88, 0] }
+          ]
+        },
+        {
+          "id": "terrace-bollard-2",
+          "kind": "custom",
+          "label": "Terrace bollard 2",
+          "pos": [43.65, 0, 18.4],
+          "rot": 0,
+          "model": "bollard",
+          "category": "Luci",
+          "parts": [
+            { "mat": "darkMetal", "size": [0.16, 0.7, 0.16], "at": [0, 0.35, 0] },
+            { "mat": "lampAmber", "size": [0.2, 0.16, 0.2], "at": [0, 0.78, 0] },
+            { "mat": "darkMetal", "size": [0.24, 0.04, 0.24], "at": [0, 0.88, 0] }
+          ]
+        },
+        {
+          "id": "terrace-post-lantern-1",
+          "kind": "custom",
+          "label": "Terrace post lantern 1",
+          "pos": [37.5, 0, 28.4],
+          "rot": 0,
+          "model": "post-lantern",
+          "category": "Luci",
+          "parts": [
+            { "mat": "darkMetal", "size": [0.3, 0.06, 0.3], "at": [0, 0.03, 0] },
+            { "mat": "darkMetal", "size": [0.06, 1.9, 0.06], "at": [0, 0.98, 0] },
+            { "mat": "lampAmber", "size": [0.22, 0.3, 0.22], "at": [0, 2.05, 0] },
+            { "mat": "darkMetal", "size": [0.3, 0.05, 0.3], "at": [0, 2.23, 0] }
+          ]
+        },
+        {
+          "id": "terrace-post-lantern-2",
+          "kind": "custom",
+          "label": "Terrace post lantern 2",
+          "pos": [43.5, 0, 28.4],
+          "rot": 0,
+          "model": "post-lantern",
+          "category": "Luci",
+          "parts": [
+            { "mat": "darkMetal", "size": [0.3, 0.06, 0.3], "at": [0, 0.03, 0] },
+            { "mat": "darkMetal", "size": [0.06, 1.9, 0.06], "at": [0, 0.98, 0] },
+            { "mat": "lampAmber", "size": [0.22, 0.3, 0.22], "at": [0, 2.05, 0] },
+            { "mat": "darkMetal", "size": [0.3, 0.05, 0.3], "at": [0, 2.23, 0] }
+          ]
+        },
+        { "id": "terrace-plant-2", "kind": "plant", "label": "Terrace plant 2", "pos": [38.5, 0, 28.3], "rot": 0, "isTall": true },
+        { "id": "terrace-plant-3", "kind": "plant", "label": "Terrace plant 3", "pos": [43.5, 0, 25.6], "rot": 0, "isTall": true },
+        { "id": "terrace-small-plant-1", "kind": "plant", "label": "Terrace small plant 1", "pos": [37.4, 0, 25.9], "rot": 0, "isTall": false },
+        {
+          "id": "terrace-round-table-1",
+          "kind": "custom",
+          "label": "Terrace round table 1",
+          "pos": [41.4, 0, 27.2],
+          "rot": 0,
+          "model": "round-table",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "whiteFurn", "size": [0.85, 0.755, 0.85], "at": [0, 0.3775, 0] }
+          ]
+        },
+        {
+          "id": "terrace-cafe-chair-1",
+          "kind": "custom",
+          "label": "Terrace cafe chair 1",
+          "pos": [40.573, 0, 27.054],
+          "rot": 80,
+          "model": "cafe-chair",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "chairGrey", "size": [0.42, 0.85, 0.44], "at": [0, 0.425, 0] }
+          ]
+        },
+        {
+          "id": "terrace-cafe-chair-2",
+          "kind": "custom",
+          "label": "Terrace cafe chair 2",
+          "pos": [42.227, 0, 27.346],
+          "rot": 260,
+          "model": "cafe-chair",
+          "category": "Arredo",
+          "parts": [
+            { "mat": "chairGrey", "size": [0.42, 0.85, 0.44], "at": [0, 0.425, 0] }
+          ]
+        },
+        { "id": "terrace-small-plant-2", "kind": "plant", "label": "Terrace small plant 2", "pos": [42.6, 0, 28.4], "rot": 0, "isTall": false }
+      ]
+    }
+  ]
+}

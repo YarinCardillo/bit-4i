@@ -1,0 +1,2 @@
+/* Canvas-only screenshots: hide the interface drawn over the 3D canvas. */
+body > :not(#canvas-container) { visibility: hidden !important; }

@@ -1,0 +1,122 @@
+/* The layout of the client pages (admin, invite, sign-in, join) and nothing else: the sheet's own rows, controls and type do the rest.
+   These pages scroll; the map's body does not. */
+html:has(body.page), body.page { overflow: visible; height: auto; min-height: 100%; -webkit-user-select: text; user-select: text; }
+/* A page shorter than the screen sits in its middle, inside the safe areas; a taller one starts at the top (auto margins give way). */
+body.page { display: flex; flex-direction: column; box-sizing: border-box; min-height: 100dvh; padding: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left); }
+body.page > :first-child { margin-block: auto; }
+/* A phone gets the map's sheet, full width. A wide screen gets its side panel: 380 wide, here centred. */
+.page-sheet { margin: 0; background: var(--float-strong); border-radius: 20px; }
+@media (min-width: 900px) { .page-sheet { width: 100%; max-width: 380px; margin: var(--gap) auto; border-radius: 16px; } }
+/* Here the document scrolls, not the sheet: left a scroll box of its own, its body swallows the swipe. */
+.page-sheet .sheet-body { overflow: visible; overscroll-behavior: auto; touch-action: auto; -webkit-mask-image: none; mask-image: none; }
+/* The sheet's gaps space the text, not the browser's paragraph margins. */
+.page-sheet p { margin: 0; }
+.prose-block { display: flex; flex-direction: column; gap: 8px; }
+/* Section titles start where the row text starts. */
+.page-sheet .group-label { padding-left: 12px; }
+/* Forms of the sign-in pages. */
+.page-sheet.is-gate { background: none; }
+.page-sheet.is-gate .group-label { padding-left: 0; }
+.is-tabbing .text-input:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+/* Log in, invite, first sign-in: the block and its button over the mark in bands, which scrolls with the page. */
+body.page:has(.mark-field) { position: relative; isolation: isolate; }
+.mark-field { position: absolute; z-index: -1; inset: 0; overflow: hidden; opacity: 0.36; pointer-events: none;
+  /* Quiet behind the block (login.js measures it), full light from a little past its edges. */
+  --calm: radial-gradient(var(--calm-w, 50vw) var(--calm-h, 30vh) at var(--calm-x, 40%) var(--calm-y, 40%), rgb(0 0 0 / 0.15) 45%, rgb(0 0 0 / 0.45) 75%, #000 100%);
+  -webkit-mask-image: var(--calm); mask-image: var(--calm); }
+.login { display: flex; flex-direction: column; box-sizing: border-box; width: 100%; min-height: calc(100dvh - var(--safe-top) - var(--safe-bottom)); padding: 24px; }
+/* The block starts at a fixed height, a little above the middle, so what replaces the form does not move it. */
+.login-block { display: flex; flex-direction: column; align-items: stretch; min-width: 0; margin: 28dvh 0 0; }
+.login-block:has(.login-input ~ .login-input) { margin-top: 16dvh; }
+.login p, .login h1 { margin: 0; }
+.login-label { font-size: 22px; line-height: 28px; font-weight: 500; overflow-wrap: anywhere; }
+.login-input { width: 100%; min-width: 0; margin: 4px 0 8px; padding: 0; border: 0; border-radius: 0; background: none; color: var(--ink); font: inherit; font-size: 36px; font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; }
+.login-input::placeholder { color: var(--ink-2); opacity: 0.35; }
+.login-input:focus-visible { outline: none; }
+/* The TV's code is read across a room: capitals, spaced, and the mono-width digits line up. */
+.tv-code-input { text-transform: uppercase; letter-spacing: 0.12em; font-variant-numeric: tabular-nums; }
+.is-tabbing .login-input:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
+.login-input ~ .login-label { margin-top: 24px; }
+.login-hint { color: var(--ink-2); font-size: 19px; line-height: 28px; overflow-wrap: anywhere; }
+.login-hint strong { font-weight: 500; }
+.login-hint .consent-destination { color: var(--ink); }
+.login-hint.consent-warn { margin-top: 8px; }
+.login-hint ~ .login-label { margin-top: 24px; }
+/* A long question. */
+.login .login-question { max-width: 32ch; margin-bottom: 8px; font-size: 30px; line-height: 36px; font-weight: 500; text-wrap: balance; }
+.login .form-error { margin-top: 12px; font-size: 19px; line-height: 28px; }
+.login .form-error:empty { display: none; }
+.login-big { font-size: 36px; line-height: 1.15; font-weight: 500; letter-spacing: -0.02em; text-wrap: balance; }
+.login-big:focus { outline: none; }
+.login-label + .login-big { margin: 8px 0 24px; }
+.login-text { max-width: 40ch; color: var(--ink-2); font-size: 19px; line-height: 28px; }
+.login .btn { min-height: 48px; padding-inline: 20px; border-radius: 24px; font-size: 17px; line-height: 24px; gap: 8px; font-variant-numeric: tabular-nums; }
+.login .btn:disabled { opacity: 1; background: var(--control); color: var(--ink-2); cursor: default; }
+.login-back { background: none; color: var(--ink-2); }
+/* No fill to show, so its label (not its tap target) sits on the text's left edge: the negative margin equals the padding. */
+.login-actions > .login-back { margin-inline-start: -20px; }
+/* The actions of the form. */
+.login-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+/* The block rises by --form-lift (keyboard.js) when the keyboard would cover its button. */
+.login-block { translate: 0 var(--form-lift, 0px); transition: translate 250ms cubic-bezier(0.32, 0.72, 0, 1); }
+@media (prefers-reduced-motion: reduce) { .login-block { transition: none; } }
+@media (min-width: 600px) {
+  .login { padding: 48px; padding-left: 17vw; }
+  .login-input, .login-big { font-size: 64px; }
+  .login-label { font-size: 24px; line-height: 32px; }
+  .login-hint, .login-text, .login .form-error { font-size: 20px; line-height: 28px; }
+  .login .login-question { font-size: 36px; line-height: 44px; }
+  .login-block { margin-top: calc(41dvh - 48px); }
+  .login-block:has(.login-input ~ .login-input) { margin-top: 20dvh; }
+}
+/* A welcome: the muted line sits under its big one. */
+.login-big { overflow-wrap: anywhere; }
+.login-big + .login-text { margin-top: 8px; }
+.login a.btn { display: inline-flex; align-items: center; }
+/* /entra is taller than the log in: its block starts higher, and the address is the big line, tapped to copy. */
+.login-block.entra-block { margin-top: 10dvh; }
+.entra-language { position: absolute; top: 12px; right: 12px; }
+.entra-address { min-height: 44px; margin: 0 0 8px; padding: 0; border: 0; background: none; color: var(--ink); font-family: inherit; text-align: left; cursor: pointer; -webkit-user-select: text; user-select: text; }
+.entra-address code { font: inherit; }
+/* A whole address on one line: a step under the other big lines, and smaller with the screen so an address of about 37 characters
+   (the live host's) never breaks inside a word. A longer one still wraps inside the box. */
+.login-big.entra-address { font-size: min(24px, 5.2vw); }
+.login .entra-hint { margin: 8px 0 20px; }
+.login .entra-hint.entra-other { margin: 48px 0 12px; }
+.entra-copies { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.entra-block .agent-text { margin-top: 16px; }
+.entra-block .agent-text .btn { margin-top: 16px; }
+.login .entra-status { display: flex; align-items: center; gap: 8px; margin-top: 24px; font-weight: 500; overflow-wrap: anywhere; }
+.entra-dot { flex: none; width: 8px; height: 8px; border: 1.5px solid var(--ink-2); border-radius: 50%; }
+.is-connected .entra-dot { border-color: var(--ink); background: var(--ink); }
+.is-connected > span:last-child { animation: entra-in 200ms var(--ease); }
+@keyframes entra-in { from { opacity: 0; filter: blur(4px); } }
+/* Two labels in one cell, so the button keeps its width while one turns into the other. */
+.btn.morph { display: inline-grid; place-items: center; }
+.morph > span { grid-area: 1 / 1; transition: opacity 150ms var(--ease), filter 150ms var(--ease), visibility 150ms; }
+.morph > span + span, .morph.is-done > span { opacity: 0; filter: blur(4px); visibility: hidden; }
+.morph.is-done > span + span { opacity: 1; filter: none; visibility: visible; }
+@media (prefers-reduced-motion: reduce) { .morph > span { filter: none !important; } .is-connected > span:last-child { animation: none; } }
+@media (min-width: 600px) {
+  .entra-language { top: 40px; right: 48px; }
+}
+/* A field and its button on one line, under the row they belong to. */
+.page-field { display: flex; gap: 8px; padding: 0 12px 10px; margin: 0; }
+.page-field .text-input { flex: 1; min-width: 0; }
+/* No bottom bar to clear here, as there is on the map: messages sit at the edge, off the content. */
+body.page #toast-root { bottom: calc(var(--safe-bottom) + var(--gap)); }
+/* The disclosure of the join page: its summary is a full-height touch target on the text's left edge. */
+.agent-text > summary { min-height: 44px; padding-block: 13px; color: var(--ink-2); cursor: pointer; }
+.agent-text[open] > summary { margin-bottom: 8px; }
+/* The header's button sits on the content's right edge, as the title sits on its left. */
+.page-sheet .sheet-header { padding-right: 16px; }
+.agent-text > summary:active { color: var(--ink); }
+/* The button's arrow moves on hover, only with a real pointer. */
+.btn-arrow { display: inline-grid; overflow: hidden; }
+.btn-arrow > span { grid-area: 1 / 1; transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1); }
+.btn-arrow > span + span { transform: translateX(-110%); }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover:not(:disabled) .btn-arrow > span:first-child { transform: translateX(110%); }
+  .btn:hover:not(:disabled) .btn-arrow > span + span { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .btn-arrow > span { transition: none; } }

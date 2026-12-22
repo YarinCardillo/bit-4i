@@ -1,0 +1,20 @@
+{
+  "ponytail": {
+    "height": 1.61,
+    "seatForward": 0.356,
+    "seatHeight": 0.427,
+    "walkSpeed": 0.786
+  },
+  "stocky": {
+    "height": 1.696,
+    "seatForward": 0.346,
+    "seatHeight": 0.407,
+    "walkSpeed": 0.757
+  },
+  "tuft": {
+    "height": 1.707,
+    "seatForward": 0.373,
+    "seatHeight": 0.464,
+    "walkSpeed": 0.83
+  }
+}

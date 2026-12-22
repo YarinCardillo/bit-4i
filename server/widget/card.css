@@ -1,0 +1,96 @@
+/* The game's kit inside a chat: ink on the host's ground, filled controls, the kit's easing and durations. */
+:root {
+  --ink: var(--color-text-primary, #141417);
+  --ink-2: var(--color-text-secondary, #5b5d68);
+  --fill: var(--color-background-secondary, #eeeef1);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --press: 120ms;
+  --enter: 260ms;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --ink: var(--color-text-primary, #ededee);
+  --ink-2: var(--color-text-secondary, #c4c6d0);
+  --fill: var(--color-background-secondary, #20263a);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; background: transparent; }
+body {
+  color: var(--ink);
+  font: 14px/20px var(--font-sans, 'Geist', system-ui, -apple-system, sans-serif);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+h1, h2, p, ul { margin: 0; padding: 0; }
+#card { display: flex; flex-direction: column; gap: 16px; padding: 12px; max-width: 640px; margin: 0 auto; }
+
+#stage { position: relative; width: 100%; height: clamp(200px, 62vw, 320px); border-radius: 12px; overflow: hidden; background: var(--fill); }
+#map { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+#thought {
+  position: absolute; width: max-content; max-width: min(72%, 260px); padding: 6px 10px; border-radius: 10px;
+  background: #fffdf7; color: #141417; text-align: center; font-size: 13px; line-height: 18px;
+  text-wrap: balance; transform: translate(-50%, -100%); pointer-events: none;
+  animation: rise var(--enter) var(--ease) both;
+}
+
+button { font: inherit; color: inherit; border: 0; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; outline: none; }
+button { transition: transform var(--press) var(--ease), filter var(--press) var(--ease); }
+button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+button:active { transform: scale(0.96); }
+@media (hover: hover) and (pointer: fine) { button:hover { filter: brightness(0.94); } }
+
+.chip { position: absolute; right: 8px; bottom: 8px; min-height: 32px; padding: 0 12px; border-radius: 12px; background: rgba(14, 18, 32, 0.78); color: #ededee; font-size: 13px; }
+.chip::after { content: ''; position: absolute; inset: -6px; }
+.chip:focus-visible { outline-color: #fffdf7; outline-offset: -4px; }
+
+header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+header > div { min-width: 0; }
+h1 { font-size: 16px; line-height: 22px; font-weight: 600; overflow-wrap: anywhere; }
+#status, #buzz span, h2, time, #more, #drop-note { color: var(--ink-2); }
+#buzz { flex: none; font-variant-numeric: tabular-nums; font-size: 16px; line-height: 22px; font-weight: 600; }
+#buzz span { font-weight: 400; font-size: 14px; }
+
+h2 { font-size: 13px; font-weight: 400; margin-bottom: 8px; }
+#rows { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+#rows li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+#rows span { min-width: 0; overflow-wrap: anywhere; text-wrap: pretty; }
+time { flex: none; font-size: 13px; font-variant-numeric: tabular-nums; }
+#more { margin-top: 8px; font-size: 13px; }
+
+#drop { display: flex; align-items: center; gap: 12px; min-height: 96px; padding: 12px; border-radius: 12px; background: var(--fill); text-align: left; }
+#drop.is-open { cursor: default; }
+#drop.is-open:active { transform: none; }
+#drop.is-open:hover { filter: none; }
+#prize-box { position: relative; flex: none; width: 72px; height: 72px; }
+#prize-box canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+#drop-words { min-width: 0; display: flex; flex-direction: column; overflow-wrap: anywhere; }
+/* The reveal: the lid lifts off, the box sinks away, the item pops up out of it, then its words. Closing is instant. */
+#prize { opacity: 0; transform: translateY(10px) scale(0.9); }
+#drop.is-open #prize { opacity: 1; transform: none; transition: transform 480ms var(--ease-pop) 160ms, opacity 200ms var(--ease-out) 160ms; }
+#drop.is-open #lid { opacity: 0; transform: translate(8px, -28px) rotate(20deg); transition: transform 400ms var(--ease-out), opacity 240ms var(--ease-out) 160ms; }
+#drop.is-open #crate { opacity: 0; transform: translateY(8px) scale(0.95); transition: transform 320ms var(--ease-out) 200ms, opacity 240ms var(--ease-out) 200ms; }
+#drop.is-open #drop-words > * { animation: words-in 320ms var(--ease-out) 240ms both; }
+#drop.is-open #drop-note { animation-delay: 300ms; }
+#drop.is-open #drop-lore { animation-delay: 360ms; }
+#drop-lore:not(:empty) { margin-top: 4px; text-wrap: pretty; }
+strong { font-weight: 600; }
+#drop-title { text-wrap: balance; }
+
+#link { min-height: 44px; border-radius: 12px; background: var(--ink); color: var(--color-background-primary, #fff); font-weight: 600; }
+:root[data-theme="dark"] #link { color: var(--color-background-primary, #000); }
+#address { font-size: 13px; color: var(--ink-2); overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
+
+@keyframes rise { from { opacity: 0; transform: translate(-50%, calc(-100% + 4px)); } }
+@keyframes words-in { from { opacity: 0; transform: translateY(4px); } }
+@keyframes fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  #thought { animation-name: fade; }
+  #drop.is-open #prize, #drop.is-open #lid, #drop.is-open #crate { transition: none; }
+  #drop.is-open #drop-words > * { animation: none; }
+  button { transition: none; }
+  button:active { transform: none; }
+}

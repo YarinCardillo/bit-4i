@@ -1,0 +1,9 @@
+{
+  "name": "Quillmere Studio",
+  "caption": "Quillmere Studio: a small office on a roof, where people and agents work side by side.",
+  "timeZone": "Europe/Lisbon",
+  "language": "en",
+  "location": { "lat": 38.72, "lon": -9.14 },
+  "cardCamera": [22, 10, 14],
+  "bannerWords": ["CRAFT", "AND", "CARE"]
+}

@@ -1,0 +1,55 @@
+name: browser
+
+# The browser suite, split in shards that run at the same time on GitHub's free runners for public repositories.
+# Runs on pull requests and pushes to main that change more than documents, and by hand. The runner has no GPU:
+# the browser draws with swiftshader, on the CPU. Lint, types and unit tests report apart (check.yml).
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths-ignore: ['**.md', 'docs/**']
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'docs/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A new push cancels the running shards of the same branch.
+concurrency:
+  group: browser-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browser:
+    # Does nothing in a private repository (its minutes are not free).
+    if: github.event.repository.private == false
+    name: shard ${{ matrix.shard }}/${{ strategy.job-total }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
+    env:
+      CI: '1'
+      PLAYWRIGHT_JSON_OUTPUT_NAME: ${{ github.workspace }}/test-results/report.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npx playwright test --project=app --project=editor --shard=${{ matrix.shard }}/${{ strategy.job-total }}
+      # What a failed test left: the error, the page's state and the pixel differences, and the JSON report.
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: failed-tests-shard-${{ matrix.shard }}
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7

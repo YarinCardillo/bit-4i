@@ -1,0 +1,21 @@
+/* The component page only: the map's body does not scroll, this page does. */
+html:has(body.ui-kit), body.ui-kit { overflow: auto; height: auto; min-height: 100%; -webkit-user-select: text; user-select: text; }
+#kit-root {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: calc(var(--safe-top) + 88px) calc(var(--safe-right) + 20px) calc(var(--safe-bottom) + 160px) calc(var(--safe-left) + 20px);
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.kit-head h1 { font-size: 20px; line-height: 28px; font-weight: 500; margin: 0 0 8px; }
+.kit-head p, .kit-note { color: var(--ink-2); margin: 0; }
+.kit-section { display: flex; flex-direction: column; gap: 12px; }
+.kit-section h2 { font-size: 15px; line-height: 20px; font-weight: 500; margin: 0; }
+.kit-panel { background: var(--raised); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+.kit-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.kit-dock { position: relative; display: flex; justify-content: center; padding: 8px 0; }
+/* Comment pins point at spots of the map; without the map they have nowhere to sit. */
+body.ui-kit #overlay-root { display: none; }
+.kit-dock .bottom-bar { position: relative; left: auto; bottom: auto; transform: none; pointer-events: auto; }
+.kit-dock .bottom-bar.has-side { transform: translateX(calc(-1 * (var(--dock-side) + 8px) / 2)); }

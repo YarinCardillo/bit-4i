@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#000000">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>bit-4i</title>
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/src/loading/screen.css">
+</head>
+<body>
+  <div id="canvas-container"></div>
+  <div id="overlay-root"></div>
+  <div id="ui-root"></div>
+  <div id="sheet-root"></div>
+  <div id="toast-root" aria-live="polite"></div>
+  <main class="loading-screen" data-stage="start">
+    <h1 class="loading-brand">bit-4i</h1>
+    <div class="loading-mark" aria-hidden="true"></div>
+    <p class="loading-status" role="status">Caricamento della mappa</p>
+  </main>
+  <script type="module" src="/src/loading/screen.js"></script>
+</body>
+</html>

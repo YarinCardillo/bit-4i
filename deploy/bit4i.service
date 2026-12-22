@@ -1,0 +1,24 @@
+[Unit]
+Description=bit-4i game server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=bit4i
+Group=bit4i
+WorkingDirectory=/opt/bit4i
+Environment=NODE_ENV=production
+Environment=BIT4I_DATA=/var/lib/bit4i
+EnvironmentFile=/etc/bit4i/bit4i.env
+ExecStart=/usr/bin/node server/server.js
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+# install.sh adds a drop-in with the BIT4I_DATA path when it differs; this is the default.
+ReadWritePaths=/var/lib/bit4i
+
+[Install]
+WantedBy=multi-user.target

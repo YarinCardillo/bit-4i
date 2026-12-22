@@ -1,0 +1,43 @@
+{
+  "receptionist": {
+    "block": "reception-host",
+    "desk": "reception-reception-desk-1",
+    "hours": { "start": 510, "end": 1080, "breaks": [640, 860, 980] }
+  },
+  "colleagues": [
+    { "block": "person-1", "model": "ponytail" },
+    { "block": "person-2", "model": "tuft" },
+    { "block": "person-3", "model": "stocky" }
+  ],
+  "colleagueStops": ["kitchen", "phoneBooths", "storage", "lounge", "mainCorridor", "toilets"],
+  "hidden": [],
+  "cleaner": { "round": ["reception", "kitchen", "toilets", "phoneBooths", "openSpace", "lounge"], "lunch": ["kitchen", "lounge"] },
+  "drone": {
+    "loops": [
+      ["spine", "phoneBooths"],
+      ["spine", "openSpace", "mainCorridor"]
+    ]
+  },
+  "stops": {
+    "dock": { "block": "phone-booths-round-table-1", "offset": [0, 0], "height": 0.84 },
+    "alderRoom": { "block": "floor-alder-room", "offset": [-0.25, -1] },
+    "birchRoom": { "block": "floor-birch-room", "offset": [0, 0] },
+    "cedarRoom": { "block": "floor-cedar-room", "offset": [-1.25, 0] },
+    "harbourMeetingRoom": { "block": "floor-harbour-meeting-room", "offset": [0, -1.75] },
+    "phoneBooths": { "block": "floor-phone-booths", "offset": [0, 0] },
+    "lanternMeetingRoom": { "block": "floor-lantern-meeting-room", "offset": [-1, -0.75] },
+    "mainCorridor": { "block": "floor-main-corridor", "offset": [0, 0] },
+    "fernOffice": { "block": "floor-fern-office", "offset": [0, -1] },
+    "gorseOffice": { "block": "floor-gorse-office", "offset": [0, 0] },
+    "spine": { "block": "floor-spine", "offset": [0, 0] },
+    "storage": { "block": "floor-storage", "offset": [0, 0] },
+    "toilets": { "block": "floor-toilets", "offset": [0, 0] },
+    "kitchen": { "block": "floor-kitchen", "offset": [0, 0] },
+    "hazelOffice": { "block": "floor-hazel-office", "offset": [0, 0] },
+    "ivyOffice": { "block": "floor-ivy-office", "offset": [-0.5, 0] },
+    "reception": { "block": "floor-reception", "offset": [0, 0] },
+    "openSpace": { "block": "floor-open-space", "offset": [-0.25, 0] },
+    "lounge": { "block": "floor-lounge", "offset": [0, 0.25] },
+    "terrace": { "block": "floor-terrace", "offset": [0, 0] }
+  }
+}
