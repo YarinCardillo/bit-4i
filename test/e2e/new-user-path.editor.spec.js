@@ -54,7 +54,7 @@ const nameFaults = (page, name) => page.evaluate(wanted => {
 async function expectNamedAtBothWidths(page, name) {
   for (const size of WIDTHS) {
     await page.setViewportSize(size);
-    await expect.poll(() => nameFaults(page, name), { message: `names at ${size.width} px`, timeout: process.env.CI ? 120_000 : 30_000 }).toEqual([]); // a runner draws about a frame a second, and the agent walks into view
+    await expect.poll(() => nameFaults(page, name), { message: `names at ${size.width} px`, timeout: process.env.CI ? 300_000 : 30_000 }).toEqual([]); // the agent rides the elevator first, frame by frame: minutes where the CPU draws
   }
 }
 
@@ -94,7 +94,7 @@ async function connectAgent(context, mcpUrl) {
 }
 
 test('NewUserPath_LogInPageToTheMapWithTheirAgent_InItalianOnAPhone', async ({ page, context, browser }) => {
-  test.setTimeout(600_000);
+  test.setTimeout(900_000);
   const server = await startGameServer();
   try {
     await test.step('log in page: ask for access with an address', async () => {
