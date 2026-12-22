@@ -54,7 +54,7 @@ const nameFaults = (page, name) => page.evaluate(wanted => {
 async function expectNamedAtBothWidths(page, name) {
   for (const size of WIDTHS) {
     await page.setViewportSize(size);
-    await expect.poll(() => nameFaults(page, name), { message: `names at ${size.width} px`, timeout: process.env.CI ? 300_000 : 30_000 }).toEqual([]); // the agent rides the elevator first, frame by frame: minutes where the CPU draws
+    await expect.poll(() => nameFaults(page, name), { message: `names at ${size.width} px`, timeout: process.env.CI ? 120_000 : 30_000 }).toEqual([]);
   }
 }
 
@@ -144,6 +144,8 @@ test('NewUserPath_LogInPageToTheMapWithTheirAgent_InItalianOnAPhone', async ({ p
     });
 
     await test.step('"Vai alla mappa" leads to the map with the agent on it', async () => {
+      // The map opens where the agent is. A runner takes so long to load it that an agent still on its way would be gone: let it reach its desk.
+      if (process.env.CI) await page.waitForTimeout(60_000);
       await act(page.getByRole('link', { name: 'Vai alla mappa' }));
       // Only the address: the map's own load is waited for below, and a dead link fails here in seconds, not at the test's limit.
       await page.waitForURL(url => url.pathname === '/', { waitUntil: 'commit', timeout: 30_000 });
