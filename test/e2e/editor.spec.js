@@ -113,8 +113,10 @@ async function boxDrag(page, { from, to }, keys = []) {
 }
 
 test.describe('desktop', () => {
-  // TODO: flaky on a loaded machine (probably the camera still moves after the drag and the click lands off the block); skipped until it can be made stable.
-  test.fixme('the map opens in Guarda: a drag on a block moves the map; Modifica unlocks editing', async ({ page }) => {
+  test('the map opens in Guarda: a drag on a block moves the map; Modifica unlocks editing', async ({ page }) => {
+    // Frames run only on __step: after the drag the glide and the walking people hold still, so a block that is
+    // pickable at one look is under the click at the next.
+    await page.addInitScript(installFakeFrames);
     await openEditor(page);
     await expect(modeTab(page, 'Guarda')).toHaveAttribute('aria-pressed', 'true');
     const [block] = await tappableBlocks(page, 1);
@@ -126,7 +128,8 @@ test.describe('desktop', () => {
     await page.mouse.down();
     await page.mouse.move(block.x + 80, block.y + 30, { steps: 10 });
     await page.mouse.up();
-    await expect.poll(target).not.toEqual(startTarget);
+    await expect.poll(() => page.evaluate(() => window.__step(1)).then(target)).not.toEqual(startTarget);
+    await page.evaluate(() => window.__step(60 * 10)); // the glide has stopped
     expect((await localEntry(page, block.id)).pos).toEqual(before.pos);
     expect(await selectedIds(page)).toEqual([]);
     await expect(page.getByRole('button', { name: 'Aggiungi' })).toBeHidden();
