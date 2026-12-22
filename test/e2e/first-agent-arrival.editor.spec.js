@@ -12,7 +12,7 @@ const game = { seq: 0, events: [], board: { rows: [], leaders: [], champions: []
 
 test.use({ extraHTTPHeaders: { authorization: '' }, viewport: { width: 390, height: 844 } });
 
-async function openOffice(page, isConnected = false, { isPresent = false, lastWeek = undefined, url = '/?debug&weather=clear&ora=22:00' } = {}) {
+async function openOffice(page, isConnected = false, { isPresent = false, lastWeek = undefined, url = '/?debug&weather=clear&hour=22:00' } = {}) {
   let snapshot = { ...game, lastWeek, you: { ...game.you, hasAgent: isConnected } }, entry;
   await page.route('**/api/map', async route => {
     const data = await (await route.fetch()).json();

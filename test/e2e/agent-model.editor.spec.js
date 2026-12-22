@@ -36,7 +36,7 @@ async function open(page, you) {
     };
     localStorage.setItem('bit-4i.met', '["p"]'); // the welcome bubble has its own spec
   });
-  await page.goto('/?debug&weather=clear&ora=12:00');
+  await page.goto('/?debug&weather=clear&hour=12:00');
   await page.waitForSelector('.game-agent', { state: 'attached' });
   return state;
 }

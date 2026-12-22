@@ -52,26 +52,26 @@ async function harness(t, { store = createAuthMemoryStore(), sendLink, playerPoi
     const res = await send('/admin/invites', { body: { ...(days && { days }), ...extra }, headers: { cookie: session.cookie } });
     assert.equal(res.status, 200);
     const html = await res.text();
-    const token = /\/invito\/([\w-]+)/.exec(html)[1];
+    const token = /\/invite\/([\w-]+)/.exec(html)[1];
     return { token, html };
   }
   // Every new account takes its own address.
   let people = 0;
-  const redeem = (token, name = 'Mara Rossi', path = '/invito/') => send(path + token, { body: { name, email: `p${++people}@example.test` } });
+  const redeem = (token, name = 'Mara Rossi', path = '/invite/') => send(path + token, { body: { name, email: `p${++people}@example.test` } });
   return { g, app, base, adminBase, send, cookieOf, admin, createInvite, redeem, authenticate, tick: ms => { at += ms; }, store };
 }
 
 test('Invite_WorksOnceAndFailsTheSecondTime', async t => {
   const h = await harness(t);
   const { token, html } = await h.createInvite(await h.admin());
-  assert.ok(html.includes(PUBLIC + '/invito/' + token), 'the full link is shown once');
+  assert.ok(html.includes(PUBLIC + '/invite/' + token), 'the full link is shown once');
   const form = await h.send('/invite/' + token);
   assert.equal(form.status, 200);
   // Chromium sends Origin: null from a no-referrer page, which the origin check would refuse.
   assert.equal(form.headers.get('referrer-policy'), 'same-origin');
   const first = await h.redeem(token);
   assert.equal(first.status, 303);
-  assert.equal(first.headers.get('location'), '/entra');
+  assert.equal(first.headers.get('location'), '/join');
   assert.match(first.headers.get('set-cookie'), /^__Host-owner=[\w-]+; .*HttpOnly.*Secure/i);
   const second = await h.redeem(token);
   assert.equal(second.status, 404);
@@ -82,29 +82,38 @@ test('Invite_WorksOnceAndFailsTheSecondTime', async t => {
 test('Invite_TvLinkRedeemsWithOneGetAndOpensTvMode', async t => {
   const h = await harness(t);
   const { token } = await h.createInvite(await h.admin(), undefined, { tv: '1' });
-  const res = await h.send('/invito/' + token + '?tv=1');
+  const res = await h.send('/invite/' + token + '?tv=1');
   assert.equal(res.status, 303);
   // /tv shows the live picture when a render machine films it, and sends on to /?tv=1 otherwise.
   assert.equal(res.headers.get('location'), '/tv');
   assert.match(res.headers.get('set-cookie'), /^__Host-owner=[\w-]+; .*HttpOnly.*Secure/i);
   assert.deepEqual(h.store.load().accounts.map(a => a.name), ['TV']);
-  assert.equal((await h.send('/invito/' + token + '?tv=1')).status, 404, 'the link still works only once');
+  assert.equal((await h.send('/invite/' + token + '?tv=1')).status, 404, 'the link still works only once');
 });
 
 test('TvInvite_NormalInviteWithTv_ShowsTheForm', async t => {
   const h = await harness(t);
   const { token } = await h.createInvite(await h.admin());
-  const res = await h.send('/invito/' + token + '?tv=1');
+  const res = await h.send('/invite/' + token + '?tv=1');
   assert.equal(res.status, 200);
   assert.equal(pageData(await res.text()).page, 'invite');
   assert.deepEqual(h.store.load().accounts, []);
   assert.equal((await h.redeem(token)).status, 303, 'the invite is still unused');
 });
 
+test('OldAddress_Invito_StillShowsAndRedeemsTheInvite', async t => {
+  const h = await harness(t);
+  const { token } = await h.createInvite(await h.admin());
+  assert.equal((await h.send('/invito/' + token)).status, 200);
+  const joined = await h.redeem(token, 'Mara Rossi', '/invito/');
+  assert.equal(joined.status, 303);
+  assert.equal(joined.headers.get('location'), '/join');
+});
+
 test('TvInvite_TvInviteWithoutTv_ShowsTheForm', async t => {
   const h = await harness(t);
   const { token } = await h.createInvite(await h.admin(), undefined, { tv: '1' });
-  const res = await h.send('/invito/' + token);
+  const res = await h.send('/invite/' + token);
   assert.equal(res.status, 200);
   assert.equal(pageData(await res.text()).page, 'invite');
   assert.deepEqual(h.store.load().accounts, []);
@@ -121,12 +130,12 @@ test('TvInvite_CreatedWithTv_StoresTheFlagAndListsIt', async t => {
   assert.deepEqual(state.invites.map(i => i.tv).sort(), [false, true]);
 });
 
-const post = (h, token, body) => h.send('/invito/' + token, { body });
+const post = (h, token, body) => h.send('/invite/' + token, { body });
 
 test('Invite_WithoutAValidEmail_CreatesNoAccountAndAsksAgain', async t => {
   const h = await harness(t);
   const { token } = await h.createInvite(await h.admin());
-  assert.equal(pageData(await (await h.send('/invito/' + token)).text()).askEmail, true);
+  assert.equal(pageData(await (await h.send('/invite/' + token)).text()).askEmail, true);
   for (const email of [undefined, '', 'nope', 'a@b', 'x'.repeat(250) + '@c.test']) {
     const res = await post(h, token, { name: 'Mara', ...(email !== undefined && { email }) });
     assert.equal(res.status, 400, String(email).slice(0, 20));
@@ -153,7 +162,7 @@ test('AdminApi_State_ListsAccountsWithoutAnEmailFirst', async t => {
   const session = await h.admin();
   // Only the office screen, and accounts from before, have no address.
   const tv = await h.createInvite(session, undefined, { tv: '1' });
-  await h.send('/invito/' + tv.token + '?tv=1');
+  await h.send('/invite/' + tv.token + '?tv=1');
   await h.redeem((await h.createInvite(session)).token);
   assert.deepEqual((await adminState(h, session)).accounts.map(account => account.name), ['TV', 'Mara Rossi']);
 });
@@ -178,7 +187,7 @@ test('Invite_ExpiredFailsAndLooksLikeUnknown', async t => {
   assert.equal(await expired.text(), await (await h.redeem('x'.repeat(43))).text());
   assert.equal((await h.redeem(week)).status, 303, 'the default lasts 7 days');
   h.tick(7 * DAY);
-  assert.equal((await h.send('/invito/' + week)).status, 404);
+  assert.equal((await h.send('/invite/' + week)).status, 404);
 });
 
 test('Invite_RevokedFails', async t => {
@@ -208,9 +217,9 @@ test('Admin_TokenIsCheckedAndSignInIsRateLimited', async t => {
 
 test('Invite_RedemptionIsRateLimited', async t => {
   const h = await harness(t);
-  for (let i = 0; i < 25; i++) await h.send('/invito/' + randomBytes(32).toString('base64url'));
+  for (let i = 0; i < 25; i++) await h.send('/invite/' + randomBytes(32).toString('base64url'));
   const { token } = await h.createInvite(await h.admin());
-  assert.equal((await h.send('/invito/' + token)).status, 429);
+  assert.equal((await h.send('/invite/' + token)).status, 429);
 });
 
 /** Approve the consent page whose HTML is html, the way its form posts: with the flow it was rendered for. */
@@ -303,14 +312,14 @@ test('Consent_WithoutSession_SignsThePersonInAndComesBack', async t => {
   const next = page.headers.getSetCookie().find(cookie => cookie.startsWith('bit4i-next='));
   assert.match(next, /HttpOnly/);
   const { token } = await h.createInvite(await h.admin());
-  const join = (invite, cookie, email) => h.send('/invito/' + invite, { body: { name: 'Mara', email }, headers: { cookie } });
+  const join = (invite, cookie, email) => h.send('/invite/' + invite, { body: { name: 'Mara', email }, headers: { cookie } });
   const back = await join(token, next.split(';')[0], 'back@example.test');
   const location = back.headers.get('location');
   assert.match(location, /^\/authorize\?/);
   const owner = back.headers.getSetCookie().find(cookie => cookie.startsWith('__Host-owner=')).split(';')[0];
   assert.equal(pageData(await (await h.send(location, { headers: { cookie: owner } })).text()).page, 'consent');
   const forged = 'bit4i-next=' + Buffer.from('https://evil.test/authorize?a').toString('base64url');
-  assert.equal((await join((await h.createInvite(await h.admin())).token, forged, 'forged@example.test')).headers.get('location'), '/entra');
+  assert.equal((await join((await h.createInvite(await h.admin())).token, forged, 'forged@example.test')).headers.get('location'), '/join');
   assert.equal((await h.send('/login', { body: { email: 'a@example.test' } })).status, 403);
 });
 
@@ -388,8 +397,8 @@ test('RequireInvite_ViewerNeedsASession', async t => {
   const adminCookie = admin.headers.getSetCookie()[0].split(';')[0];
   const invite = await fetch(adminBase + '/admin/invites', { method: 'POST', redirect: 'manual', headers: { origin: adminBase, cookie: adminCookie },
     body: new URLSearchParams({}) });
-  const token = /\/invito\/([\w-]+)/.exec(await invite.text())[1];
-  const joined = await fetch(base + '/invito/' + token, { method: 'POST', redirect: 'manual', headers: { origin: PUBLIC },
+  const token = /\/invite\/([\w-]+)/.exec(await invite.text())[1];
+  const joined = await fetch(base + '/invite/' + token, { method: 'POST', redirect: 'manual', headers: { origin: PUBLIC },
     body: new URLSearchParams({ name: 'Mara', email: 'mara@example.test' }) });
   const cookie = joined.headers.getSetCookie()[0].split(';')[0];
   const page = await open('/', { cookie });
@@ -403,8 +412,8 @@ test('RequireInvite_FollowLink_SurvivesTheSignIn', async t => {
   const form = (url, fields, headers) => fetch(url, { method: 'POST', redirect: 'manual', headers, body: new URLSearchParams(fields) });
   const admin = await form(adminBase + '/admin/login', { token: ADMIN_TOKEN }, { origin: adminBase });
   const adminHeaders = { origin: adminBase, cookie: admin.headers.getSetCookie()[0].split(';')[0] };
-  const invite = async () => /\/invito\/([\w-]+)/.exec(await (await form(adminBase + '/admin/invites', {}, adminHeaders)).text())[1];
-  const join = async cookie => form(base + '/invito/' + await invite(), { name: 'Mara', email: 'mara@example.test' }, { origin: PUBLIC, ...(cookie && { cookie }) });
+  const invite = async () => /\/invite\/([\w-]+)/.exec(await (await form(adminBase + '/admin/invites', {}, adminHeaders)).text())[1];
+  const join = async cookie => form(base + '/invite/' + await invite(), { name: 'Mara', email: 'mara@example.test' }, { origin: PUBLIC, ...(cookie && { cookie }) });
   const account = (await join()).headers.getSetCookie()[0].split(';')[0];
   assert.ok(account);
   const { accounts } = await (await fetch(adminBase + '/admin/api/state', { headers: adminHeaders })).json();
@@ -499,8 +508,8 @@ test('AdminApi_State_ListsWhatTheAdminNeedsAndNothingSecret', async t => {
   await fetch(base + '/request-access', { method: 'POST', headers: { origin: PUBLIC }, body: new URLSearchParams({ email: 'mara@example.com' }) });
   const made = await fetch(admin + '/admin/invites', { method: 'POST', headers: { origin: admin, ...as }, body: new URLSearchParams({ days: '3' }) });
   const { link } = await made.json();
-  assert.match(link, /^https:\/\/game\.example\/invito\/[\w-]{43}$/);
-  await fetch(base + '/invito/' + link.split('/').pop(), { method: 'POST', redirect: 'manual', headers: { origin: PUBLIC }, body: new URLSearchParams({ name: 'Mara', email: 'mara@example.test' }) });
+  assert.match(link, /^https:\/\/game\.example\/invite\/[\w-]{43}$/);
+  await fetch(base + '/invite/' + link.split('/').pop(), { method: 'POST', redirect: 'manual', headers: { origin: PUBLIC }, body: new URLSearchParams({ name: 'Mara', email: 'mara@example.test' }) });
   const state = await (await fetch(admin + '/admin/api/state', { headers: as })).json();
   assert.deepEqual(state.requests.map(request => request.email), ['mara@example.com']);
   assert.deepEqual(state.invites.map(invite => [invite.state, invite.usedBy]), [['used', 'Mara']]);
@@ -644,7 +653,7 @@ test('Admin_IsNotServedOnTheMainListener', async t => {
     assert.equal((await fetch(h.base + path, { method: 'POST', headers: { origin: PUBLIC }, body: new URLSearchParams({ token: ADMIN_TOKEN }) })).status, 404, path);
   }
   assert.equal((await fetch(h.adminBase + '/admin')).status, 200);
-  assert.equal((await fetch(h.adminBase + '/invito/x'.padEnd(30, 'x'))).status, 404);
+  assert.equal((await fetch(h.adminBase + '/invite/x'.padEnd(30, 'x'))).status, 404);
 });
 
 test('Admin_ServerListensOnItsOwnPortOnly', async t => {
@@ -779,8 +788,8 @@ test('Account_AdminCanIssueANewSignInLinkForTheSameAccount', async t => {
   const id = (await adminState(h, session)).accounts.find(account => !account.revoked).id;
   const res = await h.send(`/admin/accounts/${id}/link`, { body: {}, headers: { cookie: session.cookie } });
   assert.equal(res.status, 200);
-  const link = /\/invito\/([\w-]+)/.exec(await res.text())[1];
-  const form = await (await h.send('/invito/' + link)).text();
+  const link = /\/invite\/([\w-]+)/.exec(await res.text())[1];
+  const form = await (await h.send('/invite/' + link)).text();
   assert.ok(!form.includes('name="name"'), 'a renewal asks for no name');
   const back = await h.redeem(link, '');
   assert.equal(back.status, 303);
@@ -802,7 +811,7 @@ test('Admin_FailedSaveLeavesNoListedInviteAndKeepsARevokableOneOpen', async t =>
   isFailing = true;
   assert.equal((await h.send(`/admin/invites/${id}/revoke`, { body: {}, headers: { cookie: session.cookie } })).status, 500);
   isFailing = false;
-  assert.equal((await h.send('/invito/' + token)).status, 200, 'the failed revoke is undone in memory too');
+  assert.equal((await h.send('/invite/' + token)).status, 200, 'the failed revoke is undone in memory too');
   assert.ok(html);
 });
 
@@ -835,8 +844,8 @@ async function invitedSession(t, name = 'Mara') {
   const adminCookie = adminLogin.headers.getSetCookie()[0].split(';')[0];
   const invite = await fetch(adminBase + '/admin/invites', { method: 'POST', redirect: 'manual', headers: { origin: adminBase, cookie: adminCookie },
     body: new URLSearchParams({}) });
-  const token = /\/invito\/([\w-]+)/.exec(await invite.text())[1];
-  const joined = await fetch(base + '/invito/' + token, { method: 'POST', redirect: 'manual', headers: { origin: PUBLIC }, body: new URLSearchParams({ name, email: 'mara@example.test' }) });
+  const token = /\/invite\/([\w-]+)/.exec(await invite.text())[1];
+  const joined = await fetch(base + '/invite/' + token, { method: 'POST', redirect: 'manual', headers: { origin: PUBLIC }, body: new URLSearchParams({ name, email: 'mara@example.test' }) });
   return { base, cookie: joined.headers.getSetCookie()[0].split(';')[0] };
 }
 
@@ -940,17 +949,17 @@ test('Renewal_RevokedAccountMakesTheLinkUnusable', async t => {
   const session = await h.admin();
   await h.redeem((await h.createInvite(session)).token);
   const id = await accountId(h, session);
-  const renewal = /\/invito\/([\w-]+)/.exec(await (await h.send(`/admin/accounts/${id}/link`, { body: {}, headers: { cookie: session.cookie } })).text())[1];
-  assert.equal((await h.send('/invito/' + renewal)).status, 200);
+  const renewal = /\/invite\/([\w-]+)/.exec(await (await h.send(`/admin/accounts/${id}/link`, { body: {}, headers: { cookie: session.cookie } })).text())[1];
+  assert.equal((await h.send('/invite/' + renewal)).status, 200);
   await h.send(`/admin/accounts/${id}/revoke`, { body: {}, headers: { cookie: session.cookie } });
-  assert.equal((await h.send('/invito/' + renewal)).status, 404, 'the page agrees with redemption');
+  assert.equal((await h.send('/invite/' + renewal)).status, 404, 'the page agrees with redemption');
   assert.ok((await adminState(h, session)).invites.every(invite => invite.state !== 'open'), 'no longer listed as open');
 });
 
 test('OneLink_AfterRedeem_LandsOnTheGuide', async t => {
   const h = await harness(t);
   const { token } = await h.createInvite(await h.admin());
-  assert.equal((await h.redeem(token)).headers.get('location'), '/entra');
+  assert.equal((await h.redeem(token)).headers.get('location'), '/join');
 });
 
 test('YourAgent_Connections_NameTheClientAndSinceWhen_AndAnnounceTheChange', async t => {
@@ -1042,7 +1051,7 @@ test('AdminState_Accounts_CarrySignInAndAgentAndOpenLinksButNoSecrets', async t 
   assert.deepEqual(account.agents, []);
   assert.equal(account.buzz, null);
   const listed = state.invites.find(invite => invite.state === 'open');
-  assert.equal(listed.link, PUBLIC + '/invito/' + open.token, 'a usable link can be copied again');
+  assert.equal(listed.link, PUBLIC + '/invite/' + open.token, 'a usable link can be copied again');
   assert.equal(listed.createdAt, start);
   assert.equal(state.invites.find(invite => invite.state === 'used').link, undefined);
   for (const secret of [spentInvite.token, browser, ADMIN_TOKEN, session.cookie.split('=')[1], '"hash"']) assert.ok(!text.includes(secret), 'no secret in the state');
@@ -1137,7 +1146,7 @@ test('TvStream_TvAccount_SeesTheLivePictureFromTheRenderMachine', async t => {
   const machine = await renderMachine(t);
   const h = await harness(t, { tvStream: machine.stream });
   const { token } = await h.createInvite(await h.admin(), undefined, { tv: '1' });
-  const cookie = h.cookieOf(await h.send('/invito/' + token + '?tv=1'));
+  const cookie = h.cookieOf(await h.send('/invite/' + token + '?tv=1'));
   const page = await h.send('/tv', { headers: { cookie } });
   assert.equal(page.status, 200);
   assert.match(await page.text(), /src="\/tv\/stream"/);
@@ -1164,7 +1173,7 @@ test('TvStream_AnotherAccount_GetsTheNormalTvModeAndNoPicture', async t => {
 test('TvStream_NoRenderMachine_SendsTheTvToTheNormalTvMode', async t => {
   const h = await harness(t);
   const { token } = await h.createInvite(await h.admin(), undefined, { tv: '1' });
-  const cookie = h.cookieOf(await h.send('/invito/' + token + '?tv=1'));
+  const cookie = h.cookieOf(await h.send('/invite/' + token + '?tv=1'));
   const page = await h.send('/tv', { headers: { cookie } });
   assert.equal(page.status, 303);
   assert.equal(page.headers.get('location'), '/?tv=1');
@@ -1198,13 +1207,13 @@ test('TvCode_GoodCode_SignsTheTvInAndGoesToTv', async t => {
   assert.match(res.headers.get('set-cookie'), /^__Host-owner=[\w-]+; .*HttpOnly.*Secure/i);
   assert.deepEqual(h.store.load().accounts.map(a => a.name), ['TV']);
   assert.equal((await typeCode(h, code)).status, 401, 'the code works once');
-  assert.equal((await h.send('/invito/' + token + '?tv=1')).status, 404, 'spending the code spends the link');
+  assert.equal((await h.send('/invite/' + token + '?tv=1')).status, 404, 'spending the code spends the link');
 });
 
 test('TvCode_LinkSpentFirst_CodeStopsWorking', async t => {
   const h = await harness(t);
   const { code, token } = await tvCodeInvite(h);
-  assert.equal((await h.send('/invito/' + token + '?tv=1')).status, 303);
+  assert.equal((await h.send('/invite/' + token + '?tv=1')).status, 303);
   assert.equal((await typeCode(h, code)).status, 401);
 });
 

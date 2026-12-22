@@ -13,7 +13,7 @@ server; the interface only shows state.
 
 | Path | What |
 |-|-|
-| `src/main.js` | the entry: loads the map from the server (or the office folder's), builds the viewer, installs the editor, agents and the other optional parts; the query flags (`?debug`, `?agents=1`, `?crowd=N`, `?ora=`) are read here. `?agents=1` draws the server's agents; invented ones need `?crowd=N` or `?debug&demo=1` |
+| `src/main.js` | the entry: loads the map from the server (or the office folder's), builds the viewer, installs the editor, agents and the other optional parts; the query flags (`?debug`, `?agents=1`, `?crowd=N`, `?hour=`) are read here. `?agents=1` draws the server's agents; invented ones need `?crowd=N` or `?debug&demo=1` |
 | `offices/` | the office folders: `demo/` is the invented office with its map, roof, tour and people ([the fields](reference.md#the-office-folder)). `server/office.js` reads and checks one, `/api/map` sends it, `src/shared/office.js` hands it to every module |
 | `src/shared/` | code used by both the page and the server: block kinds and their fields (`kinds-schema.js`), map operations (`map-ops.js`), the map file format, the furniture a block can name in `model` (`furniture.js`), the walk grid, the agents' schedule, look and gait |
 | `src/data/` | the people models' sizes and the game's default texts |
@@ -35,7 +35,7 @@ server; the interface only shows state.
 
 1. `map.json` lists zones; each zone lists blocks (`id`, `kind`, `pos`, `rot`, fields of the kind).
 2. `src/scene/map.js` builds the ground and asks `blocks.js` for one block per entry. The registry finds the builder
-   of the kind (or a Blender model when a rule matches and the look is not `?organico=0`) and keeps blocks by id.
+   of the kind (or a Blender model when a rule matches and the look is not `?organic=0`) and keeps blocks by id.
 3. `src/viewer/viewer.js` owns the three.js scene and the frame loop. The camera rig renders the scene at low
    resolution and scales it up so each art pixel keeps its screen size. A shader lights outward folds using depth
    and normals.

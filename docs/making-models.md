@@ -81,7 +81,7 @@ A block that names it (`"model": "beanbag"`) is drawn as `public/models/organico
 boxes it replaces and instanced across the whole map. A kind that always has the same look (a plant, a coat stand) has a rule in
 `src/scene/organic-models/<package>.js` instead: `{ model, kind, fields? }`. No rule reads a block's id.
 An office's own model needs no entry: its file goes in the office's `models/`, and a `custom` block names it.
-This is the default look; `?organico=0` keeps the box version.
+This is the default look; `?organic=0` keeps the box version.
 
 Special parts keep their place in the map data, not in the mesh:
 
@@ -102,7 +102,7 @@ resolution by `src/scene/germoglio-face.js`, all in one mesh. The earlier figure
 
 Serve your branch with a copy of a map, never the shared data, and open it in a browser:
 
-- `/?debug&ora=day` and `/?debug&ora=day&organico=0`, the same area side by side;
+- `/?debug&hour=day` and `/?debug&hour=day&organic=0`, the same area side by side;
 - the camera on the area: `window.__dbg.viewer.applyView({ camTarget: [x, 0, z], pixelsPerMetre: 32, wallMode: 'low' })`,
   at 24 and 48 px/m too (valid zooms: 12, 16, 20, 24, 32, 48);
 - the checks listed under "The rules" (09:00, 17:00, 23:30).
@@ -132,7 +132,7 @@ separate parts matter more than fewer triangles. In the default view (no `applyV
 window.__dbg.viewer.rig.renderer.info.render.calls
 ```
 
-Read it with and without `?organico=0`. One package may add at most 30 draw calls; the map as a whole stays under 300.
+Read it with and without `?organic=0`. One package may add at most 30 draw calls; the map as a whole stays under 300.
 Write both numbers in the pull request.
 
 ## 5. Open the pull request

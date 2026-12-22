@@ -24,7 +24,7 @@ async function openPostcard(page) {
     window.EventSource = class { constructor() { queueMicrotask(() => this.onmessage?.({ data: '{"type":"hello","rev":0}' })); } };
     localStorage.setItem('bit-4i.away', JSON.stringify({ agentId: 'p', day: '2026-12-15', seq: 2, buzz: 13 }));
   });
-  await page.goto('/?debug&weather=clear&ora=09:00');
+  await page.goto('/?debug&weather=clear&hour=09:00');
   // Software GL takes most of a minute to prepare the map.
   await page.locator('.loading-screen').waitFor({ state: 'detached', timeout: 100_000 });
   await page.getByRole('button', { name: 'Il tuo agente' }).click();

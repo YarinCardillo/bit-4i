@@ -49,7 +49,7 @@ export async function startGameServer() {
   }
   async function createInviteLink(fields = {}) {
     const res = await fetch(admin + '/admin/invites', { method: 'POST', redirect: 'manual', headers: { origin: admin, cookie: await adminSession() }, body: new URLSearchParams(fields) });
-    return base + /\/invito\/[\w-]+/.exec(await res.text())[0];
+    return base + /\/invite\/[\w-]+/.exec(await res.text())[0];
   }
   const mails = async () => (await readFile(mailFile, 'utf8')).split('\n').filter(Boolean).map(line => JSON.parse(line));
   return { base, admin, adminToken: ADMIN_TOKEN, adminSession, createInviteLink, mails, stop };
@@ -57,7 +57,7 @@ export async function startGameServer() {
 
 /** Answer the mail that asks whether an address typed on an invite is theirs; returns once a yes is saved. */
 export async function confirmAddress(server) {
-  const readLink = async () => /http\S+\/invit\w\/[\w-]+/.exec((await server.mails()).at(-1)?.text)?.[0];
+  const readLink = async () => /http\S+\/invite\/[\w-]+/.exec((await server.mails()).at(-1)?.text)?.[0];
   while (!await readLink()) await new Promise(resolve => setTimeout(resolve, MAIL_POLL_MS));
   const res = await fetch(await readLink(), { method: 'POST', headers: { origin: server.base }, body: new URLSearchParams({ answer: 'yes' }) });
   if (!res.ok) throw new Error('the address was not confirmed: ' + res.status);
@@ -70,5 +70,5 @@ export async function joinWithInvite(page, link, name, email) {
   // An invite mailed to an approved requester already has the address and does not ask.
   if (email) await page.getByLabel('Work email').fill(email);
   await page.getByRole('button', { name: 'Join' }).click();
-  await page.waitForURL(url => url.pathname === '/entra');
+  await page.waitForURL(url => url.pathname === '/join');
 }

@@ -48,7 +48,7 @@ for (const [name, size] of [['phone', { width: 390, height: 844 }], ['desktop', 
     await expect(guide(page)).toBeFocused();
     await expect(guide(page)).toHaveCSS('outline-style', 'none');
     await expect(guide(page).getByRole('heading', { name: 'Un ufficio dal vivo' })).toBeVisible();
-    await expect(guide(page).getByRole('link', { name: 'Collega il tuo agente' })).toHaveAttribute('href', '/entra');
+    await expect(guide(page).getByRole('link', { name: 'Collega il tuo agente' })).toHaveAttribute('href', '/join');
     await expect(guide(page).locator('.guide-prompt')).toHaveCount(8);
     await expect(guide(page)).not.toContainText('{');
     await expect(guide(page).getByText('6 e 12 Buzz (0 e 6 la prima volta)')).toBeVisible();

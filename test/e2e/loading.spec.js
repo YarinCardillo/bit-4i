@@ -6,7 +6,7 @@ for (const [width, height] of [[390, 844], [1280, 800]]) {
     await page.route('**/api/map', () => {});
     // The models are held too: without a server the app does not wait for the map, and the screen would leave.
     await page.route('**/*.glb*', () => {});
-    await page.goto('/?organico=1');
+    await page.goto('/?organic=1');
     await page.locator('.loading-mark canvas').waitFor();
     // One read in the page: on a fast machine or a slow one the screen may leave between two of them.
     const shown = await page.evaluate(async () => {
@@ -68,7 +68,7 @@ test('Terrain tracks map and asset loading and closes after the first map render
   try {
     await Promise.all([
       page.waitForRequest('**/*.glb*', { timeout: 5000 }),
-      page.goto('/?debug&organico=1')
+      page.goto('/?debug&organic=1')
     ]);
     await expect(loading.getByRole('status')).toHaveText('Caricamento della mappa');
     await expect(page.locator('#map-loading')).toHaveCount(0);
@@ -105,7 +105,7 @@ test('Terrain leaves within its fade of the scene stage, without waiting for the
     };
     watch();
   });
-  await page.goto('/?organico=1');
+  await page.goto('/?organic=1');
   await expect(page.locator('.loading-screen')).toHaveCount(0, { timeout: 90_000 });
   const { sceneAt, goneAt } = await page.evaluate(() => ({ sceneAt: window.sceneAt, goneAt: window.goneAt }));
   expect(goneAt - sceneAt).toBeLessThan(LEAVE_AFTER_SCENE_CEILING_MS);
@@ -121,7 +121,7 @@ test('Terrain shows the localized map startup error', async ({ page }) => {
   // The language is the saved choice (the ?lang parameter is gone).
   await page.addInitScript(() => localStorage.setItem('bit4i.language', 'en'));
   await page.route('**/api/map', route => route.fulfill({ status: 404 }));
-  await page.goto('/?organico=0');
+  await page.goto('/?organic=0');
 
   await expect(page.locator('.loading-screen').getByRole('status')).toHaveText('The map could not open in this browser.');
   await expect(page.locator('#map-loading')).toHaveCount(0);

@@ -54,7 +54,7 @@ test.beforeEach(async ({ page }) => {
       }
     };
   });
-  await page.goto('/?debug&weather=clear&ora=23:30');
+  await page.goto('/?debug&weather=clear&hour=23:30');
   await page.waitForSelector('.game-agent');
   await expect(page.getByRole('button', { name: 'Feed', exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Modifica', exact: true })).toHaveCount(0);
@@ -451,7 +451,7 @@ test('An older card response does not bring back a presence the newer one remove
 
 test('FollowMeLink_CentresTheViewOnTheSignedInPlayersAgent', async ({ page }) => {
   await page.route('**/api/game', route => route.fulfill({ json: { ...game, you: { hasAgent: true, agentId: 'p' } } }));
-  await page.goto('/?debug&weather=clear&ora=23:30&follow=me');
+  await page.goto('/?debug&weather=clear&hour=23:30&follow=me');
   await page.waitForSelector('.game-agent');
   await expect.poll(() => page.evaluate(() => {
     const { x, z } = window.__dbg.controls.target;
@@ -460,14 +460,14 @@ test('FollowMeLink_CentresTheViewOnTheSignedInPlayersAgent', async ({ page }) =>
 });
 
 test('FollowMeLink_SignedOut_SaysHowToFollow', async ({ page }) => {
-  await page.goto('/?weather=clear&ora=23:30&follow=me');
+  await page.goto('/?weather=clear&hour=23:30&follow=me');
   await expect(page.locator('.loading-screen')).toHaveCount(0, { timeout: 90_000 });
   await expect(page.getByRole('status').filter({ hasText: 'link di invito' })).toBeVisible();
 });
 
 test('FollowMeLink_PlayerWithNoAgentOnTheMap_SaysSo', async ({ page }) => {
   await page.route('**/api/game', route => route.fulfill({ json: { ...game, you: { hasAgent: false, agentId: 'nobody' } } }));
-  await page.goto('/?weather=clear&ora=23:30&follow=me');
+  await page.goto('/?weather=clear&hour=23:30&follow=me');
   await expect(page.locator('.loading-screen')).toHaveCount(0, { timeout: 90_000 });
   await expect(page.getByRole('status').filter({ hasText: 'Il tuo agente è fuori' })).toBeVisible();
 });
@@ -600,7 +600,7 @@ test('TheAwaySummaryLinksEachVerdictBackToItsPitch', async ({ page }) => {
 test('TheFollowWarningHasTimeToBeReadBeforeTheRitualReceipt', async ({ page }) => {
   await page.clock.setFixedTime(at + 60 * 60_000);
   await installRitualQueue(page, { creatures: [{ ...creature, script: null }], refresh: false });
-  await page.goto('/?debug&weather=clear&ora=23:30&follow=me');
+  await page.goto('/?debug&weather=clear&hour=23:30&follow=me');
 
   const warning = page.locator('.toast').filter({ hasText: 'Il tuo agente è fuori' });
   const notice = page.locator('.toast').filter({ hasText: 'Esiti delle tue offerte' });

@@ -134,7 +134,7 @@ test('RequestAccess_ApproveCreatesAnInviteAndSendsTheLink', async t => {
   assert.equal((await h.adminPost(`/admin/requests/${id}/approve`, cookie)).status, 303);
   assert.equal(sent.length, 1);
   assert.equal(sent[0].to, 'mara@firm.test');
-  assert.match(sent[0].link, /^https:\/\/game\.example\/invito\/[\w-]{43}$/);
+  assert.match(sent[0].link, /^https:\/\/game\.example\/invite\/[\w-]{43}$/);
   const html = await h.dashboard(cookie);
   assert.ok(!html.includes(sent[0].link), 'the link goes by mail, not on the page');
   assert.equal(pending(html), 0);
@@ -154,7 +154,7 @@ for (const [name, sendAccessMail] of [['WithoutAKey', undefined], ['WhenTheSendF
     const res = await h.adminPost(`/admin/requests/${idOf(await h.dashboard(cookie))}/approve`, cookie);
     assert.equal(res.status, 200);
     const answer = await res.json();
-    assert.match(answer.link, /^https:\/\/game\.example\/invito\/[\w-]{43}$/);
+    assert.match(answer.link, /^https:\/\/game\.example\/invite\/[\w-]{43}$/);
     assert.equal(answer.isMailed, false, 'the page is told to show the link');
     assert.doesNotMatch(JSON.stringify({ ...answer, link: undefined }), /403|validation_error/, 'the refusal is not shown');
     assert.equal(pending(await h.dashboard(cookie)), 0, 'the request is approved');
@@ -196,13 +196,13 @@ test('ResendSender_PostsTheLinkAndNeedsKeyAndSender', async () => {
   assert.equal(createResendSender({ BIT4I_MAIL_FROM: 'a@b.test' }, fakeFetch), undefined);
   const env = { RESEND_API_KEY: 'k', BIT4I_MAIL_FROM: 'a@b.test' };
   const send = createResendSender(env, fakeFetch);
-  await send({ to: 'x@y.test', link: 'https://g/invito/T' });
+  await send({ to: 'x@y.test', link: 'https://g/invite/T' });
   assert.equal(calls[0].url, 'https://api.resend.com/emails');
   assert.equal(calls[0].init.headers.authorization, 'Bearer k');
   const body = JSON.parse(calls[0].init.body);
   assert.deepEqual([body.from, body.to], ['a@b.test', ['x@y.test']]);
   assert.match(body.text, /approvata/);
-  assert.ok(body.text.includes('https://g/invito/T'));
+  assert.ok(body.text.includes('https://g/invite/T'));
   const refusing = createResendSender({ ...env, BIT4I_MAIL_FROM: 'bit-4i <a@b.test>' }, async (url, init) => {
     assert.equal(JSON.parse(init.body).from, 'bit-4i <a@b.test>');
     return { ok: false, status: 403, json: async () => ({ name: 'validation_error', message: 'secret echo' }) };
@@ -213,7 +213,7 @@ test('ResendSender_PostsTheLinkAndNeedsKeyAndSender', async () => {
 test('OneLink_ApprovedMailPointsToTheAgentSteps', async () => {
   const bodies = [];
   const send = createResendSender({ RESEND_API_KEY: 'k', BIT4I_MAIL_FROM: 'a@b.test' }, async (url, init) => { bodies.push(JSON.parse(init.body).text); return { ok: true }; });
-  await send({ to: 'x@y.test', link: 'https://g/invito/T' });
+  await send({ to: 'x@y.test', link: 'https://g/invite/T' });
   assert.match(bodies[0], /Dopo l.accesso trovi i passaggi per collegare il tuo agente/);
 });
 
@@ -503,8 +503,8 @@ for (const kind of ['signIn', 'approved']) {
   for (const lang of ['it', 'en']) {
     test(`ResendSender_${kind}_AskedIn_${lang}_SendsThatLanguagesMailWithTheLink`, async () => {
       const { button, fallback, ignore, [kind]: expected } = MAIL_EXPECTED[lang];
-      const link = 'https://g/invito/T?a=1&b="<x>';
-      const escaped = 'https://g/invito/T?a=1&amp;b=&quot;&lt;x&gt;';
+      const link = 'https://g/invite/T?a=1&b="<x>';
+      const escaped = 'https://g/invite/T?a=1&amp;b=&quot;&lt;x&gt;';
       const body = await mailBody({ to: 'x@y.test', link, lang, kind });
       assert.equal(body.subject, expected.subject);
       assert.ok(body.html.includes(`<html lang="${lang}">`));

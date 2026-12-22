@@ -29,7 +29,7 @@ test('RequestAccess_FormToApprovedLink_SignsThePersonIn', async ({ page, context
     const [mail] = await server.mails();
     expect(mail.to).toEqual([EMAIL]);
     expect(mail.subject, 'in the language of the page that asked').toBe(`Your ${office.name} request is approved`);
-    const link = new RegExp(`${server.base}/invito/[\\w-]+`).exec(mail.text)?.[0];
+    const link = new RegExp(`${server.base}/invite/[\\w-]+`).exec(mail.text)?.[0];
     expect(link, 'the mail carries the invite link').toBeTruthy();
 
     await joinWithInvite(page, link, 'Mara Rossi');
@@ -45,15 +45,16 @@ test('SignInForm_AccountMadeFromAnInviteLink_ConfirmsItsAddressAndIsMailedItsSig
     await joinWithInvite(page, await server.createInviteLink(), 'Mara Rossi', EMAIL);
     const elsewhere = await (await browser.newContext({ locale: 'en-US' })).newPage();
     await expect.poll(async () => (await server.mails()).map(mail => [mail.to, mail.subject])).toEqual([[[EMAIL], `Confirm your address for ${office.name}`]]);
-    await elsewhere.goto(/http\S+\/invit\w\/[\w-]+/.exec((await server.mails())[0].text)[0]);
+    await elsewhere.goto(/http\S+\/invite\/[\w-]+/.exec((await server.mails())[0].text)[0]);
     await expect(elsewhere.getByRole('heading', { name: 'Is this account yours?' })).toBeVisible();
     await expect(elsewhere.getByText('Mara Rossi')).toBeVisible();
     await expect(elsewhere.getByText(EMAIL)).toBeVisible();
     // Held on its way, so the page is still there: neither button can be pressed again.
-    const answers = [];
-    await elsewhere.route('**/invit*/*', async route => { answers.push(route.request().postData()); await new Promise(resolve => setTimeout(resolve, 1000)); await route.continue(); });
+    const answers = [], held = Promise.withResolvers();
+    await elsewhere.route('**/invite/*', async route => { answers.push(route.request().postData()); await held.promise; await route.continue(); });
     await elsewhere.getByRole('button', { name: 'Yes, it is mine' }).click({ noWaitAfter: true });
     for (const name of ['Yes, it is mine', 'No, it is not mine']) await expect(elsewhere.getByRole('button', { name })).toBeDisabled();
+    held.resolve();
     await expect(elsewhere.getByText('Address confirmed.')).toBeVisible();
     expect(answers).toEqual(['answer=yes']);
     for (const email of ['nobody@elsewhere.test', EMAIL]) {

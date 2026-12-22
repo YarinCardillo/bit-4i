@@ -74,7 +74,7 @@ test('FirstPlayableWeek', async t => {
   const opening = await game();
   assert.equal(opening.board.week, '2026-12-07');
   // The join page is public: it names sunset, never the instance's clock time or zone.
-  const guide = await (await fetch(client.base + '/entra')).text();
+  const guide = await (await fetch(client.base + '/join')).text();
   assert.ok(!/\d\d:\d\d|Europe\//.test(guide));
   assert.deepEqual(Object.keys(pageData(guide)), ['mcpUrl', 'offering']);
   const players = [];

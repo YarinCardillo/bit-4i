@@ -134,7 +134,7 @@ export async function start({ onStage } = {}) {
   const early = buildId && setTimeout(() => watchVersion(buildId, id => isOpen || reloadForBuild(id, { storage: sessionStorage, reload: () => location.reload() })), LONG_WAIT_MS);
   // Asked for before the models, whose many requests would keep it waiting.
   const asked = askForMap({ getMap: api.getMap, getFolder: loadLocalOffice, isServed: Boolean(buildId), buildId });
-  // Organic models (not with ?organico=0) load while the map does, and before the map is built; on failure the boxes stay.
+  // Organic models (not with ?organic=0) load while the map does, and before the map is built; on failure the boxes stay.
   let onStarted;
   const started = new Promise(resolve => { onStarted = resolve; });
   const onLate = () => started.then(showLateModels => showLateModels()).catch(error => console.error('organico: late models not installed', error));
@@ -158,13 +158,13 @@ export async function start({ onStage } = {}) {
   const hasRoomLights = !(isTv && !tvPictures?.plain);
   // The live map carries its own walk and tour once they follow a layout the folder's don't.
   const viewer = createViewer({ container: document.getElementById('canvas-container'), map, trail: map.trail ?? tour.trail, stops: map.stops ?? tour.stops,
-    isDrawing: !(isDebug && query.get('draw') === 'off'), isGrassForced: isDebug && query.get('erba') === 'on',
+    isDrawing: !(isDebug && query.get('draw') === 'off'), isGrassForced: isDebug && query.get('grass') === 'on',
     isTv, hasRoomLights, hasFlicker: !isTv, ...renderOptions, hasGrass: renderOptions.hasGrass && !tvPictures }); // the TV's office is a picture: only the figures in it would blink
   const saved = isDebug ? {} : savedView();
   const view = { ...START_VIEW, ...saved, wallMode: START_VIEW.wallMode };
   if (!saved.lightMode && typeof saved.isNight !== 'boolean') view.lightMode = 'auto';
-  // ?ora=19:30 shows the map at that hour (light, lamps, monitors), without debug.
-  if (query.has('ora')) view.lightMode = query.get('ora');
+  // ?hour=19:30 shows the map at that hour (light, lamps, monitors), without debug.
+  if (query.has('hour')) view.lightMode = query.get('hour');
   viewer.applyView(view);
   let characters, receptionist, colleagues, staff, visitors, mugs, roomLights, doors, agents, game;
   const peopleOnFoot = () => [...receptionist.walkers(), ...colleagues.walkers(), ...staff.walkers(), ...visitors.walkers()];

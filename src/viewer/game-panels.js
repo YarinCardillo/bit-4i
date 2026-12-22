@@ -143,7 +143,7 @@ function agentPanel(connections, stamp, openPostcard, model, openLook, openGuide
     ...(connections.length ? [fold(h('span', { class: 'game-fold-title' }, text('agentSetup')), {}, setup)] : setup),
     openPostcard && h('button', { class: 'btn', type: 'button', onClick: openPostcard }, text('postcard')),
     openGuide && h('button', { class: 'btn', type: 'button', onClick: openGuide }, text('guideGame')),
-    h('a', { class: 'btn', href: '/entra' }, text('setupGuide'))
+    h('a', { class: 'btn', href: '/join' }, text('setupGuide'))
   ].filter(Boolean);
 }
 
@@ -449,7 +449,7 @@ export function installGame(viewer, map, { theme, zone }, { isTv = false, player
   new ResizeObserver(() => document.documentElement.style.setProperty('--top-extra', `${Math.max(0, topBar.offsetHeight - 44)}px`)).observe(topBar);
 
   // A signed-in player whose agent is not connected yet is pointed at the guide; the server says whether it is.
-  const connectBox = h('a', { class: 'btn connect-agent', href: '/entra', hidden: true }, text('connectAgent'));
+  const connectBox = h('a', { class: 'btn connect-agent', href: '/join', hidden: true }, text('connectAgent'));
   document.getElementById('toast-root').append(connectBox);
 
   // Once a day, for a player with an agent: what happened to it since the last look. Nothing new, no sheet.

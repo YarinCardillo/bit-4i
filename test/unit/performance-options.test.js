@@ -11,12 +11,12 @@ const defaults = {
 
 test('unknown performance option values leave the default settings in place', () => {
   assert.deepEqual(read(''), defaults);
-  assert.deepEqual(read('perf=0&luce=no&upscale=no&erba=false&dpr=3'), defaults);
+  assert.deepEqual(read('perf=0&light=no&upscale=no&grass=false&dpr=3'), defaults);
   assert.deepEqual(read('perf&fps&dpr=1.5'), defaults);
 });
 
 test('diagnostic switches leave the default render settings in place without perf=1', () => {
-  const switches = 'luce=0&upscale=0&erba=0&dpr=1';
+  const switches = 'light=0&upscale=0&grass=0&dpr=1';
   assert.deepEqual(read(switches), defaults);
   assert.deepEqual(read(`perf=0&${switches}`), defaults);
   assert.deepEqual(read(`debug&fps&${switches}`), { ...defaults, showOverlay: true });
@@ -24,9 +24,9 @@ test('diagnostic switches leave the default render settings in place without per
 
 test('each perf=1 switch disables its pass independently and DPR accepts only the supported caps', () => {
   for (const [query, expected] of [
-    ['luce=0', { hasSunbeams: false }],
+    ['light=0', { hasSunbeams: false }],
     ['upscale=0', { isSmooth: false }],
-    ['erba=0', { hasGrass: false }],
+    ['grass=0', { hasGrass: false }],
     ['dpr=1', { dprCap: 1 }],
     ['dpr=2', { dprCap: 2 }]
   ]) assert.deepEqual(read(`perf=1&${query}`), { ...defaults, showOverlay: true, ...expected });
@@ -35,9 +35,9 @@ test('each perf=1 switch disables its pass independently and DPR accepts only th
 
 test('perf=1 and debug fps show the overlay with the default look', () => {
   assert.deepEqual(read('perf=1'), { ...defaults, showOverlay: true });
-  assert.deepEqual(read('debug&fps&luce=piana&forza=alta&upscale=off'),
+  assert.deepEqual(read('debug&fps&light=piana&forza=alta&upscale=off'),
     { ...defaults, showOverlay: true });
-  assert.deepEqual(read('perf=1&luce=piana&forza=alta&upscale=off'),
+  assert.deepEqual(read('perf=1&light=piana&forza=alta&upscale=off'),
     { ...defaults, showOverlay: true });
 });
 

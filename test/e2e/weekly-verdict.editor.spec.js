@@ -24,7 +24,7 @@ async function open(page) {
   await page.addInitScript(() => {
     window.EventSource = class { constructor() { queueMicrotask(() => this.onmessage?.({ data: '{"type":"hello","rev":0}' })); } };
   });
-  await page.goto('/?debug&weather=clear&ora=09:00');
+  await page.goto('/?debug&weather=clear&hour=09:00');
   // Software GL takes most of a minute to prepare the map; the sheet waits for it.
   await page.locator('.loading-screen').waitFor({ state: 'detached', timeout: 100_000 });
   return page.getByRole('dialog', { name: 'La settimana è chiusa' });

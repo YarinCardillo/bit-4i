@@ -17,7 +17,7 @@
 //   GET  /api/game/offerings?before=&limit=  offerings newest first with their outcome, public
 //   GET  /api/game/cards/:agentId         one public card
 //   POST /api/game/tv-stats               { fps, p95Ms, workMs?, workP95Ms?, the parts of that work, evenGapPct?, gpuMs?, sentAt?, width, height, pixelRatio } from a signed-in TV screen -> 204, one log line
-//   GET  /entra, /join                    the page that explains how to connect an agent
+//   GET  /join                            the page that explains how to connect an agent
 //   GET  /tv, /tv/stream                  the TV account's live picture of TV mode (server/tv-stream.js)
 //   POST /mcp                             authenticated agent transport
 import { createServer } from 'node:http';
@@ -482,7 +482,8 @@ async function handle(req, res, isAdminListener) {
     if (!game) throw new HttpError(401, 'unauthorized');
     return game.mcp(req, res);
   }
-  if (req.method === 'GET' && (url.pathname === '/entra' || url.pathname === '/join')) {
+  // /entra stays for ever: links and bookmarks already given out use it.
+  if (req.method === 'GET' && (url.pathname === '/join' || url.pathname === '/entra')) {
     // A signed-in player's page follows their agent; a stranger's only explains how to connect one.
     const you = game?.readPlayer(req) && { agent: game.owner.agent(req) };
     return sendJoinPage(req, res, joinShell(), you);

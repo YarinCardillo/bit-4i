@@ -42,7 +42,7 @@ export function guideBody({ you, odds, format, copyButton }) {
     h('div', { class: 'game-section' }, h('h3', {}, text('guideConnectTitle')), h('p', {}, text('guideConnect')),
       isConnected
         ? h('div', { class: 'game-stat' }, h('span', {}, text('agentStatus')), h('span', {}, text('connected')))
-        : [h('span', { class: 'row-value' }, text('notConnected')), h('a', { class: 'btn', href: '/entra' }, text('connectAgent'))]),
+        : [h('span', { class: 'row-value' }, text('notConnected')), h('a', { class: 'btn', href: '/join' }, text('connectAgent'))]),
     h('div', { class: 'game-section' }, h('h3', {}, text('guidePromptsTitle')), h('p', {}, text('guidePromptsLead')),
       h('ul', { class: 'guide-prompts' }, GUIDE_PROMPTS.filter(key => key !== 'chess' || getOffice().roof.courtyard?.chess).map(key => {
         const prompt = text('guidePrompt_' + key);
