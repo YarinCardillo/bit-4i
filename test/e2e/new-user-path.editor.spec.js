@@ -54,7 +54,7 @@ const nameFaults = (page, name) => page.evaluate(wanted => {
 async function expectNamedAtBothWidths(page, name) {
   for (const size of WIDTHS) {
     await page.setViewportSize(size);
-    await expect.poll(() => nameFaults(page, name), { message: `names at ${size.width} px`, timeout: 30_000 }).toEqual([]);
+    await expect.poll(() => nameFaults(page, name), { message: `names at ${size.width} px`, timeout: process.env.CI ? 120_000 : 30_000 }).toEqual([]); // a runner draws about a frame a second, and the agent walks into view
   }
 }
 
