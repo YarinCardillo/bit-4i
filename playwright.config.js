@@ -33,11 +33,12 @@ export default defineConfig({
   fullyParallel: !!process.env.CI,
   workers: 1,
   // CI also writes per-test durations (file from PLAYWRIGHT_JSON_OUTPUT_NAME) to find the slow tests.
-  reporter: process.env.CI ? [['dot'], ['json']] : 'list',
+  reporter: process.env.CI ? [['list'], ['json']] : 'list',
   // The CI runner renders in software and slower; a stable screenshot needs more than 5 s there.
   expect: { timeout: process.env.CI ? 60_000 : 5_000, toHaveScreenshot: { maxDiffPixelRatio: 0 } },
   use: {
     headless: true,
+    screenshot: process.env.CI ? 'only-on-failure' : 'off',
     // The editor and its tests are in Italian; a test of the English page sets its own locale.
     locale: 'it-IT',
     viewport: { width: 1440, height: 900 },
