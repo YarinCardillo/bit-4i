@@ -13,6 +13,9 @@ For an office started with `npm start` ([docs/start.md](docs/start.md)). Its map
 export BIT4I_URL=http://127.0.0.1:8081 BIT4I_ADMIN_TOKEN="$(cat data/admin-token)"
 ```
 
+Is the office in containers (`docker compose ps` lists it)? Skip that line, and wherever a step says `node scripts/bit4i.mjs`
+write `docker compose exec -T office bit4i`. A file is sent with `docker compose exec -T office bit4i apply - < <ops.json>`.
+
 1. **Read.** `node scripts/bit4i.mjs blocks --near X,Z --radius 4` (or `--kind plant`) lists what is there, `models` the
    furniture, `comments` what people asked for on the map. Metres: x to the east, z to the south. Note the last revision
    that `history` shows (none: 0).

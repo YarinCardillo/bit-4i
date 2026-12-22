@@ -1,5 +1,6 @@
 // `npm start`: from a clone to a running office with an admin (docs/start.md). It makes only what is missing: the build,
 // my-office/ and the two secrets in data/. Every setting of the server (BIT4I_*) given in the environment wins.
+// BIT4I_STATE puts my-office/ and data/ in another folder than the clone (the container's volume).
 import { spawnSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { once } from 'node:events';
@@ -80,16 +81,17 @@ async function start() {
   const { env } = process;
   // Otherwise Express shows the stack, with this machine's paths, on an error page.
   env.NODE_ENV = 'production';
-  env.BIT4I_DATA ??= join(ROOT, 'data');
+  const state = env.BIT4I_STATE ?? ROOT;
+  env.BIT4I_DATA ??= join(state, 'data');
   mkdirSync(env.BIT4I_DATA, { recursive: true });
-  if (!env.BIT4I_OFFICE) makeOffice(env.BIT4I_OFFICE = join(ROOT, 'my-office'));
+  if (!env.BIT4I_OFFICE) makeOffice(env.BIT4I_OFFICE = join(state, 'my-office'));
   env.BIT4I_SECRET ??= ownSecret(env.BIT4I_DATA, 'secret');
   env.BIT4I_ADMIN_TOKEN ??= ownSecret(env.BIT4I_DATA, 'admin-token');
   env.BIT4I_PORT ??= String(DEFAULT_PORT);
   env.BIT4I_ADMIN_PORT ??= String(Number(env.BIT4I_PORT) + 1);
   env.BIT4I_PUBLIC_URL ??= `http://127.0.0.1:${env.BIT4I_PORT}`;
   await checkPort(env.BIT4I_PORT, env.BIT4I_HOST ?? '127.0.0.1');
-  await checkPort(env.BIT4I_ADMIN_PORT, '127.0.0.1');
+  await checkPort(env.BIT4I_ADMIN_PORT, env.BIT4I_ADMIN_HOST ?? '127.0.0.1');
 
   // The server announces its two addresses in its own words; the three lines below say them.
   const { log } = console;
@@ -101,8 +103,8 @@ async function start() {
   const { claudeCodeCommand } = await import('../src/join/content.js');
   const office = env.BIT4I_PUBLIC_URL.replace(/\/+$/, ''), admin = `http://127.0.0.1:${env.BIT4I_ADMIN_PORT}`;
   console.log(`Office  ${office}/`);
-  // systemd keeps what is printed: no way in goes there.
-  if (env.JOURNAL_STREAM) console.log(`Admin   ${admin}/admin  (the token is in ${relative(process.cwd(), join(env.BIT4I_DATA, 'admin-token'))})`);
+  // systemd and a container runtime keep what is printed: no way in goes there.
+  if (env.JOURNAL_STREAM || env.BIT4I_LOG_IS_KEPT) console.log(`Admin   ${admin}/admin  (the token is in ${relative(process.cwd(), join(env.BIT4I_DATA, 'admin-token'))})`);
   // Safari drops a Secure cookie on a plain http address, 127.0.0.1 included.
   else console.log(`Admin   ${admin}${createAdminLink()}  (works once, for 15 minutes; not in Safari)`);
   console.log(`Agent   ${claudeCodeCommand(office + '/mcp')}  (any other MCP client: the same address)`);

@@ -1,0 +1,19 @@
+# Only what the image needs goes in: a backup or anything else left in the clone stays out of it.
+*
+!CREDITS.md
+!LICENSE
+!LICENSES
+!LICENSING.md
+!admin.html
+!index.html
+!join.html
+!pages.html
+!jsconfig.json
+!package.json
+!package-lock.json
+!vite.config.js
+!offices
+!public
+!scripts
+!server
+!src

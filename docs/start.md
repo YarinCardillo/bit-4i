@@ -73,7 +73,7 @@ already in from the admin page.
 `"invite"` works without mail: copy the links from the admin page. `"domains"` and `"open"` need a sender; until there is one,
 people wait for you to approve them and send them their link.
 
-| Service | Settings, in the environment of `npm start` |
+| Service | Settings, in the environment of `npm start` (in a container, in `.env`) |
 |-|-|
 | [Resend](https://resend.com) | `RESEND_API_KEY`, `BIT4I_MAIL_FROM` |
 | Cloudflare Email Service | `CLOUDFLARE_EMAIL_ACCOUNT_ID`, `CLOUDFLARE_EMAIL_API_TOKEN`, `BIT4I_MAIL_FROM` |
@@ -82,9 +82,61 @@ people wait for you to approve them and send them their link.
 
 ## On a server
 
-An agent on the web (Claude, ChatGPT) and people elsewhere need a public `https` address. The example is a Linux server with Node,
-[Caddy](https://caddyserver.com) and the domain `office.northwind.example` pointed at it. Clone and `npm install` as above, as a user of
-its own called `office`, in `/srv/bit-4i`.
+An agent on the web (Claude, ChatGPT) and people elsewhere need a public `https` address. Two ways: containers, or Node
+and systemd. The example domain is `office.northwind.example`.
+
+### With containers
+
+You need a Linux server with [Docker Engine](https://docs.docker.com/engine/install/) 28 or newer (an older one lets the
+server's local network reach the admin page), ports 80 and 443 free and open, and an `A` record of your domain that points
+to it. Make no `AAAA` record: over IPv6 the limits on wrong tries would count all visitors as one.
+
+```bash
+git clone https://github.com/YarinCardillo/bit-4i.git
+cd bit-4i
+cp .env.example .env     # set DOMAIN in it, and the mail settings if you use mail
+docker compose up -d --build
+```
+
+[Caddy](https://caddyserver.com) brings the certificate, and the office is at your domain. Every command below runs in this
+folder on the server.
+
+**First invite.** The admin page is on the server's own loopback and nowhere else: never change its port line in
+`compose.yaml`. From your computer run `ssh -L 8081:127.0.0.1:8081 you@office.northwind.example`, open
+`http://127.0.0.1:8081/admin` in Chrome or Edge and paste what `docker compose exec office cat data/admin-token` prints.
+Under Invites press Create link, and open that link.
+
+**The map.** Ask a coding agent opened in this folder; its steps are in [AGENTS.md](../AGENTS.md#change-the-office).
+
+**The settings**, in `office.json`: copy it out, edit it, put it back, start again.
+
+```bash
+docker compose run --rm --no-deps -T office cat my-office/office.json > ~/office.json
+docker compose run --rm --no-deps -T office sh -c 'cat > my-office/office.json' < ~/office.json
+docker compose restart office
+```
+
+**Back up.** The archive holds the secrets: keep it as you keep a password, and never in this folder.
+
+```bash
+docker compose stop office
+(umask 077; docker compose run --rm --no-deps -T office tar -czf - . > ~/office-$(date +%F).tar.gz)
+docker compose start office
+```
+
+**Restore** on a new server: clone and fill in `.env` as above, then, in place of the first start:
+
+```bash
+docker compose run --rm --no-deps -T office tar -xzf - < ~/office-2026-12-22.tar.gz
+docker compose up -d
+```
+
+**Update.** Back up, then `git pull && docker compose up -d --build`. Accounts, agents and the map stay.
+
+### With Node and systemd
+
+A Linux server with Node and [Caddy](https://caddyserver.com), and the domain pointed at it. Clone and `npm install` as
+above, as a user of its own called `office`, in `/srv/bit-4i`.
 
 1. Caddy brings the certificate and passes requests on. In `/etc/caddy/Caddyfile`:
 
@@ -138,6 +190,8 @@ A server on a private Tailscale network, installed and updated from another mach
 
 `data/` and `my-office/` are all there is to keep. The archive holds the secrets: keep it as you keep a password.
 
+With containers, [see above](#with-containers). With systemd:
+
 ```bash
 sudo systemctl stop bit4i-office
 (umask 077; tar -czf ~/office-$(date +%F).tar.gz data my-office)
@@ -148,7 +202,7 @@ To restore, stop the service, move the two folders away and unpack the archive i
 
 ### Updates
 
-Make a backup, then:
+With containers, [see above](#with-containers). With systemd, make a backup, then:
 
 ```bash
 git pull && npm install && sudo systemctl restart bit4i-office
