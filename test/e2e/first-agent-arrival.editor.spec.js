@@ -7,6 +7,9 @@ import theme from '../../src/data/startup-theme.json' with { type: 'json' };
 const agentId = 'pixel';
 const agentName = 'Pixel';
 const agent = { agentId, agentName, titleKey: 'garage', equippedBySlot: {} };
+const card = { agentName, agentId, isPresent: true, today: [],
+  odds: { cost: [15, 30, 60], minWords: 40, maxWords: 120, closeChance: .25, guaranteedAt: 5, rarityChances: {} },
+  progress: { titleKey: 'garage', buzz: 0, silentCount: 0, lifetimeRounds: 0, collectionSize: 8, ownedByRarity: {}, catalogByRarity: {}, equippedBySlot: {} } };
 const game = { seq: 0, events: [], board: { rows: [], leaders: [], champions: [] }, creatures: [],
   you: { hasAgent: false, agentId }, lastOutcomes: [] };
 
@@ -24,7 +27,7 @@ async function openOffice(page, isConnected = false, { isPresent = false, lastWe
     snapshot = { ...snapshot, creatures: [{ ...agent, script, isPresent: true }] };
   });
   await page.route('**/api/game', route => route.fulfill({ json: snapshot }));
-  await page.route('**/api/game/cards/pixel', route => route.fulfill({ json: { agentId, progress: { buzz: 0 } } }));
+  await page.route('**/api/game/cards/pixel', route => route.fulfill({ json: card }));
   await page.addInitScript(() => {
     window.EventSource = class {
       constructor() {
@@ -100,6 +103,7 @@ test('ReducedMotionShowsTheAgentsOwnLineBeforeTheEnglishGreetingWhileFollowing',
 const meeting = page => page.locator('.game-meet');
 
 test('ANewPlayersConnectedAgentIsNamedOnce', async ({ page }) => {
+  test.setTimeout(300_000); // two loads of the map, each as long as a browser without a GPU takes
   await openOffice(page, true, { isPresent: true });
   await expect(meeting(page)).toHaveText('Questo è Pixel, il tuo agenteTocca per vedere cosa fa', { timeout: 25_000 });
   await page.keyboard.press('Escape');
@@ -119,7 +123,7 @@ test('AnAgentThatArrivesWhileWatchedIsNamedAfterItsGreetingAndTheBubbleOpensItsC
   await expect(page.locator('.game-arrival')).toHaveCount(0);
   // The camera is no longer pulled to the agent here, so the bubble can sit under the top bar: tap it without a pointer.
   await meeting(page).dispatchEvent('click');
-  await expect(page.getByRole('dialog')).toContainText('Pixel');
+  await expect(page.getByRole('dialog')).toContainText(/Pixel.*Buzz/s); // its name, and the card once it is read
   await expect(meeting(page)).toHaveCount(0);
 });
 

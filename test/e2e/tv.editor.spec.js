@@ -32,8 +32,7 @@ const later = (page, seconds = STEP_SECONDS) => page.evaluate(s => window.__dbg.
 const shownLater = page => later(page).then(() => shown(page));
 const readLater = page => later(page).then(() => read(page));
 
-// TODO: flaky on a loaded machine (probably TV time runs between polls and the short wide shot is skipped); skipped until it can be made stable.
-test.fixme('a conversation is filmed wide, then close on both with the subtitle below, and the camera goes on', async ({ page }) => {
+test('a conversation is filmed wide, then close on both with the subtitle below, and the camera goes on', async ({ page }) => {
   await open(page, demo);
   await expect(page.locator('body')).toHaveClass(/\btv\b/);
   for (const id of ['#ui-root', '#sheet-root', '#overlay-root', '#toast-root']) await expect(page.locator(id)).toBeHidden();

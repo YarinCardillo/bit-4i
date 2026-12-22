@@ -10,6 +10,8 @@ async function openRoof(page) {
   });
   await routeOffice(page);
   await page.route('**/api/map', route => route.fulfill({ status: 404 }));
+  // The figures follow the wall clock from the load on: one that comes or goes between two readings changes the draws.
+  await page.clock.setFixedTime('2026-12-14T12:00Z');
   await page.addInitScript(installFakeFrames);
   await page.goto('/?debug&clock=2026-12-14T12:00&weather=clear&screen=on');
   await page.waitForFunction(() => window.__dbg?.viewer.clockState, null, { polling: 100 });
@@ -68,11 +70,6 @@ test('a standing character fades the whole pergola on a touch viewport with the 
 
 test('a desktop pointer fades only the hovered tree with the same draw count', async ({ page }, testInfo) => {
   const errors = await openRoof(page);
-  // The cleaner and the drone come and go with the wall-clock minute: a figure arriving between the two readings adds draws.
-  await page.evaluate(() => {
-    const { viewer, characters } = window.__dbg;
-    viewer.events.addEventListener('frame', () => { characters.cleaner.visible = characters.drone.visible = false; });
-  });
   const at = await page.evaluate(() => {
     const { scene, viewer, controls } = window.__dbg;
     const geometry = scene.getObjectByName('roof-chess').geometry;

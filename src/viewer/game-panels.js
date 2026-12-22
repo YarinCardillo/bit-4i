@@ -441,8 +441,9 @@ export function installGame(viewer, map, { theme, zone }, { isTv = false, player
   const pill = h('span', { class: 'game-nav-pill', 'aria-hidden': 'true', hidden: true });
   const controls = h('nav', { class: 'pill game-nav' }, pill, ...Object.values(menu));
   markTab();
-  // The pressed tab moves when the bar resizes or the agent tab appears.
-  new ResizeObserver(placePill).observe(controls);
+  // The pressed tab moves when the bar resizes or the agent tab appears, which on a phone leaves the bar as wide as it was.
+  const resizes = new ResizeObserver(placePill);
+  for (const el of [controls, menu.agent]) resizes.observe(el);
   const topBar = /** @type {HTMLElement} */ (document.querySelector('.top-bar'));
   topBar.prepend(controls);
   // What hangs under the bar moves down when the editor's pill takes a second row.

@@ -45,6 +45,7 @@ test('after a minute without the map the page offers Reload and goes on asking; 
     await expect.poll(() => asked, { timeout: 15_000 }).toBeGreaterThan(before);
     isBack = true;
     await expect(loading(screen)).toHaveCount(0, { timeout: LEAVE_TIMEOUT_MS });
+    await screen.close(); // a map left open draws on, and starves the next page where the CPU does the drawing
   }
 });
 

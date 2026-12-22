@@ -32,12 +32,15 @@ export default defineConfig({
   // In CI the suite is sharded by test, not by file; each shard still runs one test at a time.
   fullyParallel: !!process.env.CI,
   workers: 1,
+  // A runner's CPU does the drawing, and now and then starves a page: a test that passes the second time is reported as flaky.
+  retries: process.env.CI ? 1 : 0,
   // CI also writes per-test durations (file from PLAYWRIGHT_JSON_OUTPUT_NAME) to find the slow tests.
-  reporter: process.env.CI ? [['dot'], ['json']] : 'list',
+  reporter: process.env.CI ? [['list'], ['json']] : 'list',
   // The CI runner renders in software and slower; a stable screenshot needs more than 5 s there.
   expect: { timeout: process.env.CI ? 60_000 : 5_000, toHaveScreenshot: { maxDiffPixelRatio: 0 } },
   use: {
     headless: true,
+    screenshot: process.env.CI ? 'only-on-failure' : 'off',
     // The editor and its tests are in Italian; a test of the English page sets its own locale.
     locale: 'it-IT',
     viewport: { width: 1440, height: 900 },
