@@ -1,0 +1,16 @@
+.git
+.github
+node_modules
+dist
+dist-standalone
+dist-ui-kit
+data
+my-office
+my-office.new
+test
+test-results
+playwright-report
+docs
+tools
+.env
+.env.*

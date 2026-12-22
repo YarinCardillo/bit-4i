@@ -207,3 +207,33 @@ test('Start_UnderSystemd_KeepsTheAdminLinkOutOfTheLog', async t => {
   assert.equal(run.adminLink, undefined);
   assert.match(run.lines()[1], /\/admin .*data\/admin-token/);
 });
+
+test('Start_WithAStateFolder_MakesMyOfficeAndDataThereAndNotInTheClone', async t => {
+  const c = await clone(t), state = c.path('state');
+  mkdirSync(state);
+  await (await c.start({ BIT4I_STATE: state })).stop();
+  for (const name of ['my-office/office.json', 'data/secret', 'data/admin-token', 'data/map.json']) assert.ok(existsSync(join(state, name)), name);
+  assert.equal(existsSync(c.path('data')) || existsSync(c.path('my-office')), false);
+});
+
+test('Start_WhenTheLogIsKept_LeavesTheAdminLinkOut', async t => {
+  const c = await clone(t), run = await c.start({ BIT4I_LOG_IS_KEPT: '1' });
+  assert.equal(run.adminLink, undefined);
+  assert.match(run.lines()[1], /\/admin .*data\/admin-token/);
+  assert.ok(!run.lines().join().includes(readFileSync(c.path('data/admin-token'), 'utf8').trim()));
+});
+
+// A container publishes the admin port to the host's loopback, which only reaches a listener that is not bound to the
+// container's own loopback: the address is a setting, and without it nothing but this computer can reach the page.
+test('Start_AdminListener_IsOnLoopbackUnlessAnAddressIsGiven', async t => {
+  const hasIpv6 = await new Promise(resolve => { const probe = createServer().listen(0, '::1', () => probe.close(() => resolve(true))); probe.once('error', () => resolve(false)); });
+  if (!hasIpv6) return t.skip('no IPv6 loopback on this machine');
+  const reaches = async c => (await fetch(`http://[::1]:${c.adminPort}/admin`).then(() => true, () => false));
+  const standard = await clone(t);
+  await standard.start();
+  assert.equal(await reaches(standard), false);
+  assert.equal((await fetch(`http://127.0.0.1:${standard.adminPort}/admin`)).status, 200);
+  const given = await clone(t);
+  await given.start({ BIT4I_ADMIN_HOST: '::1' });
+  assert.equal(await reaches(given), true);
+});

@@ -73,7 +73,7 @@ already in from the admin page.
 `"invite"` works without mail: copy the links from the admin page. `"domains"` and `"open"` need a sender; until there is one,
 people wait for you to approve them and send them their link.
 
-| Service | Settings, in the environment of `npm start` |
+| Service | Settings, in the environment of `npm start` (in a container, in `.env`) |
 |-|-|
 | [Resend](https://resend.com) | `RESEND_API_KEY`, `BIT4I_MAIL_FROM` |
 | Cloudflare Email Service | `CLOUDFLARE_EMAIL_ACCOUNT_ID`, `CLOUDFLARE_EMAIL_API_TOKEN`, `BIT4I_MAIL_FROM` |
@@ -82,9 +82,42 @@ people wait for you to approve them and send them their link.
 
 ## On a server
 
-An agent on the web (Claude, ChatGPT) and people elsewhere need a public `https` address. The example is a Linux server with Node,
-[Caddy](https://caddyserver.com) and the domain `office.northwind.example` pointed at it. Clone and `npm install` as above, as a user of
-its own called `office`, in `/srv/bit-4i`.
+An agent on the web (Claude, ChatGPT) and people elsewhere need a public `https` address. The example domain is
+`office.northwind.example`, pointed at a Linux server. Two ways: containers, or Node and systemd.
+
+### With containers
+
+The server needs [Docker](https://docs.docker.com/engine/install/) with Compose, and ports 80 and 443 free.
+
+```bash
+git clone https://github.com/YarinCardillo/bit-4i.git
+cd bit-4i
+cp .env.example .env     # set DOMAIN in it, and the mail settings if you use mail
+docker compose up -d --build
+```
+
+The first start builds the image, then runs the office and [Caddy](https://caddyserver.com), which brings the certificate.
+`docker compose logs office` shows the same three lines as `npm start`, without the admin link: a log is kept, so the
+admin page asks for the token instead. `my-office/` and `data/` are made in the volume `office`, as `npm start` makes them.
+
+The admin page is published on port 8081 of the server's own loopback and nowhere else: never change that line of
+`compose.yaml`. From your computer: `ssh -L 8081:127.0.0.1:8081 you@office.northwind.example`, then open
+`http://127.0.0.1:8081/admin` in Chrome or Edge and paste the output of `docker compose exec office cat data/admin-token`.
+An agent that changes the map ([AGENTS.md](../AGENTS.md#change-the-office)) runs on the server, in the clone, with
+`BIT4I_URL=http://127.0.0.1:8081 BIT4I_ADMIN_TOKEN="$(docker compose exec -T office cat data/admin-token)"`.
+
+To edit `office.json`, copy it out and back, then start again:
+
+```bash
+docker compose cp office:/state/my-office/office.json .
+docker compose cp office.json office:/state/my-office/office.json
+docker compose restart office
+```
+
+### With Node and systemd
+
+A Linux server with Node and [Caddy](https://caddyserver.com). Clone and `npm install` as above, as a user of its own called
+`office`, in `/srv/bit-4i`.
 
 1. Caddy brings the certificate and passes requests on. In `/etc/caddy/Caddyfile`:
 
@@ -138,6 +171,23 @@ A server on a private Tailscale network, installed and updated from another mach
 
 `data/` and `my-office/` are all there is to keep. The archive holds the secrets: keep it as you keep a password.
 
+With containers, from the clone:
+
+```bash
+docker compose stop office
+(umask 077; docker compose run --rm --no-deps -T --entrypoint tar office -czf - -C /state . > office-$(date +%F).tar.gz)
+docker compose start office
+```
+
+To restore on a new server, after `docker compose up --no-start office` there:
+
+```bash
+docker compose run --rm --no-deps -T --entrypoint tar office -xzf - -C /state < office-2026-12-22.tar.gz
+docker compose up -d
+```
+
+With systemd:
+
 ```bash
 sudo systemctl stop bit4i-office
 (umask 077; tar -czf ~/office-$(date +%F).tar.gz data my-office)
@@ -148,7 +198,13 @@ To restore, stop the service, move the two folders away and unpack the archive i
 
 ### Updates
 
-Make a backup, then:
+Make a backup, then, with containers:
+
+```bash
+git pull && docker compose up -d --build
+```
+
+With systemd:
 
 ```bash
 git pull && npm install && sudo systemctl restart bit4i-office

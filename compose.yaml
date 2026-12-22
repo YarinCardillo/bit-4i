@@ -1,0 +1,33 @@
+# The office and Caddy, which brings the certificate. Copy .env.example to .env, set the domain, then: docker compose up -d
+services:
+  office:
+    build: .
+    init: true
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      BIT4I_PUBLIC_URL: https://${DOMAIN:?set DOMAIN in .env}
+      BIT4I_TRUST_PROXY: "1"
+    volumes:
+      - office:/state
+    ports:
+      # The admin page: on this computer only, never published to the network.
+      - 127.0.0.1:8081:8081
+
+  caddy:
+    image: caddy:2.11.9-alpine
+    restart: unless-stopped
+    command: caddy reverse-proxy --from ${DOMAIN:?set DOMAIN in .env} --to office:8080
+    depends_on:
+      office:
+        condition: service_healthy
+    ports:
+      - 80:80
+      - 443:443
+      - 443:443/udp
+    volumes:
+      - caddy:/data
+
+volumes:
+  office:
+  caddy:

@@ -632,8 +632,10 @@ const respond = isAdminListener => (req, res) => {
 };
 export const server = createServer(respond(false));
 // The admin page and the token-guarded map API are served only here, on loopback; whatever exposes it (a private network)
-// decides who reaches it.
+// decides who reaches it. BIT4I_ADMIN_HOST changes the address for a container, whose published port reaches only what
+// is not bound to its own loopback.
 const ADMIN_PORT = process.env.BIT4I_ADMIN_PORT;
+const ADMIN_HOST = process.env.BIT4I_ADMIN_HOST ?? '127.0.0.1';
 /** @type {import('node:http').Server | undefined} */
 export let adminServer;
 /** The path of a link that signs in to the admin page once (scripts/start.mjs prints it). */
@@ -649,8 +651,8 @@ if (ADMIN_PORT !== undefined) {
     // A target Node accepts but URL cannot parse must not throw out of the listener: both listeners share this process.
     if (!URL.canParse(req.url, 'http://localhost')) return send(res, 400, { error: 'invalid request target' });
     return isMapPath(new URL(req.url, 'http://localhost').pathname) ? respond(true)(req, res) : game.owner.admin(req, res);
-  }).listen(Number(ADMIN_PORT), '127.0.0.1', function () {
-    console.log(`admin page at http://127.0.0.1:${/** @type {import('node:net').AddressInfo} */ (this.address()).port}`);
+  }).listen(Number(ADMIN_PORT), ADMIN_HOST, function () {
+    console.log(`admin page at http://${ADMIN_HOST}:${/** @type {import('node:net').AddressInfo} */ (this.address()).port}`);
   });
 }
 // The furniture named at the start is an edit like the others: saved, in the history, and seen by the pages already open.
