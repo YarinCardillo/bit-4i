@@ -108,7 +108,7 @@ test('Crawler_GetsTagsAndPublicFiles_AndNeverSpendsAnInvite', async t => {
   assert.equal(tagsOf(await gate.text())['og:url'], PUBLIC + '/');
   assert.equal((await get('/', BROWSER)).status, 401, 'people still meet the gate as before');
   assert.equal((await get('/api/map', BOTS[0])).status, 401, 'a bot name opens nothing else');
-  assert.equal(tagsOf(await (await get('/entra', BOTS[0])).text())['og:url'], PUBLIC + '/entra');
+  assert.equal(tagsOf(await (await get('/join', BOTS[0])).text())['og:url'], PUBLIC + '/join');
   for (const [file, type] of [['/favicon.svg', 'image/svg+xml'], ['/favicon-32.png', 'image/png'], ['/apple-touch-icon.png', 'image/png'],
     [IMAGE, 'image/png'], ['/mail-mark.png', 'image/png'], ['/THIRD_PARTY_NOTICES.txt', 'text/plain; charset=utf-8']]) {
     const res = await get(file, BOTS[1]);

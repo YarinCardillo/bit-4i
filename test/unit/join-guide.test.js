@@ -1,4 +1,4 @@
-// The /entra guide: the words the client page shows, the data the server gives it, and a CSP that runs only the bundle.
+// The /join guide: the words the client page shows, the data the server gives it, and a CSP that runs only the bundle.
 // The page's parts and their order are checked in the browser, test/e2e/join.editor.spec.js.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -11,7 +11,7 @@ async function get(t) {
   const server = createServer((req, res) => sendJoinPage(req, res, '<body></body>'));
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   t.after(() => server.close());
-  return fetch('http://127.0.0.1:' + server.address().port + '/entra');
+  return fetch('http://127.0.0.1:' + server.address().port + '/join');
 }
 
 test('OneLink_PasteBlock_IsProseWithOnlyTheAddressInCode', () => {

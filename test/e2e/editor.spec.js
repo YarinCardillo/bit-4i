@@ -918,7 +918,7 @@ test('an office monitor is lit while its owner is in, dark once everybody has go
   expect(await screen(true)).toEqual(night);
 });
 
-test('the shown hour drives light, lamps and monitors, from the panel and from ?ora', async ({ page }) => {
+test('the shown hour drives light, lamps and monitors, from the panel and from ?hour', async ({ page }) => {
   const reading = () => page.evaluate(() => {
     const { registry, clockState } = window.__dbg.viewer;
     const isOn = (block) => block.userData.kind === 'monitor' && block.children.some((part) => part.material.isMeshToonMaterial && part.material.emissive.getHex() !== 0 && part.material.map);
@@ -934,7 +934,7 @@ test('the shown hour drives light, lamps and monitors, from the panel and from ?
   await slider.fill('43');
   await expect(page.locator('.row-value').first()).toHaveText('21:30');
   await expect.poll(reading).toEqual({ screensOn: true, lampsOn: true, isOfficeHours: false });
-  await page.goto('/?debug&clock=2026-06-22T22:00&weather=clear&ora=10:00');
+  await page.goto('/?debug&clock=2026-06-22T22:00&weather=clear&hour=10:00');
   await page.waitForFunction(() => window.__dbg?.viewer.clockState);
   await expect.poll(reading).toEqual({ screensOn: true, lampsOn: false, isOfficeHours: true });
 });

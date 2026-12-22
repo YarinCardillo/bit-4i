@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-globalThis.location = { search: '?palette=ab&nitido=oggi&organico=1' };
+globalThis.location = { search: '?palette=ab&nitido=oggi&organic=1' };
 globalThis.document = { createElement: () => ({ getContext: () => ({ fillRect() {}, strokeRect() {} }) }) };
 const { vividGroundColor } = await import('../../src/scene/vivid-palette.js');
 const { PALETTES } = await import('../../src/scene/time-palettes.js');

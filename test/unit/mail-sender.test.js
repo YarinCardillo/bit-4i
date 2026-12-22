@@ -14,14 +14,14 @@ test('MailSender_CloudflareSet_PostsTheItalianMailToTheAccountSendEndpoint', asy
     calls.push({ url, init });
     return { ok: true, json: async () => ({ success: true, result: { delivered: ['x@y.test'], permanent_bounces: [], suppressed_recipients: [] } }) };
   });
-  await send({ to: 'x@y.test', link: 'https://g/invito/T', kind: 'signIn' });
+  await send({ to: 'x@y.test', link: 'https://g/invite/T', kind: 'signIn' });
   assert.equal(calls[0].url, 'https://api.cloudflare.com/client/v4/accounts/acc/email/sending/send');
   assert.equal(calls[0].init.headers.authorization, 'Bearer tok');
   const body = JSON.parse(calls[0].init.body);
   assert.deepEqual(body.from, { address: 'a@b.test', name: 'bit-4i' });
   assert.equal(body.to, 'x@y.test');
   assert.match(body.subject, /link per entrare/);
-  assert.ok(body.text.includes('https://g/invito/T'));
+  assert.ok(body.text.includes('https://g/invite/T'));
   assert.match(body.html, /<html lang="it">/);
 });
 
@@ -56,8 +56,8 @@ test('MailSender_Cloudflare_AskedInEnglish_SendsTheEnglishMail', async () => {
     body = JSON.parse(init.body);
     return { ok: true, json: async () => ({ success: true, result: { delivered: ['x@y.test'], permanent_bounces: [], suppressed_recipients: [] } }) };
   });
-  await send({ to: 'x@y.test', link: 'https://g/invito/T', lang: 'en', kind: 'signIn' });
+  await send({ to: 'x@y.test', link: 'https://g/invite/T', lang: 'en', kind: 'signIn' });
   assert.equal(body.subject, 'Your bit-4i sign-in link');
   assert.match(body.html, /<html lang="en">/);
-  assert.ok(body.text.includes('Sign in to bit-4i:\nhttps://g/invito/T'));
+  assert.ok(body.text.includes('Sign in to bit-4i:\nhttps://g/invite/T'));
 });

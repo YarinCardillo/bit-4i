@@ -139,7 +139,7 @@ function AccountRow({ account, hasTwin, onLink, onEmail, onRevoke }) {
         </span>
         <span className={cn('flex min-h-6 min-w-0 items-center gap-2', MUTED)}>
           {account.revoked ? <><Badge variant="secondary">{text('adminRevoked')}</Badge>{account.email ? <Cut>{account.email}</Cut> : null}</>
-            : account.email ? <Cut>{account.email}</Cut>
+            : account.email ? <><Cut>{account.email}</Cut>{account.isEmailUnproved ? <Badge variant="secondary">{text('adminEmailUnproved')}</Badge> : null}</>
               : <>
                 <Badge>{text('adminNoEmail')}</Badge>
                 <Button variant="link" size="xs" className="px-0 underline pointer-coarse:-my-2.5 pointer-coarse:h-11" onClick={(e) => onEmail(e.currentTarget)}>{text('adminAddEmail')}</Button>

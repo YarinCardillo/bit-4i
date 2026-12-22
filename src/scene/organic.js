@@ -1,5 +1,5 @@
 // The Blender models (public/models/organico) in place of the box builders of desks,
-// chairs and monitors, plus a small test zone on the lawn. On by default; with ?organico=0
+// chairs and monitors, plus a small test zone on the lawn. On by default; with ?organic=0
 // nothing here is loaded and the map keeps its boxes.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';

@@ -36,7 +36,7 @@ async function open(page, game, query = '') {
   });
   // Already welcomed: the bubble naming the agent has its own spec (first-agent-arrival).
   await page.addInitScript(() => localStorage.setItem('bit-4i.met', '["p"]'));
-  await page.goto('/?debug&weather=clear&ora=12:00' + query);
+  await page.goto('/?debug&weather=clear&hour=12:00' + query);
   await page.waitForSelector('.game-agent', { state: 'attached' });
   return state;
 }

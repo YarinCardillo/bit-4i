@@ -528,13 +528,17 @@ test('AdminEditingStillWorks', async () => {
   assert.equal((await call('DELETE', '/api/comments/' + saved.body.id)).status, 204);
 });
 
-test('serves the join page on /entra and /join, filled with the real MCP address', async () => {
-  for (const path of ['/entra', '/join']) {
-    const res = await fetch(base + path);
-    assert.equal(res.status, 200);
-    assert.match(res.headers.get('content-type'), /^text\/html/);
-    assert.equal(pageData(await res.text()).mcpUrl, `${base}/mcp`);
-  }
+test('serves the join page on /join, filled with the real MCP address', async () => {
+  const res = await fetch(base + '/join');
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get('content-type'), /^text\/html/);
+  assert.equal(pageData(await res.text()).mcpUrl, `${base}/mcp`);
+});
+
+test('OldAddress_Entra_StillServesTheJoinPage', async () => {
+  const res = await fetch(base + '/entra');
+  assert.equal(res.status, 200);
+  assert.equal(pageData(await res.text()).mcpUrl, `${base}/mcp`);
 });
 
 test('the join page names both languages and the agent block carries the address and the rules', () => {

@@ -29,7 +29,7 @@ test('RequestAccess_FormToApprovedLink_SignsThePersonIn', async ({ page, context
     const [mail] = await server.mails();
     expect(mail.to).toEqual([EMAIL]);
     expect(mail.subject, 'in the language of the page that asked').toBe(`Your ${office.name} request is approved`);
-    const link = new RegExp(`${server.base}/invito/[\\w-]+`).exec(mail.text)?.[0];
+    const link = new RegExp(`${server.base}/invite/[\\w-]+`).exec(mail.text)?.[0];
     expect(link, 'the mail carries the invite link').toBeTruthy();
 
     await joinWithInvite(page, link, 'Mara Rossi');
@@ -39,19 +39,27 @@ test('RequestAccess_FormToApprovedLink_SignsThePersonIn', async ({ page, context
   }
 });
 
-test('SignInForm_AccountMadeFromAnInviteLink_IsMailedItsSignInLink', async ({ page, browser }) => {
+test('SignInForm_AccountMadeFromAnInviteLink_ConfirmsItsAddressAndIsMailedItsSignInLink', async ({ page, browser }) => {
   const server = await startGameServer();
   try {
     await joinWithInvite(page, await server.createInviteLink(), 'Mara Rossi', EMAIL);
     const elsewhere = await (await browser.newContext({ locale: 'en-US' })).newPage();
+    await expect.poll(async () => (await server.mails()).map(mail => [mail.to, mail.subject])).toEqual([[[EMAIL], `Confirm your address for ${office.name}`]]);
+    await elsewhere.goto(/http\S+\/invite\/[\w-]+/.exec((await server.mails())[0].text)[0]);
+    await expect(elsewhere.getByRole('heading', { name: 'Is this account yours?' })).toBeVisible();
+    await expect(elsewhere.getByText('Mara Rossi')).toBeVisible();
+    await expect(elsewhere.getByText(EMAIL)).toBeVisible();
+    // Both pressed before the page goes away: the first press is the answer.
+    await elsewhere.getByRole('button').evaluateAll(buttons => { for (const button of buttons) /** @type {HTMLElement} */ (button).click(); });
+    await expect(elsewhere.getByText('Address confirmed.')).toBeVisible();
     for (const email of ['nobody@elsewhere.test', EMAIL]) {
       await elsewhere.goto(server.base + '/invite-needed');
       await elsewhere.getByLabel('Work email').fill(email);
       await elsewhere.getByRole('button', { name: 'Send link' }).click();
       await expect(elsewhere.getByRole('heading', { name: 'Check your inbox' })).toBeVisible();
     }
-    await expect.poll(async () => (await server.mails()).map(mail => mail.to)).toEqual([[EMAIL]]);
-    expect((await server.mails())[0].subject).toBe(`Your ${office.name} sign-in link`);
+    await expect.poll(async () => (await server.mails()).map(mail => mail.to)).toEqual([[EMAIL], [EMAIL]]);
+    expect((await server.mails())[1].subject).toBe(`Your ${office.name} sign-in link`);
   } finally {
     await server.stop();
   }

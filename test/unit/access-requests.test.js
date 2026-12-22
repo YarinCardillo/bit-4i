@@ -134,7 +134,7 @@ test('RequestAccess_ApproveCreatesAnInviteAndSendsTheLink', async t => {
   assert.equal((await h.adminPost(`/admin/requests/${id}/approve`, cookie)).status, 303);
   assert.equal(sent.length, 1);
   assert.equal(sent[0].to, 'mara@firm.test');
-  assert.match(sent[0].link, /^https:\/\/game\.example\/invito\/[\w-]{43}$/);
+  assert.match(sent[0].link, /^https:\/\/game\.example\/invite\/[\w-]{43}$/);
   const html = await h.dashboard(cookie);
   assert.ok(!html.includes(sent[0].link), 'the link goes by mail, not on the page');
   assert.equal(pending(html), 0);
@@ -154,7 +154,7 @@ for (const [name, sendAccessMail] of [['WithoutAKey', undefined], ['WhenTheSendF
     const res = await h.adminPost(`/admin/requests/${idOf(await h.dashboard(cookie))}/approve`, cookie);
     assert.equal(res.status, 200);
     const answer = await res.json();
-    assert.match(answer.link, /^https:\/\/game\.example\/invito\/[\w-]{43}$/);
+    assert.match(answer.link, /^https:\/\/game\.example\/invite\/[\w-]{43}$/);
     assert.equal(answer.isMailed, false, 'the page is told to show the link');
     assert.doesNotMatch(JSON.stringify({ ...answer, link: undefined }), /403|validation_error/, 'the refusal is not shown');
     assert.equal(pending(await h.dashboard(cookie)), 0, 'the request is approved');
@@ -196,13 +196,13 @@ test('ResendSender_PostsTheLinkAndNeedsKeyAndSender', async () => {
   assert.equal(createResendSender({ BIT4I_MAIL_FROM: 'a@b.test' }, fakeFetch), undefined);
   const env = { RESEND_API_KEY: 'k', BIT4I_MAIL_FROM: 'a@b.test' };
   const send = createResendSender(env, fakeFetch);
-  await send({ to: 'x@y.test', link: 'https://g/invito/T' });
+  await send({ to: 'x@y.test', link: 'https://g/invite/T' });
   assert.equal(calls[0].url, 'https://api.resend.com/emails');
   assert.equal(calls[0].init.headers.authorization, 'Bearer k');
   const body = JSON.parse(calls[0].init.body);
   assert.deepEqual([body.from, body.to], ['a@b.test', ['x@y.test']]);
   assert.match(body.text, /approvata/);
-  assert.ok(body.text.includes('https://g/invito/T'));
+  assert.ok(body.text.includes('https://g/invite/T'));
   const refusing = createResendSender({ ...env, BIT4I_MAIL_FROM: 'bit-4i <a@b.test>' }, async (url, init) => {
     assert.equal(JSON.parse(init.body).from, 'bit-4i <a@b.test>');
     return { ok: false, status: 403, json: async () => ({ name: 'validation_error', message: 'secret echo' }) };
@@ -213,7 +213,7 @@ test('ResendSender_PostsTheLinkAndNeedsKeyAndSender', async () => {
 test('OneLink_ApprovedMailPointsToTheAgentSteps', async () => {
   const bodies = [];
   const send = createResendSender({ RESEND_API_KEY: 'k', BIT4I_MAIL_FROM: 'a@b.test' }, async (url, init) => { bodies.push(JSON.parse(init.body).text); return { ok: true }; });
-  await send({ to: 'x@y.test', link: 'https://g/invito/T' });
+  await send({ to: 'x@y.test', link: 'https://g/invite/T' });
   assert.match(bodies[0], /Dopo l.accesso trovi i passaggi per collegare il tuo agente/);
 });
 
@@ -429,7 +429,7 @@ test('SignInLink_LimitedAddress_SpendsNoneOfTheSharedDailyBudget', async t => {
   await h.adminPost(`/admin/accounts/${other.agentId}/email`, cookie, { email: 'owner@firm.test' });
   for (let i = 0; i < SIGN_IN_DAILY_MAX + 5; i++) await h.request('mara@firm.test', { ip: ipOf(i) });
   await h.request('owner@firm.test', { ip: '198.18.0.2' });
-  assert.deepEqual(sent.map(mail => mail.to), ['mara@firm.test', 'mara@firm.test', 'owner@firm.test']);
+  assert.deepEqual(sent.filter(mail => mail.kind !== 'confirm').map(mail => mail.to), ['mara@firm.test', 'mara@firm.test', 'owner@firm.test']);
 });
 
 test('SignInLink_LeavesNoInviteInTheAdminListOrOnceUsedInTheStore', async t => {
@@ -470,9 +470,12 @@ test('SignInForm_AccountFromAnInviteLink_MailsItsAddressAndAnUnknownOneGetsNothi
     body: new URLSearchParams({ name: 'Mara Rossi', email: 'mara@firm.test' }) });
   const unknown = await h.request('nobody@firm.test', { ip: '198.18.0.3' });
   assert.equal(pageData(await unknown.text()).key, 'requestReceived');
-  assert.equal(calls.length, 0, 'an unknown address gets no mail');
+  assert.equal(calls.length, 1, 'an unknown address gets no mail');
+  assert.match(calls[0].body.text, /Questo account è tuo\?/, 'the typed one is asked to confirm');
+  await fetch(new URL(new URL(/https:\S+/.exec(calls[0].body.text)[0]).pathname, h.base), { method: 'POST', headers: { origin: PUBLIC }, body: new URLSearchParams({ answer: 'yes' }) });
   assert.equal(pageData(await (await h.request('mara@firm.test')).text()).key, 'requestReceived');
-  assert.deepEqual(calls.map(call => [call.url, call.body.to]), [['https://api.resend.com/emails', ['mara@firm.test']]]);
+  assert.deepEqual(calls.map(call => [call.url, call.body.to]), Array(2).fill(['https://api.resend.com/emails', ['mara@firm.test']]));
+  assert.match(calls[1].body.text, /Ecco il link per entrare/);
 });
 
 const MAIL_EXPECTED = {
@@ -500,8 +503,8 @@ for (const kind of ['signIn', 'approved']) {
   for (const lang of ['it', 'en']) {
     test(`ResendSender_${kind}_AskedIn_${lang}_SendsThatLanguagesMailWithTheLink`, async () => {
       const { button, fallback, ignore, [kind]: expected } = MAIL_EXPECTED[lang];
-      const link = 'https://g/invito/T?a=1&b="<x>';
-      const escaped = 'https://g/invito/T?a=1&amp;b=&quot;&lt;x&gt;';
+      const link = 'https://g/invite/T?a=1&b="<x>';
+      const escaped = 'https://g/invite/T?a=1&amp;b=&quot;&lt;x&gt;';
       const body = await mailBody({ to: 'x@y.test', link, lang, kind });
       assert.equal(body.subject, expected.subject);
       assert.ok(body.html.includes(`<html lang="${lang}">`));
@@ -668,3 +671,235 @@ test('SignInLink_OpenedInTheBrowserThatAsked_SignsInWithoutAPress', async t => {
   assert.deepEqual([res.status, res.headers.get('location')], [303, '/']);
   assert.ok(res.headers.getSetCookie().some(cookie => cookie.startsWith('__Host-owner=')));
 });
+
+// ---- an address nobody has proved yet ----
+/** An office whose admin copies links by hand, with mail unless isMailOff, and what it has mailed. */
+async function handOffice(t, { isMailOff = false, send = () => Promise.resolve(), ...options } = {}) {
+  const sent = [];
+  const h = await harness(t, { ...options, ...(!isMailOff && { sendAccessMail: mail => { sent.push(mail); return send(mail); } }) });
+  const cookie = await h.login();
+  const post = (link, body) => fetch(h.base + new URL(link).pathname, { method: 'POST', redirect: 'manual', headers: { origin: PUBLIC }, body: new URLSearchParams(body) });
+  const join = async (link, fields) => {
+    const res = await post(link, { name: 'Mara Rossi', ...fields });
+    assert.equal(res.status, 303);
+    return signedInBrowserActor({ headers: { cookie: res.headers.get('set-cookie').split(';')[0] } }, h.instance).agentId;
+  };
+  const byHand = async (email, name = 'Mara Rossi') => join((await (await h.adminPost('/admin/invites', cookie)).json()).link, { name, email });
+  const answer = async (link, value) => { const res = await post(link, { answer: value }); return { status: res.status, cookie: res.headers.get('set-cookie'), ...pageData(await res.text()) }; };
+  const accounts = async () => JSON.parse(await h.dashboard(cookie)).accounts;
+  const ask = async email => { h.tick(SIGN_IN_ADDRESS_WINDOW); await h.request(email); return sent.at(-1); };
+  return { ...h, sent, cookie, join, byHand, answer, accounts, ask };
+}
+const CLAIMED = 'owner@firm.test';
+
+test('TypedAddress_WithMail_IsAskedToConfirmAndNoLinkIntoTheAccountGoesThereBefore', async t => {
+  const h = await handOffice(t);
+  await h.byHand(CLAIMED, 'Somebody Else');
+  assert.deepEqual(h.sent.map(mail => [mail.to, mail.kind]), [[CLAIMED, 'confirm']]);
+  await h.ask(CLAIMED);
+  assert.deepEqual(h.sent.map(mail => mail.kind), ['confirm', 'confirm'], 'asking for a link brings the question again');
+  for (const { link } of h.sent) {
+    const res = await fetch(h.base + new URL(link).pathname, { headers: { cookie: 'bit4i-asked=1' }, redirect: 'manual' });
+    assert.equal(res.headers.get('set-cookie'), null, 'opening it signs nobody in');
+    assert.deepEqual(pageData(await res.text()), { page: 'address', action: new URL(link).pathname, name: 'Somebody Else', email: CLAIMED });
+    assert.equal((await h.open(link)).agentId, undefined, 'nor does the form of an invite');
+  }
+  assert.equal((await h.accounts())[0].isEmailUnproved, true, 'a scanner that opens it proves nothing, and the admin sees it');
+});
+
+test('TypedAddress_ConfirmedByItsOwner_GetsSignInLinksIntoTheSameAccountAtOnce', async t => {
+  const h = await handOffice(t);
+  const agentId = await h.byHand(CLAIMED);
+  // On a second device: ask, confirm, ask again within the minute.
+  const { link } = await h.ask(CLAIMED);
+  assert.deepEqual(await h.answer(link, 'yes'), { status: 200, cookie: null, page: 'message', key: 'addressConfirmed' });
+  await h.request(CLAIMED);
+  assert.equal(h.sent.at(-1).kind, 'signIn');
+  assert.deepEqual(await h.open(h.sent.at(-1).link), { status: 303, agentId });
+  const [account] = await h.accounts();
+  assert.deepEqual([account.email, account.isEmailUnproved], [CLAIMED, undefined]);
+  for (const mail of h.sent.slice(0, 2)) assert.equal((await h.answer(mail.link, 'no')).key, 'invalid', 'an answer is final');
+});
+
+test('TypedAddress_RefusedByItsOwner_IsFreeForTheirOwnAccount', async t => {
+  const h = await handOffice(t);
+  const other = await h.byHand(CLAIMED, 'Somebody Else');
+  const { link } = await h.ask(CLAIMED);
+  assert.equal((await h.answer(link, 'no')).key, 'addressReleased');
+  await h.request(CLAIMED);
+  assert.equal(h.sent.at(-1).kind, 'confirm', 'nothing more is mailed: the admin decides');
+  const state = JSON.parse(await h.dashboard(h.cookie));
+  assert.deepEqual(state.requests.map(request => request.email), [CLAIMED]);
+  await h.adminPost(`/admin/requests/${state.requests[0].id}/approve`, h.cookie);
+  const own = await h.join(h.sent.at(-1).link, { name: 'Nadia Conti' });
+  assert.notEqual(own, other);
+  assert.deepEqual((await h.accounts()).map(({ name, email, isEmailUnproved, revoked }) => [name, email, isEmailUnproved, revoked]),
+    [['Somebody Else', undefined, undefined, false], ['Nadia Conti', CLAIMED, undefined, false]]);
+});
+
+test('TypedAddress_OfSomebodyWhoMayComeInAlone_GetsTheirOwnInviteAfterTheRefusal', async t => {
+  const h = await handOffice(t, { access: OPEN });
+  const other = await h.byHand(CLAIMED, 'Somebody Else');
+  await h.answer(h.sent[0].link, 'no');
+  await h.request(CLAIMED);
+  assert.equal(h.sent.at(-1).kind, 'welcome');
+  assert.notEqual(await h.join(h.sent.at(-1).link), other);
+});
+
+test('ApprovedAddress_WhoseLinkWasCopiedByHand_IsNotProved', async t => {
+  t.mock.method(console, 'error', () => {});
+  let isFailing = true;
+  const h = await handOffice(t, { send: async () => { if (isFailing) throw refused; } });
+  await h.request(CLAIMED);
+  const { link } = await (await h.adminPost(`/admin/requests/${idOf(await h.dashboard(h.cookie))}/approve`, h.cookie)).json();
+  isFailing = false;
+  await h.join(link);
+  assert.equal((await h.accounts())[0].isEmailUnproved, true);
+  assert.deepEqual([h.sent.at(-1).to, h.sent.at(-1).kind], [CLAIMED, 'confirm']);
+  assert.equal((await h.ask(CLAIMED)).kind, 'confirm');
+});
+
+test('ApprovedAddress_WhoseLinkWasMailed_IsProvedAlsoAfterARestart', async t => {
+  const store = createAuthMemoryStore();
+  const first = await handOffice(t, { store });
+  await first.request(CLAIMED);
+  await first.adminPost(`/admin/requests/${idOf(await first.dashboard(first.cookie))}/approve`, first.cookie);
+  const h = await handOffice(t, { store });
+  const agentId = await h.join(first.sent[0].link);
+  assert.deepEqual(h.sent, [], 'nothing to confirm');
+  assert.deepEqual(await h.open((await h.ask(CLAIMED)).link), { status: 303, agentId });
+});
+
+test('TypedAddress_WithoutMail_ChangesNothingAndIsAskedOnceMailIsSetUp', async t => {
+  const store = createAuthMemoryStore();
+  const before = await handOffice(t, { store, isMailOff: true });
+  const agentId = await before.byHand(CLAIMED);
+  assert.equal((await before.accounts())[0].isEmailUnproved, undefined, 'no mail, nothing to confirm');
+  await before.request(CLAIMED);
+  assert.equal(pending(await before.dashboard(before.cookie)), 0);
+  const h = await handOffice(t, { store });
+  const mail = await h.ask(CLAIMED);
+  assert.equal(mail.kind, 'confirm');
+  await h.answer(mail.link, 'yes');
+  assert.deepEqual(await h.open((await h.ask(CLAIMED)).link), { status: 303, agentId });
+});
+
+test('TypedAddress_OfAnAccountFromBefore_IsMailedItsSignInLinkAsToday', async t => {
+  const store = createAuthMemoryStore();
+  store.save({ version: 1, clients: [], refresh: [], access: [], browser: [], invites: [], requests: [], accounts: [{ agentId: 'gOld', name: 'Mara Rossi', createdAt: start, email: CLAIMED }] });
+  const h = await handOffice(t, { store });
+  assert.deepEqual(await h.open((await h.ask(CLAIMED)).link), { status: 303, agentId: 'gOld' });
+});
+
+test('TypedAddress_WithARefusedRequestFromBefore_IsStillAskedAndSignsIn', async t => {
+  const h = await handOffice(t);
+  await h.request(CLAIMED);
+  await h.adminPost(`/admin/requests/${idOf(await h.dashboard(h.cookie))}/reject`, h.cookie);
+  const agentId = await h.byHand(CLAIMED);
+  await h.answer((await h.ask(CLAIMED)).link, 'yes');
+  assert.deepEqual(await h.open((await h.ask(CLAIMED)).link), { status: 303, agentId });
+});
+
+test('ConfirmLink_AfterTheAdminSetsTheAddressOrRemovesTheAccount_IsDead', async t => {
+  const h = await handOffice(t);
+  const agentId = await h.byHand(CLAIMED), [{ link }] = h.sent;
+  await h.adminPost(`/admin/accounts/${agentId}/email`, h.cookie, { email: CLAIMED });
+  assert.equal((await h.accounts())[0].isEmailUnproved, undefined, 'the admin vouches for it');
+  assert.equal((await h.answer(link, 'no')).status, 404);
+  assert.equal((await h.ask(CLAIMED)).kind, 'signIn');
+  const removed = await h.byHand('second@firm.test', 'Second Person'), last = h.sent.at(-1).link;
+  await h.adminPost(`/admin/accounts/${removed}/revoke`, h.cookie);
+  assert.equal((await h.answer(last, 'yes')).status, 404);
+});
+
+test('ConfirmLink_WhenTheSaveFails_CanBeAnsweredAgain', async t => {
+  const inner = createAuthMemoryStore();
+  let isFull = false;
+  const h = await handOffice(t, { store: { load: inner.load, save(next) { if (isFull) throw new Error('disk full'); inner.save(next); } } });
+  await h.byHand(CLAIMED);
+  t.mock.method(console, 'error', () => {});
+  for (const value of ['yes', 'no']) {
+    isFull = true;
+    const res = await fetch(h.base + new URL(h.sent[0].link).pathname, { method: 'POST', headers: { origin: PUBLIC }, body: new URLSearchParams({ answer: value }) });
+    assert.equal(res.status, 500);
+    isFull = false;
+    const [account] = await h.accounts();
+    assert.deepEqual([account.email, account.isEmailUnproved], [CLAIMED, true]);
+  }
+  assert.equal((await h.answer(h.sent[0].link, 'maybe')).status, 404, 'only yes and no are answers');
+  assert.equal((await h.answer(h.sent[0].link, 'yes')).key, 'addressConfirmed');
+});
+
+test('ApprovedLinkCopiedByHand_ForAnAddressProvedMeanwhile_DoesNotTakeIt', async t => {
+  t.mock.method(console, 'error', () => {});
+  const h = await handOffice(t, { send: async mail => { if (!mail.kind) throw refused; } });
+  await h.request(CLAIMED);
+  const { link } = await (await h.adminPost(`/admin/requests/${idOf(await h.dashboard(h.cookie))}/approve`, h.cookie)).json();
+  const owner = await h.byHand(CLAIMED, 'Nadia Conti');
+  await h.answer(h.sent.at(-1).link, 'yes');
+  await h.join(link, { name: 'Somebody Else' });
+  assert.deepEqual((await h.accounts()).map(({ name, email }) => [name, email]), [['Somebody Else', undefined], ['Nadia Conti', CLAIMED]]);
+  assert.deepEqual(await h.open((await h.ask(CLAIMED)).link), { status: 303, agentId: owner });
+});
+
+for (const mode of ['invite', 'open', 'domains']) {
+  test(`RemovedAccount_ThatHeldAnUnprovedAddress_LeavesItsOwnerARequestTheAdminSees_${mode}`, async t => {
+    const h = await handOffice(t, mode === 'invite' ? {} : { access: { mode } });
+    if (mode === 'domains') h.instance.allowedDomains = ['firm.test'];
+    const requests = async () => JSON.parse(await h.dashboard(h.cookie)).requests;
+    if (mode === 'invite') {
+      await h.request(CLAIMED);
+      await h.adminPost(`/admin/requests/${(await requests())[0].id}/approve`, h.cookie);
+    } else assert.equal((await h.ask(CLAIMED)).kind, 'welcome');
+    const [{ link: earlier }] = h.sent;
+    const other = await h.byHand(CLAIMED, 'Somebody Else');
+    await h.adminPost(`/admin/accounts/${other}/revoke`, h.cookie);
+    // The removed person may be the owner of the address, so nothing lets them in before the admin has decided.
+    assert.equal((await h.open(earlier)).status, 404, 'a link mailed before is over');
+    const mails = h.sent.length;
+    for (let i = 0; i < 2; i++) await h.ask(CLAIMED);
+    assert.equal(h.sent.length, mails, 'nobody comes back by themselves');
+    const asked = await requests();
+    assert.deepEqual(asked.map(request => request.email), [CLAIMED], 'the admin sees one request');
+    await h.adminPost(`/admin/requests/${asked[0].id}/approve`, h.cookie);
+    assert.notEqual(await h.join(h.sent.at(-1).link, { name: 'Nadia Conti' }), other);
+    assert.equal((await h.ask(CLAIMED)).kind, 'signIn');
+  });
+}
+
+test('RemovedAccount_WhoseUnprovedAddressTheAdminHadReplaced_LeavesItsOwnerARequestToo', async t => {
+  const store = createAuthMemoryStore();
+  const before = await handOffice(t, { store });
+  await before.request(CLAIMED);
+  await before.adminPost(`/admin/requests/${idOf(await before.dashboard(before.cookie))}/approve`, before.cookie);
+  const other = await before.byHand(CLAIMED, 'Somebody Else');
+  await before.adminPost(`/admin/accounts/${other}/email`, before.cookie, { email: 'else@firm.test' });
+  await before.adminPost(`/admin/accounts/${other}/revoke`, before.cookie);
+  const h = await handOffice(t, { store });
+  await h.ask(CLAIMED);
+  assert.deepEqual(JSON.parse(await h.dashboard(h.cookie)).requests.map(request => request.email), [CLAIMED]);
+  assert.equal(h.sent.length, 0);
+});
+
+test('RemovedAccount_ThatHeldAnUnprovedAddress_ARefusedOwnerStaysRefused', async t => {
+  const h = await handOffice(t);
+  const other = await h.byHand(CLAIMED, 'Somebody Else');
+  await h.adminPost(`/admin/accounts/${other}/revoke`, h.cookie);
+  await h.ask(CLAIMED);
+  await h.adminPost(`/admin/requests/${idOf(await h.dashboard(h.cookie))}/reject`, h.cookie);
+  await h.ask(CLAIMED);
+  assert.equal(pending(await h.dashboard(h.cookie)), 0);
+});
+
+for (const mode of ['open', 'domains']) {
+  test(`RemovedPerson_WhoHadProvedTheirAddress_DoesNotComeBackByThemselves_${mode}`, async t => {
+    const h = await handOffice(t, { access: { mode } });
+    if (mode === 'domains') h.instance.allowedDomains = ['firm.test'];
+    const agentId = await h.byHand(CLAIMED);
+    await h.answer(h.sent[0].link, 'yes');
+    await h.adminPost(`/admin/accounts/${agentId}/revoke`, h.cookie);
+    await h.ask(CLAIMED);
+    assert.equal(h.sent.length, 1);
+    assert.equal(pending(await h.dashboard(h.cookie)), 1, 'the admin decides');
+  });
+}

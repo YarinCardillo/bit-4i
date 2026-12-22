@@ -72,7 +72,7 @@ async function serve(t, fields, env = {}) {
     manage: (path, fields = {}) => fetch(h.admin + path, { method: 'POST', redirect: 'manual', headers: { origin: h.admin, cookie: h.cookie }, body: new URLSearchParams(fields) }),
     state: async () => (await fetch(h.admin + '/admin/api/state', { headers: { cookie: h.cookie } })).json(),
     mails: () => readFileSync(mailFile, 'utf8').split('\n').filter(Boolean).map(line => JSON.parse(line)),
-    mailTo: email => h.mails().filter(mail => mail.to[0] === email).map(mail => /\/invito\/[\w-]+/.exec(mail.text)[0]),
+    mailTo: email => h.mails().filter(mail => mail.to[0] === email).map(mail => /\/invite\/[\w-]+/.exec(mail.text)[0]),
     /** Open a link with a name (and an address, for a link copied by hand): the browser's cookie, or undefined when refused. */
     async join(path, name = 'Mara Rossi', email) {
       const res = await h.form(path, { name, ...(email && { email }) });
@@ -184,7 +184,7 @@ test('Open_AnybodyWatches_AVerifiedAddressTakesPart_ARemovedPersonOnlyWatches', 
   const agent = await connectAgent(h, cookie);
   assert.equal(await agent.call('tools/list'), 200);
   assert.equal((await (await h.get('/api/game', cookie)).json()).you.hasAgent, true);
-  for (const path of [...WATCHING, '/api/game/offerings', '/entra']) {
+  for (const path of [...WATCHING, '/api/game/offerings', '/join']) {
     assert.doesNotMatch(await (await h.get(path)).text(), /firm\.test|mara\.rossi/i, path);
   }
 

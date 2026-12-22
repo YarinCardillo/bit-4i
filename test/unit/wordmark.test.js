@@ -93,7 +93,7 @@ test('Wordmark_MailImage_IsTheLoginPageDrawingAtTwiceTheMailSize', async () => {
 test('Wordmark_Mail_CarriesTheMarkImageAndBothThemes', async () => {
   let html;
   const send = createResendSender({ RESEND_API_KEY: 'k', BIT4I_MAIL_FROM: 'a@b.test' }, async (url, init) => { html = JSON.parse(init.body).html; return { ok: true }; });
-  await send({ to: 'x@y.test', link: 'https://g/invito/T' });
+  await send({ to: 'x@y.test', link: 'https://g/invite/T' });
   assert.match(html, new RegExp(`<img src="https://g/mail-mark\\.png" width="240" [^>]*alt="${office.name}"`));
   assert.match(html, /<meta name="color-scheme" content="light dark">/);
   assert.match(html, /@media \(prefers-color-scheme: dark\)/);

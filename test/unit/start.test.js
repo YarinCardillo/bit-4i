@@ -197,7 +197,7 @@ test('Start_ABuildOlderThanTheSources_IsMadeAgain', async t => {
 test('Start_AnErrorPage_ShowsNoPathOfTheMachine', async t => {
   const c = await clone(t);
   await c.start({ NODE_ENV: 'development' });
-  const res = await fetch(`http://127.0.0.1:${c.port}/invito/%E0%A4%A`), page = await res.text();
+  const res = await fetch(`http://127.0.0.1:${c.port}/invite/%E0%A4%A`), page = await res.text();
   assert.equal(res.status, 400);
   assert.doesNotMatch(page, /node_modules|\.js|\n\s+at /);
 });

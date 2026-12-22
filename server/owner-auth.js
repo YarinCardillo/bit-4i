@@ -520,7 +520,7 @@ export function createOwnerAuth({ instance, issuerUrl, secret, sendLink, sendAcc
 
   /** Spend the invite, create the account and start its browser session on res; false when the invite is not open. */
   function redeem(token, name, res, email, invite = book.open(token)) {
-    if (!invite) return false;
+    if (!invite || invite.proves) return false;
     // A renewal link signs the existing account back in; the typed name is ignored.
     const existing = invite.renews && book.account(invite.renews);
     if (invite.renews && (!existing || existing.revoked)) return false;
@@ -579,7 +579,8 @@ export function createOwnerAuth({ instance, issuerUrl, secret, sendLink, sendAcc
       if (!agents.has(actor.agentId)) agents.set(actor.agentId, new Set());
       agents.get(actor.agentId).add(clients.get(clientId)?.client.client_name ?? '');
     }
-    return accounts.map(({ agentId: id, name, createdAt, revoked, email, lastSignInAt }) => ({ id, name, createdAt, revoked: !!revoked, email,
+    return accounts.map(({ agentId: id, name, createdAt, revoked, email, emailUnproved, lastSignInAt }) => ({ id, name, createdAt, revoked: !!revoked, email,
+      ...(emailUnproved && sendAccessMail && { isEmailUnproved: true }),
       lastSignInAt: lastSignInAt ?? signedInAt.get(id), agents: [...agents.get(id) ?? []], buzz: pointsOf?.(id) ?? null }));
   }
   // The admin page lives on its own app so the public listener cannot reach it.

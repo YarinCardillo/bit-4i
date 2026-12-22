@@ -101,6 +101,7 @@ export function mountInviteRoutes(app, adminApp, { issuerUrl, now, book, save, a
   const isOpenOffice = accessInfo?.mode === 'open';
   // Where anybody watches, a name taken from the address would publish a part of it.
   const nameNote = isOpenOffice && showsFirstNames && { isNamePublic: true };
+  const mailNote = sendAccessMail && { hasMail: true };
   /** After the sign-in: back to the agent's authorization that asked for it, to the player's agent, or to where the link leads. */
   function goOn(req, res, destination) {
     const saved = cookieValue(req, NEXT_COOKIE), next = saved ? Buffer.from(saved, 'base64url').toString() : '';
@@ -111,7 +112,8 @@ export function mountInviteRoutes(app, adminApp, { issuerUrl, now, book, save, a
   }
 
   // ---- invite ----
-  app.get(['/invito/:token', '/invite/:token'], (req, res) => {
+  // /invito stays for ever: links already mailed and shared use it.
+  app.get(['/invite/:token', '/invito/:token'], (req, res) => {
     const { token } = req.params;
     if (redeemLimit.isBlocked(req.ip)) return show(res, { page: 'message', key: 'invalid' }, 429);
     if (!TOKEN.test(token) || !book.open(token)) {
@@ -121,23 +123,25 @@ export function mountInviteRoutes(app, adminApp, { issuerUrl, now, book, save, a
     // ?tv=1 is the office screen's one-step setup: a single GET spends a TV invite as «TV» and opens TV mode. Any other invite, a TV invite without ?tv=1, or a link preview's GET, shows the normal form.
     if (req.query.tv !== '1' || !book.open(token).tv || isPreviewBot(req.headers['user-agent'])) {
       const invite = book.open(token);
+      if (invite.proves) return show(res, { page: 'address', action: req.path, name: book.account(invite.renews).name, email: invite.proves }, 200);
       // Whoever holds a renewal link can sign the account in, so the page may name it and its agent.
       const isBot = isPreviewBot(req.headers['user-agent']);
       if (invite.signIn && !isBot && cookieValue(req, ASKED_COOKIE) && redeem(token, '', res)) return goOn(req, res, '/');
       const returning = invite.renews && { name: book.account(invite.renews).name.split(' ')[0], agent: connectedAgent(invite.renews) };
-      return show(res, { page: 'invite', action: req.path, isRenewal: !!invite.renews, askEmail: !invite.renews && !invite.email, ...(!invite.renews && nameNote), ...(invite.email && !isOpenOffice && { name: nameFromEmail(invite.email) }), ...returning }, 200);
+      return show(res, { page: 'invite', action: req.path, isRenewal: !!invite.renews, askEmail: !invite.renews && !invite.email, ...mailNote, ...(!invite.renews && nameNote), ...(invite.email && !isOpenOffice && { name: nameFromEmail(invite.email) }), ...returning }, 200);
     }
     if (!redeem(token, TV_ACCOUNT_NAME, res)) return invalid(res);
     res.set({ 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' }).redirect(303, '/tv');
   });
-  app.post(['/invito/:token', '/invite/:token'], form, (req, res) => {
+  app.post(['/invite/:token', '/invito/:token'], form, (req, res) => {
     const { token } = req.params;
     if (!isSameOrigin(req)) return invalid(res);
     if (redeemLimit.isBlocked(req.ip)) return show(res, { page: 'message', key: 'invalid' }, 429);
     const name = cleanName(req.body?.name);
     // A new account lands on the guide that connects its agent; a renewal already has one and goes to the map.
     const invite = TOKEN.test(token) ? book.open(token) : undefined;
-    const destination = invite?.renews ? '/' : '/entra';
+    if (invite?.proves) return answerAddress(req, res, book.account(invite.renews));
+    const destination = invite?.renews ? '/' : '/join';
     // Every new account has an address to mail its sign-in links to: the invite's own, or the one typed here.
     const askEmail = !!invite && !invite.renews && !invite.email;
     const email = askEmail ? cleanEmail(req.body?.email) : undefined;
@@ -145,14 +149,23 @@ export function mountInviteRoutes(app, adminApp, { issuerUrl, now, book, save, a
       // A typed address is not proof of owning it, so it never takes one away from another account.
       const errorKey = name === null ? 'nameRefused' : !name ? 'inviteNameNeeded' : email === '' ? 'requestInvalid' : email && book.accountByEmail(email) ? 'inviteEmailTaken' : undefined;
       if (errorKey === 'inviteEmailTaken') redeemLimit.record(req.ip);
-      if (errorKey) return show(res, { page: 'invite', action: req.path, askEmail, errorKey, ...nameNote, ...(name === null && { nameError: true }), name: name ?? req.body.name, email: String(req.body?.email ?? '').slice(0, EMAIL_MAX) }, 400);
+      if (errorKey) return show(res, { page: 'invite', action: req.path, askEmail, errorKey, ...mailNote, ...nameNote, ...(name === null && { nameError: true }), name: name ?? req.body.name, email: String(req.body?.email ?? '').slice(0, EMAIL_MAX) }, 400);
     }
     if (!invite || !redeem(token, name, res, email)) {
       redeemLimit.record(req.ip);
       return invalid(res);
     }
     goOn(req, res, destination);
+    const address = email ?? invite.email, account = address && sendAccessMail && book.accountByEmail(address);
+    if (account?.emailUnproved) sendLink(address, mailLanguage(req.body?.lang), account, networkOf(req.ip));
   });
+  /** The owner of a typed address says whether the account is theirs. It takes a press: a mail scanner opens links too. */
+  function answerAddress(req, res, account) {
+    const answer = req.body?.answer;
+    if (answer !== 'yes' && answer !== 'no') return invalid(res);
+    commit(answer === 'yes' ? book.setEmail(account, account.email) : book.releaseEmail(account));
+    show(res, { page: 'message', key: answer === 'yes' ? 'addressConfirmed' : 'addressReleased' }, 200);
+  }
 
   // ---- TV code ----
   // Signed out, /tv asks for the code; a signed-in browser goes on to the picture. Wrong, used, expired, revoked and
@@ -187,7 +200,7 @@ export function mountInviteRoutes(app, adminApp, { issuerUrl, now, book, save, a
   const welcomeDailyLimit = createLimiter({ max: SIGN_IN_DAILY_MAX, windowMs: DAY, now });
   const openNetworkLimit = createLimiter({ max: OPEN_NETWORK_DAILY_MAX, windowMs: DAY, now });
   const openAddressLimit = createLimiter({ max: OPEN_ADDRESS_DAILY_MAX, windowMs: DAY, now });
-  const linkTo = token => new URL('/invito/' + token, issuerUrl).href;
+  const linkTo = token => new URL('/invite/' + token, issuerUrl).href;
   const received = res => show(res, { page: 'message', key: 'requestReceived' }, 200);
   function storeRequest(email, lang) {
     if (requestDailyLimit.isBlocked('all')) return;
@@ -197,9 +210,14 @@ export function mountInviteRoutes(app, adminApp, { issuerUrl, now, book, save, a
       commit(() => book.removeRequest(id));
     }
   }
-  /** Mail a link to an address: a sign-in link to an account, an invite to somebody welcome without one. The mail is not awaited. */
+  /**
+   * Mail a link to an address: a sign-in link to an account, or the question whether that account is theirs while the address
+   * is not proved; an invite to somebody welcome without one. The mail is not awaited.
+   */
   function sendLink(email, lang, account, network) {
-    const address = digest(mailboxOf(email)).toString('base64url');
+    const isUnproved = !!account?.emailUnproved;
+    // Counted apart: whoever has just answered can ask for a sign-in link in the same minute.
+    const address = digest((isUnproved ? 'confirm:' : '') + mailboxOf(email)).toString('base64url');
     /** @type {Array<[ReturnType<typeof createLimiter>, string]>} */
     const limits = [[signInWindowLimit, address], [signInAddressLimit, address]];
     if (!account) {
@@ -216,9 +234,10 @@ export function mountInviteRoutes(app, adminApp, { issuerUrl, now, book, save, a
       return;
     }
     for (const [limit, key] of limits) limit.record(key);
-    const made = account ? book.createSignIn(SIGN_IN_LINK_DAYS, account.agentId) : book.createWelcome(email, lang);
+    const made = isUnproved ? book.createSignIn(DEFAULT_INVITE_DAYS, account.agentId, account.email)
+      : account ? book.createSignIn(SIGN_IN_LINK_DAYS, account.agentId) : book.createWelcome(email, lang);
     commit(() => made.undo ? made.undo() : book.discard(made.id));
-    Promise.resolve(sendAccessMail({ to: email, link: linkTo(made.token), lang, kind: account ? 'signIn' : 'welcome' }))
+    Promise.resolve(sendAccessMail({ to: email, link: linkTo(made.token), lang, kind: isUnproved ? 'confirm' : account ? 'signIn' : 'welcome' }))
       .catch(error => console.error('Sign-in mail failed', error?.status, error?.resendName));
   }
   app.post('/request-access', form, (req, res) => {
@@ -316,18 +335,19 @@ export function mountInviteRoutes(app, adminApp, { issuerUrl, now, book, save, a
   post('/admin/requests/:id/approve', async (req, res) => {
     const request = book.request(req.params.id);
     if (request?.status !== 'pending') return res.sendStatus(404);
-    const { token, id } = book.create(DEFAULT_INVITE_DAYS, undefined, false, request.email);
+    const { token, id } = book.createApproved(request.email);
     request.status = 'approved';
     commit(() => { book.discard(id); request.status = 'pending'; });
     const link = linkTo(token);
     try {
       if (!sendAccessMail) throw new Error('mail is not set up');
       await sendAccessMail({ to: request.email, link, lang: request.lang });
-      book.forgetToken(id);
+      book.markMailed(id);
     } catch (error) {
       if (sendAccessMail) console.error('Access mail failed', error?.status, error?.resendName);
       return res.json({ link, isMailed: false });
     }
+    save();
     res.redirect(303, '/admin');
   });
   post('/admin/requests/:id/reject', (req, res) => {

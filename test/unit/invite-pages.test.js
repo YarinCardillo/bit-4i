@@ -27,7 +27,7 @@ test('InvitePages_ContentSecurityPolicy_LetsTheAppFontsLoad', () => {
 });
 
 // A phone scrolls these pages only when the root stays visible: overflow:auto on html and body makes them
-// nested scroll boxes as tall as the content, and a touch swipe then moves nothing (seen on /entra).
+// nested scroll boxes as tall as the content, and a touch swipe then moves nothing (seen on /join).
 test('ClientPages_OnAPhone_LetThePageScroll', () => {
   const css = readFileSync(new URL('../../src/pages/page.css', import.meta.url), 'utf8');
   const root = /html:has\(body\.page\), body\.page \{([^}]*)\}/.exec(css)?.[1];

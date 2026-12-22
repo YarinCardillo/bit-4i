@@ -1,8 +1,8 @@
-// /entra follows the agent: the open page says when it connects and offers the map, and a returning person is welcomed back.
+// /join follows the agent: the open page says when it connects and offers the map, and a returning person is welcomed back.
 // Shots of every state go to BIT4I_ENTRA_SHOTS when set.
 import { test, expect } from '@playwright/test';
 import { createHash, randomBytes } from 'node:crypto';
-import { startGameServer, joinWithInvite } from '../support/game-server.js';
+import { confirmAddress, startGameServer, joinWithInvite } from '../support/game-server.js';
 
 const CALLBACK = 'http://127.0.0.1:43111/callback';
 // The page asks every 3 s; two rounds and a margin.
@@ -51,12 +51,13 @@ test('Entra_AgentConnects_OpenPageSaysSoAndOffersTheMap_ThenAReturningLinkWelcom
     await page.waitForURL(url => url.pathname === '/');
 
     // The same person, signing in again from another device with a mailed link.
+    await confirmAddress(server);
     const other = await (await browser.newContext({ locale: 'en-US' })).newPage();
     await other.goto(server.base + '/invite-needed');
     await other.getByLabel('Work email').fill('mara@firm.test');
     await other.getByRole('button', { name: 'Send link' }).click();
-    await expect.poll(async () => (await server.mails()).length).toBe(1);
-    const link = new RegExp(`${server.base}/invito/[\\w-]+`).exec((await server.mails())[0].text)[0];
+    await expect.poll(async () => (await server.mails()).length).toBe(2);
+    const link = new RegExp(`${server.base}/invite/[\\w-]+`).exec((await server.mails())[1].text)[0];
     // A browser that did not ask and says a machine drives it, like a mail scanner, is welcomed but not signed in.
     const scanner = await (await browser.newContext({ locale: 'en-US' })).newPage();
     await scanner.goto(link);

@@ -28,6 +28,10 @@ const MAILS = {
   signIn: {
     it: { subject: 'Il tuo link per entrare in {office}', line: 'Ecco il link per entrare', expiry: 'Il link vale 15 minuti e funziona una volta sola' },
     en: { subject: 'Your {office} sign-in link', line: 'Here is your sign-in link', expiry: 'The link is valid for 15 minutes and works once' }
+  },
+  confirm: {
+    it: { subject: 'Conferma il tuo indirizzo per {office}', line: 'Questo account è tuo?', note: 'Qualcuno è entrato in {office} scrivendo questo indirizzo. Apri il link e rispondi: fino ad allora qui non arrivano link per entrare.', button: 'Rispondi', ignore: 'Se non sei tu rispondi di no: il tuo indirizzo torna libero', expiry: `Il link vale ${DEFAULT_INVITE_DAYS} giorni e non fa entrare nessuno` },
+    en: { subject: 'Confirm your address for {office}', line: 'Is this account yours?', note: 'Somebody joined {office} and typed this address. Open the link and answer: until then no sign-in link comes here.', button: 'Answer', ignore: 'If it was not you, answer no: your address is free again', expiry: `The link is valid for ${DEFAULT_INVITE_DAYS} days and signs nobody in` }
   }
 };
 
@@ -64,8 +68,8 @@ function markHtml(link) {
   return `<img${src ? ` src="${escapeHtml(src)}"` : ''} width="${MARK_WIDTH}" style="display:block;width:${MARK_WIDTH}px;max-width:100%;height:auto;border:0;font-family:${FONT};font-size:28px;line-height:34px;color:${YELLOW}" alt="${escapeHtml(getOffice().name)}">`;
 }
 
-function mailHtml(lang, { subject, line, note, expiry }, link) {
-  const { button, fallback, ignore } = named(COPY[lang]);
+function mailHtml(lang, mail, link) {
+  const { subject, line, note, expiry, button, fallback, ignore } = { ...named(COPY[lang]), ...mail };
   const href = escapeHtml(link);
   const cell = (padding, style, content, tone = 'ink2') => `<tr><td class="bg ${tone}" bgcolor="${LIGHT.bg}" style="padding:${padding};background-color:${LIGHT.bg};font-family:${FONT};${style}">${content}</td></tr>`;
   const title = `font-size:28px;line-height:34px;font-weight:500;color:${LIGHT.ink}`;
@@ -97,7 +101,10 @@ ${cell('0 24px 40px', muted, ignore)}
 </html>`;
 }
 
-const mailText = (lang, { line, note, expiry }, link) => `${line}\n\n${note ? `${note}\n\n` : ''}${named(COPY[lang]).button}:\n${link}\n\n${expiry}\n\n${COPY[lang].ignore}\n`;
+function mailText(lang, mail, link) {
+  const { line, note, expiry, button, ignore } = { ...named(COPY[lang]), ...mail };
+  return `${line}\n\n${note ? `${note}\n\n` : ''}${button}:\n${link}\n\n${expiry}\n\n${ignore}\n`;
+}
 
 /**
  * The sender of the "access approved" and sign-in emails through Resend, or undefined when the key or the sender address is not set.

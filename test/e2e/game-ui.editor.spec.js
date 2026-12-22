@@ -114,7 +114,7 @@ for (const [name, size] of [['phone', { width: 390, height: 844 }], ['desktop', 
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(address);
     await drawer.getByRole('button', { name: 'Copy prompt' }).click();
     expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('set_intent');
-    await expect(drawer.getByRole('link', { name: 'Full setup guide' })).toHaveAttribute('href', '/entra');
+    await expect(drawer.getByRole('link', { name: 'Full setup guide' })).toHaveAttribute('href', '/join');
     const box = await restingBox(drawer);
     // Where the other tabs' panels are: the bottom of a phone, the right side of a wide screen.
     expect(box.x + box.width).toBeCloseTo(size.width - (size.width < 900 ? 0 : 12), 0);
@@ -200,7 +200,7 @@ test('MapThatCannotOpen_OffersReload', async ({ page }) => {
   });
   await routeOffice(page);
   await page.route('**/api/map', route => route.fulfill({ status: 404 }));
-  await page.goto('/?organico=0');
+  await page.goto('/?organic=0');
   await expect(page.getByRole('button', { name: 'Reload' })).toBeVisible({ timeout: 90_000 });
 });
 

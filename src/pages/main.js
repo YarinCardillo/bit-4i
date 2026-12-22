@@ -22,11 +22,15 @@ const bigField = (label, attributes) => [
   h('input', { class: 'login-input', id: `login-${attributes.name}`, ...attributes })];
 const emailField = (label, value) => bigField(label, { type: 'email', name: 'email', value, placeholder: text('emailPlaceholder'), maxlength: '254', required: true, autocomplete: 'email', spellcheck: 'false' });
 const sendButton = (label) => h('button', { class: 'btn is-primary', type: 'submit' }, label, arrow());
-/** A form the browser posts itself: the button waits, so one press is one request. */
+/** For forms the browser posts itself: from the submit on the buttons wait, so one press is one request. */
+function onePress(...buttons) {
+  const setDisabled = (isDisabled) => () => { for (const button of buttons) button.disabled = isDisabled; };
+  addEventListener('pageshow', setDisabled(false));
+  return setDisabled(true);
+}
 function postingForm(attributes, fields, label) {
   const button = sendButton(label);
-  addEventListener('pageshow', () => { button.disabled = false; });
-  return h('form', { class: 'login-block', method: 'post', ...attributes, onSubmit: () => { button.disabled = true; } }, fields, actions(button));
+  return h('form', { class: 'login-block', method: 'post', ...attributes, onSubmit: onePress(button) }, fields, actions(button));
 }
 
 /** The request for a link: posted from the page, so the answer replaces the form where it stands. */
@@ -106,7 +110,18 @@ const tvCodePage = () => login(postingForm({ action: '/tv' }, [
   bigField(text('tvCodeLabel'), { name: 'code', class: 'login-input tv-code-input', placeholder: 'XXXX-XXXX', maxlength: '16', required: true, autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false' }),
   data.hasError ? error(text('tvCodeWrong')) : null], text('signIn')));
 
-const DEAD_ENDS = new Set(['invalid', 'pageNotFound']);
+/** The owner of an address somebody typed says whether that account is theirs. */
+function addressPage() {
+  const answers = ['yes', 'no'];
+  const buttons = answers.map((value) => h('button', { class: value === 'yes' ? 'btn is-primary' : 'btn', type: 'submit' }, text(value === 'yes' ? 'addressYes' : 'addressNo')));
+  const onSubmit = onePress(...buttons);
+  return login(h('div', { class: 'login-block' }, h('h1', { class: 'login-question' }, text('addressTitle')),
+    h('p', { class: 'login-hint' }, `${text('addressName')}: `, h('strong', {}, data.name)),
+    h('p', { class: 'login-hint' }, 'Email: ', h('strong', {}, data.email)),
+    actions(...answers.map((value, i) => h('form', { method: 'post', action: data.action, onSubmit }, h('input', { type: 'hidden', name: 'answer', value }), buttons[i])))));
+}
+
+const DEAD_ENDS = new Set(['invalid', 'pageNotFound', 'addressConfirmed', 'addressReleased']);
 
 const PAGES = {
   invite: () => login(postingForm({ action: data.action }, data.isRenewal ? welcomeBack() : [
@@ -114,12 +129,13 @@ const PAGES = {
     data.errorKey ? error(text(data.errorKey)) : null,
     bigField(text('inviteName'), { name: 'name', value: data.name ?? '', placeholder: 'Mara Rossi', maxlength: '24', required: true, autocomplete: 'nickname' }),
     data.isNamePublic ? h('p', { class: 'login-hint' }, text('invitePublicName')) : null,
-    data.askEmail ? [emailField(text('requestEmail'), data.email ?? ''), h('p', { class: 'login-hint' }, text('inviteEmailHint'))] : null],
+    data.askEmail ? [emailField(text('requestEmail'), data.email ?? ''), h('input', { type: 'hidden', name: 'lang', value: LANGUAGE }), h('p', { class: 'login-hint' }, text(data.hasMail ? 'inviteEmailHint' : 'inviteEmailNoMailHint'))] : null],
   text(data.isRenewal ? 'signIn' : 'inviteJoin'))),
   // A dead end names its way on: the map, whose gate holds the request for access when the human has no session.
   message: () => login(h('div', { class: 'login-block' }, title(text('officeName')), h('p', { class: 'login-question' }, text(data.key)),
     DEAD_ENDS.has(data.key) ? actions(h('a', { class: 'btn is-primary', href: '/' }, text('goToMap'), arrow())) : null)),
   gate: gatePage,
+  address: addressPage,
   tvCode: tvCodePage,
   email: () => login(postingForm({ action: '/login' }, [title(text('officeName')), emailField(say('email'), '')], say('send'))),
   consent: () => login(postingForm(data.action ? { action: data.action } : {}, [
