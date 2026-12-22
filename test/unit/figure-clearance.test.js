@@ -1,8 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
 import { Box3, BoxGeometry, EventDispatcher, Group, Mesh, Scene, Vector3 } from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { office, map, officeTime } from '../support/office.js';
 import { createAgentPlaces } from '../../src/shared/agent-places.js';
 import { CART_RADIUS, characterStates, resolveStop } from '../../src/shared/characters.js';
@@ -17,7 +15,6 @@ const routes = { stops: places, ...cleaner, loops };
 globalThis.document = { createElement: () => ({ getContext: () => ({ fillRect() {}, strokeRect() {} }) }) };
 globalThis.window = { matchMedia: () => ({ matches: false }) };
 const { BUILDERS } = await import('../../src/scene/kind-builders.js');
-const { loadCreatures } = await import('../../src/scene/agent-figure.js');
 const { useMetricTiling } = await import('../../src/scene/parts.js');
 const { CLEANER_SHAPE, installCharacters } = await import('../../src/viewer/characters.js');
 useMetricTiling();
@@ -55,12 +52,7 @@ function poseOf(group) {
   return { x: group.position.x, y: group.position.y, z: group.position.z, heading: group.rotation.y };
 }
 
-test('every cleaner circuit, drone flight and agent stand cell clears the placed figures', async t => {
-  t.mock.method(GLTFLoader.prototype, 'loadAsync', async function (url) {
-    return this.parseAsync(Uint8Array.from(await readFile(new URL(`../../public/${url}`, import.meta.url))).buffer, '');
-  });
-  await loadCreatures();
-
+test('every cleaner circuit, drone flight and agent stand cell clears the placed figures', async () => {
   const placed = people.map(entry => {
     const group = new Group();
     BUILDERS.person(group, entry);
@@ -377,10 +369,6 @@ async function demoOffice(t, seed) {
     delete globalThis.innerWidth;
     delete globalThis.innerHeight;
   });
-  t.mock.method(GLTFLoader.prototype, 'loadAsync', async function (url) {
-    return this.parseAsync(Uint8Array.from(await readFile(new URL(`../../public/${url}`, import.meta.url))).buffer, '');
-  });
-  await loadCreatures();
   const { installAgents } = await import('../../src/viewer/agents.js');
   const { DEMO_AGENTS, installDemoTalks } = await import('../../src/viewer/agents-demo.js');
   let random = seed;

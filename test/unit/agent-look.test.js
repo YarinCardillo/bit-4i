@@ -1,23 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ACCESSORIES, COLOURS, DEFAULT_LOOK, JOBS, SPECIES, agentsOf, lookOf } from '../../src/shared/agent-look.js';
-
-globalThis.document = { createElement: () => ({ getContext: () => ({ fillRect() {}, strokeRect() {} }) }) };
-const { createAgentFigure } = await import('../../src/scene/agent-figure.js');
+import { COLOURS, DEFAULT_LOOK, JOBS, agentsOf, lookOf } from '../../src/shared/agent-look.js';
 
 test('an unknown choice falls back without touching the valid ones', () => {
   assert.deepEqual(lookOf({ species: 'dragon', colour: COLOURS[2], accessory: 'cap' }),
     { species: DEFAULT_LOOK.species, colour: COLOURS[2], accessory: 'cap' });
   assert.deepEqual(lookOf(null), { ...DEFAULT_LOOK });
-});
-
-test('every look builds a figure with two arms and two legs', () => {
-  for (const species of SPECIES) for (const accessory of ACCESSORIES) {
-    const figure = createAgentFigure({ species, accessory });
-    assert.equal(figure.arms.length, 2);
-    assert.equal(figure.legs.length, 2);
-    figure.dispose();
-  }
 });
 
 test('a list from outside keeps only whoever has an id of its own, with a name and a known job', () => {

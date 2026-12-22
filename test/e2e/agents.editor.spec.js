@@ -3,17 +3,12 @@ import { installFakeFrames } from '../support/page-hooks.js';
 
 const URL = '/?debug&agents=1&demo=1&clock=2026-12-09T10:30'; // demo: the four invented agents, as the server has none
 
-test('all four agent species are drawn as Germogli, without downloading models', async ({ page }) => {
-  const modelRequests = [];
-  page.on('request', request => {
-    if (request.url().includes('/models/creature/')) modelRequests.push(request.url());
-  });
+test('all four agent species are drawn as Germogli', async ({ page }) => {
   await page.route('**/api/agents', route => route.fulfill({ json: [] }));
   await page.goto(`${URL}&draw=off`);
   await page.waitForFunction(() => window.__dbg?.agents?.list().length === 4);
   expect(await page.evaluate(() => window.__dbg.scene.children.filter(node => node.name === 'agent')
     .map(figure => Boolean(figure.getObjectByName('ear_l') && figure.getObjectByName('arm_l'))))).toEqual(Array(4).fill(true));
-  expect(modelRequests).toEqual([]);
 });
 
 /** Init script: the same random numbers in every run, so the agents start, walk and meet in the same places. */

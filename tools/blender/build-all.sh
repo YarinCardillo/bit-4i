@@ -17,6 +17,6 @@ run() {
 
 mkdir -p "$OUT_DIR"
 rm -f "$OUT_DIR/stats.json"
-for script in furniture.py rocks.py ruin.py trees.py characters.py people.py storage.py seating.py green.py brazier.py creatures.py roof_props.py chess.py shrine.py; do
+for script in furniture.py rocks.py ruin.py trees.py characters.py people.py storage.py seating.py green.py brazier.py roof_props.py chess.py shrine.py; do
   run "$script" 2>&1 | grep -E "^EXPORT|Traceback|Error" | grep -v "Missing image" || true
 done

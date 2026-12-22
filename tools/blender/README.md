@@ -37,7 +37,6 @@ Optional variables for `build-all.sh`: `JOB_TIMEOUT` (seconds per job, default 3
 | `storage.py` | bookcases, drawers, cupboards, lockers, shelves, fridge, microwave, printer, copier, whiteboards, boards, pictures, bicycle and rack, bags, bottles, cartons |
 | `seating.py` | sofas, beanbag, stools, tables, bleachers, phone booth, acoustic divider |
 | `green.py` | potted plants, the decorated fir, floor, desk, shelf and post lamps, bollard |
-| `creatures.py` | the four jointed creatures (bear, bunny, cat, frog); run it with `--out public/models/creature` |
 | `rocks.py` | three rocks |
 | `ruin.py` | ruin pillar |
 | `trees.py` | two trees and a bush |
