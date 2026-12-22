@@ -721,10 +721,21 @@ body:has(.bottom-bar .bar-stack) #toast-root:has(.is-persistent) { margin-bottom
 @media (prefers-reduced-motion: no-preference) {
   .game-nav-pill { transition: transform 200ms var(--ease), width 200ms var(--ease); }
 }
-/* Four items beside the view button on a phone: the side padding gives way, the words never wrap. */
-@media (max-width: 599px) { .game-nav button { padding: 0 6px; } }
-@media (max-width: 374px) { .game-nav button { padding: 0 4px; font-size: 12px; } }
-@media (max-width: 339px) { .game-nav button { padding: 0 1px; } .top-bar { gap: 4px; } }
+/* On a phone the tabs fill the row beside the view button and share the room their words leave. Below each width the
+   letters get smaller, so that words 10% wider than ours still fit on one row. */
+@media (max-width: 599px) {
+  .game-nav { flex: 1 0 calc(100% - 52px); }
+  .game-nav button { flex: 1 0 auto; padding: 0; }
+  /* The undo pill stands low, at one height above the tallest bottom bar, and notices stack above it. An open sheet takes
+     the bottom: the pill then goes back under the tabs. */
+  body:not(.has-sheet) .game-nav ~ .pill {
+    position: fixed; right: calc(var(--safe-right) + var(--gap)); bottom: calc(var(--safe-bottom) + var(--gap) + 124px);
+  }
+  :where(body:has(.game-nav ~ .pill)) #toast-root { bottom: calc(var(--safe-bottom) + var(--gap) + 176px); }
+}
+@media (max-width: 374px) { .game-nav button { font-size: 12px; } }
+@media (max-width: 359px) { .game-nav button { font-size: 11px; } }
+@media (max-width: 339px) { .top-bar { gap: 4px; } }
 /* The keyboard ring stays inside the fill. */
 .game-nav button:focus-visible { outline-offset: -4px; }
 /* «Connect your agent» is the last thing in the toast stack: one place at the bottom, notices stack above it. */
