@@ -2,8 +2,8 @@ import { test, expect } from "@playwright/test";
 import { installFakeFrames } from "../support/page-hooks.js";
 import { office, officeTime, routeOffice } from '../support/office.js';
 
-// ?erba=on keeps the tufts on the software renderer, which skips them by default.
-const NIGHT = "/?debug&erba=on&screen=on&clock=2026-12-14T21:00&weather=clear";
+// ?grass=on keeps the tufts on the software renderer, which skips them by default.
+const NIGHT = "/?debug&grass=on&screen=on&clock=2026-12-14T21:00&weather=clear";
 const [gardenWest, gardenNorth] = office.roof.zones.southGarden;
 const VIEW = { x: gardenWest + 19, z: gardenNorth + 5.6, density: 16 }; // the roof garden by the pond, a lamp on its path
 const CHANGED = 24; // levels of difference that mark a pixel the tufts drew

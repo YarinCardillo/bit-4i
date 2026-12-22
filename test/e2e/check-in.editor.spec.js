@@ -33,7 +33,7 @@ test('TheOwnerSeesTheDailyCheckInAtTheBuzzBalanceOnlyOnce', async ({ page }) => 
       }
     };
   });
-  await page.goto('/?debug&weather=clear&ora=09:00');
+  await page.goto('/?debug&weather=clear&hour=09:00');
   await page.locator('.loading-screen').waitFor({ state: 'detached', timeout: 100_000 });
   const counter = page.locator('.my-agent .game-buzz');
   await expect(counter.locator('.game-buzz-count')).toHaveText('12');

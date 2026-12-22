@@ -73,7 +73,7 @@ body.page:has(.mark-field) { position: relative; isolation: isolate; }
 .login-big { overflow-wrap: anywhere; }
 .login-big + .login-text { margin-top: 8px; }
 .login a.btn { display: inline-flex; align-items: center; }
-/* /entra is taller than the log in: its block starts higher, and the address is the big line, tapped to copy. */
+/* /join is taller than the log in: its block starts higher, and the address is the big line, tapped to copy. */
 .login-block.entra-block { margin-top: 10dvh; }
 .entra-language { position: absolute; top: 12px; right: 12px; }
 .entra-address { min-height: 44px; margin: 0 0 8px; padding: 0; border: 0; background: none; color: var(--ink); font-family: inherit; text-align: left; cursor: pointer; -webkit-user-select: text; user-select: text; }

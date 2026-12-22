@@ -6,7 +6,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { modelFile, map as shipped } from '../support/office.js';
 
 globalThis.document = { createElement: () => ({ getContext: () => ({ fillRect() {}, strokeRect() {} }) }) };
-globalThis.location = { search: '?organico=1' };
+globalThis.location = { search: '?organic=1' };
 const { RULES } = await import('../../src/scene/organic-models/storage.js');
 const { MAT } = await import('../../src/scene/materials.js');
 const { FURNITURE } = await import('../../src/shared/furniture.js');

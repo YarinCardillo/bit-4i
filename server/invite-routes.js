@@ -111,7 +111,8 @@ export function mountInviteRoutes(app, adminApp, { issuerUrl, now, book, save, a
   }
 
   // ---- invite ----
-  app.get(['/invito/:token', '/invite/:token'], (req, res) => {
+  // /invito stays for ever: links already mailed and shared use it.
+  app.get(['/invite/:token', '/invito/:token'], (req, res) => {
     const { token } = req.params;
     if (redeemLimit.isBlocked(req.ip)) return show(res, { page: 'message', key: 'invalid' }, 429);
     if (!TOKEN.test(token) || !book.open(token)) {
@@ -130,14 +131,14 @@ export function mountInviteRoutes(app, adminApp, { issuerUrl, now, book, save, a
     if (!redeem(token, TV_ACCOUNT_NAME, res)) return invalid(res);
     res.set({ 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' }).redirect(303, '/tv');
   });
-  app.post(['/invito/:token', '/invite/:token'], form, (req, res) => {
+  app.post(['/invite/:token', '/invito/:token'], form, (req, res) => {
     const { token } = req.params;
     if (!isSameOrigin(req)) return invalid(res);
     if (redeemLimit.isBlocked(req.ip)) return show(res, { page: 'message', key: 'invalid' }, 429);
     const name = cleanName(req.body?.name);
     // A new account lands on the guide that connects its agent; a renewal already has one and goes to the map.
     const invite = TOKEN.test(token) ? book.open(token) : undefined;
-    const destination = invite?.renews ? '/' : '/entra';
+    const destination = invite?.renews ? '/' : '/join';
     // Every new account has an address to mail its sign-in links to: the invite's own, or the one typed here.
     const askEmail = !!invite && !invite.renews && !invite.email;
     const email = askEmail ? cleanEmail(req.body?.email) : undefined;
@@ -187,7 +188,7 @@ export function mountInviteRoutes(app, adminApp, { issuerUrl, now, book, save, a
   const welcomeDailyLimit = createLimiter({ max: SIGN_IN_DAILY_MAX, windowMs: DAY, now });
   const openNetworkLimit = createLimiter({ max: OPEN_NETWORK_DAILY_MAX, windowMs: DAY, now });
   const openAddressLimit = createLimiter({ max: OPEN_ADDRESS_DAILY_MAX, windowMs: DAY, now });
-  const linkTo = token => new URL('/invito/' + token, issuerUrl).href;
+  const linkTo = token => new URL('/invite/' + token, issuerUrl).href;
   const received = res => show(res, { page: 'message', key: 'requestReceived' }, 200);
   function storeRequest(email, lang) {
     if (requestDailyLimit.isBlocked('all')) return;

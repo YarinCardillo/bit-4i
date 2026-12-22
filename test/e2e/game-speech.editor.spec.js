@@ -37,7 +37,7 @@ for (const [name, size] of [['phone', { width: 390, height: 844 }], ['desktop', 
     await page.addInitScript(() => {
       window.EventSource = class { constructor() { queueMicrotask(() => this.onmessage({ data: JSON.stringify({ type: 'hello', rev: 0 }) })); } };
     });
-    await page.goto('/?debug&weather=clear&ora=23:30');
+    await page.goto('/?debug&weather=clear&hour=23:30');
     const bubble = page.locator('.game-bubble').first();
     await expect(bubble).toHaveText('Free donuts in the kitchen');
     await expect(bubble).toBeInViewport({ ratio: 1 });

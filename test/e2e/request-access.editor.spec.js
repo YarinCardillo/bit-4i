@@ -29,7 +29,7 @@ test('RequestAccess_FormToApprovedLink_SignsThePersonIn', async ({ page, context
     const [mail] = await server.mails();
     expect(mail.to).toEqual([EMAIL]);
     expect(mail.subject, 'in the language of the page that asked').toBe(`Your ${office.name} request is approved`);
-    const link = new RegExp(`${server.base}/invito/[\\w-]+`).exec(mail.text)?.[0];
+    const link = new RegExp(`${server.base}/invite/[\\w-]+`).exec(mail.text)?.[0];
     expect(link, 'the mail carries the invite link').toBeTruthy();
 
     await joinWithInvite(page, link, 'Mara Rossi');

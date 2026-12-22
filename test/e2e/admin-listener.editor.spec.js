@@ -154,7 +154,7 @@ test('AdminPage_CreateCopyAndRevoke_WorksThroughTheMenuAndItsConfirm', async ({ 
     await page.getByRole('radio', { name: '7 days' }).click();
     await page.getByRole('button', { name: 'Create link' }).click();
     const link = page.getByRole('textbox', { name: 'Link', exact: true });
-    await expect(link).toHaveValue(/\/invito\/[\w-]+$/);
+    await expect(link).toHaveValue(/\/invite\/[\w-]+$/);
     await page.getByRole('button', { name: 'Copy link' }).click();
     await expect(page.getByText('Link copied')).toBeVisible();
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(await link.inputValue());

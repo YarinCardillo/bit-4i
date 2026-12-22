@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { startGameServer } from '../support/game-server.js';
 
-const demo = '/?tv=1&debug&tvdemo=1&ora=11:00';
+const demo = '/?tv=1&debug&tvdemo=1&hour=11:00';
 
 async function open(page, url) {
   await page.goto(url);
@@ -128,7 +128,7 @@ test('TvMode_CameraStopsStillScreenAndFrameReport_RaiseNoPageError', async ({ br
       window.setInterval = (run, ms, ...args) => every(run, ms === 60_000 ? 3_000 : ms, ...args);
     });
     await page.goto(await server.createInviteLink({ tv: '1' }) + '?tv=1'); // signs the screen in as «TV»
-    await open(page, server.base + '/?tv=1&debug&tvquiet=20&tvstill=10&ora=11:00');
+    await open(page, server.base + '/?tv=1&debug&tvquiet=20&tvstill=10&hour=11:00');
     await expect.poll(() => shownLater(page), { timeout: 60_000 }).toBe('caption');
     const first = (await read(page)).text;
     await expect.poll(async () => (await readLater(page)).text, { timeout: 60_000 }).not.toBe(first);

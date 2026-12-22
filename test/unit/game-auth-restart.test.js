@@ -102,8 +102,8 @@ test('GameRestart_InviteOnlyKeepsInvitedSessionsAndRefreshTokens', async t => {
   const login = await post(admin, '/admin/login', { token: 'admin-token-for-tests-only' }, { origin: admin });
   const cookie = login.headers.getSetCookie()[0].split(';')[0];
   const html = await (await post(admin, '/admin/invites', {}, { cookie, origin: admin })).text();
-  const invite = /\/invito\/([\w-]+)/.exec(html)[1];
-  const joined = await post(base, '/invito/' + invite, { name: 'Mara', email: 'mara@example.test' }, { origin: 'https://game.test' });
+  const invite = /\/invite\/([\w-]+)/.exec(html)[1];
+  const joined = await post(base, '/invite/' + invite, { name: 'Mara', email: 'mara@example.test' }, { origin: 'https://game.test' });
   const owner = joined.headers.getSetCookie()[0].split(';')[0];
   const { client_id } = await (await fetch(base + '/register', { method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ redirect_uris: [redirect], token_endpoint_auth_method: 'none' }) })).json();
@@ -142,7 +142,7 @@ test('Game_WithoutAPublicUrlMountsNoInviteRoutes', async t => {
     t.after(() => server.close());
     return 'http://127.0.0.1:' + server.address().port;
   };
-  assert.equal((await fetch(await listen(owner) + '/invito/' + 'x'.repeat(43))).status, 404);
+  assert.equal((await fetch(await listen(owner) + '/invite/' + 'x'.repeat(43))).status, 404);
   const admin = await listen(owner.admin);
   assert.equal((await fetch(admin + '/admin')).status, 404);
 });

@@ -13,7 +13,7 @@ test('join page shows the MCP address from the browser origin and switches langu
   for (const [name, viewport] of Object.entries(VIEWPORTS)) {
     const context = await browser.newContext({ viewport, locale: 'it-IT' });
     const page = await context.newPage();
-    await page.goto('/entra');
+    await page.goto('/join');
     await expect(page.locator('h1')).toHaveText('Collega il tuo agente');
     await expect(page.locator('code', { hasText: new URL('/mcp', baseURL).href }).first()).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -36,7 +36,7 @@ test('Entra_Page_HasTheWayIntoClaudeTheAddressTheInstructionsAndTheWayToTheMap',
   const page = await context.newPage();
   // The "Copied" label lasts 2 s: the test moves that time itself, so a slow machine cannot miss it.
   await page.clock.install();
-  await page.goto('/entra');
+  await page.goto('/join');
   await expect(page.locator('h1')).toHaveText('Connect your agent');
   await expect(page.locator('main ol')).toHaveCount(0);
   await expect(page.locator('main .entra-address')).toHaveCount(1);
@@ -84,7 +84,7 @@ test('Entra_Page_OpensInItalianForAnItalianBrowserAndEnglishOtherwise', async ({
   for (const [locale, title, button] of [['it-IT', 'Collega il tuo agente', 'Copia l’indirizzo'], ['en-US', 'Connect your agent', 'Copy address']]) {
     const context = await browser.newContext({ viewport: VIEWPORTS.phone, locale });
     const page = await context.newPage();
-    await page.goto('/entra');
+    await page.goto('/join');
     await expect(page.locator('h1')).toHaveText(title);
     await expect(page.getByRole('button', { name: button })).toBeVisible();
     await context.close();

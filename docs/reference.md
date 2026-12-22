@@ -32,7 +32,7 @@ The map opens at reception. Zoom out or choose Overview in the Display panel to 
 The camera keeps a fixed angle and each art pixel keeps its screen size. Patterned surfaces,
 hard shadows and a light line on outward edges give furniture depth.
 The page loads [Blender models](making-models.md) for furniture, plants and structure by default.
-Use `?organico=0` to diagnose the original box rendering.
+Use `?organic=0` to diagnose the original box rendering.
 A comment the agent answered carries a still dot, on its pin
 and on Comments, until it is resolved or answered.
 
@@ -43,9 +43,9 @@ time, draw calls, render target sizes, and the device and renderer pixel ratios.
 keeps the normal rendering settings. To isolate a rendering cost, add one of these diagnostic
 options at a time:
 
-- `&luce=0` disables sunbeams.
+- `&light=0` disables sunbeams.
 - `&upscale=0` disables smooth upscaling.
-- `&erba=0` disables grass rendering.
+- `&grass=0` disables grass rendering.
 - `&dpr=1` or `&dpr=2` caps the renderer's device pixel ratio.
 
 The page also reports a coarse summary of each visit of ten seconds or more to the office's own server: device type,
@@ -274,11 +274,11 @@ When the game is on (`BIT4I_INSTANCE` or `BIT4I_SECRET` set), people and their a
 |-|-|
 | `BIT4I_SECRET` | Turns the game on without an instance module, everything else coming from the office folder. It keeps sign-ins valid across restarts and must stay the same. `npm start` makes it; `BIT4I_INSTANCE` wins. |
 | `BIT4I_PUBLIC_URL` | The public https address, no default. It turns invites on, is the OAuth issuer and the base of every invite link, and replaces `issuerUrl` of the instance file. Behind a reverse proxy set `BIT4I_TRUST_PROXY=1` (see above); it also controls the invite redemption limits, which otherwise count every visitor as the proxy's address and can block valid invitees together. |
-| `BIT4I_ADMIN_PORT` | The port of the admin listener, bound to 127.0.0.1 only; no default, and unset means no admin page at all. `/admin` and its POST routes are served only there: the main port answers 404 for them. The listener also serves the map editor at `/`: with the `/admin` login cookie `canEdit` is true there (never on the main port, even with the same cookie), browser writes must carry the listener's own `Origin`, without a session `/` redirects to the login, and no other site can show the editor in a frame. Expose this port on a private network only (for example `tailscale serve`), and the public address forwards only the main port (game, MCP, OAuth, `/invito`). The page's forms check that `Origin` matches the address it was opened at. Needs the game (`BIT4I_INSTANCE` or `BIT4I_SECRET`) and `BIT4I_PUBLIC_URL`. `0` picks a free port. |
+| `BIT4I_ADMIN_PORT` | The port of the admin listener, bound to 127.0.0.1 only; no default, and unset means no admin page at all. `/admin` and its POST routes are served only there: the main port answers 404 for them. The listener also serves the map editor at `/`: with the `/admin` login cookie `canEdit` is true there (never on the main port, even with the same cookie), browser writes must carry the listener's own `Origin`, without a session `/` redirects to the login, and no other site can show the editor in a frame. Expose this port on a private network only (for example `tailscale serve`), and the public address forwards only the main port (game, MCP, OAuth, `/invite`). The page's forms check that `Origin` matches the address it was opened at. Needs the game (`BIT4I_INSTANCE` or `BIT4I_SECRET`) and `BIT4I_PUBLIC_URL`. `0` picks a free port. |
 | `BIT4I_ADMIN_LOGINS` | Comma-separated Tailscale logins (case-insensitive) that are signed in to `/admin` and the map editor on the admin listener with no token. Read from the `Tailscale-User-Login` header that `tailscale serve` sets on proxied tailnet requests and strips from client requests ([Tailscale Serve, identity headers](https://tailscale.com/kb/1312/serve)); trusted only when the peer is loopback, and never on the main port. Unset: the token form at `/admin/login` signs in. Set: that form is off (404) and a login not in the list gets 403; the token stays valid as a bearer on `/api/*`. |
 | `BIT4I_ADMIN_TOKEN` | Signs in to `/admin` (as well as guarding map writes). Compared in constant time; 10 wrong tries in 15 minutes lock sign-in for everyone until the window passes. When the game is on (`BIT4I_INSTANCE`), the token is accepted as a bearer only on the admin listener (`/api/*` there, for `scripts/bit4i.mjs` with `BIT4I_URL` set to that address); the public port ignores it, so map writes and comments are reachable only through the admin address. |
 | `BIT4I_TV_STREAM_URL`, `BIT4I_TV_STREAM_TOKEN` | The MJPEG feed of a machine that films TV mode live (`scripts/tv-stream.mjs`) and the bearer token it expects. Set: `/tv` shows that feed full screen to an account made by a TV invite, and `/tv/stream` relays it to that account only (403 for any other); the TV invite lands on `/tv`. Unset, or any other account: `/tv` sends on to `/?tv=1`, the TV mode the page draws itself. |
-| `BIT4I_REQUIRE_INVITE` | `1`: the game page, `/api/*` and the models need a session from an invite ; others get a bilingual "you need an invite" page (401). Needs the game (`BIT4I_INSTANCE` or `BIT4I_SECRET`) and `BIT4I_PUBLIC_URL`, or the server refuses to start. Unset: nothing changes. `/invito`, `/invite`, `/admin`, the OAuth and `/.well-known` routes and `/mcp` stay open. |
+| `BIT4I_REQUIRE_INVITE` | `1`: the game page, `/api/*` and the models need a session from an invite ; others get a bilingual "you need an invite" page (401). Needs the game (`BIT4I_INSTANCE` or `BIT4I_SECRET`) and `BIT4I_PUBLIC_URL`, or the server refuses to start. Unset: nothing changes. `/invite`, `/admin`, the OAuth and `/.well-known` routes and `/mcp` stay open. |
 
 The admin page lists the accounts first (email, creation date, last sign-in, connected agent client, Buzz; a new
 sign-in link and revoke on each row), then the pending access requests, then the invites. It creates an invite
@@ -286,7 +286,7 @@ sign-in link and revoke on each row), then the pending access requests, then the
 revoked and expired ones are under History. Revoking an account also ends its browser session and every OAuth token.
 An invite is a random 256-bit token, single use;
 `auth.json` keeps only its SHA-256. The server also holds the tokens of the admin's own links in memory, so the
-admin page can copy an open one until the next restart; a link sent by mail is never shown there. Opening `/invito/<token>` (or `/invite/<token>`) asks for a display
+admin page can copy an open one until the next restart; a link sent by mail is never shown there. Opening `/invite/<token>` asks for a display
 name and, unless the invite was mailed to an approved requester, an email address (where sign-in links go; one that
 another account holds is refused), spends the invite and starts the same `__Host-owner` session as the email sign-in. Expired, used,
 revoked and unknown links all show the same page. Redemption is limited to 20 failed tries per address in 15 minutes.

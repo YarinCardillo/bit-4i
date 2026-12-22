@@ -1,5 +1,5 @@
 // A new person's whole path in one go, in Italian on a phone: log in page, access request, approval, mailed link, name,
-// /entra, an agent connected over OAuth and MCP, and the map with that agent on it. Each step asserts only what the
+// /join, an agent connected over OAuth and MCP, and the map with that agent on it. Each step asserts only what the
 // person needs to go on, so it fails when two pages stop fitting together.
 import { test, expect } from '@playwright/test';
 import { createHash, randomBytes } from 'node:crypto';
@@ -11,7 +11,7 @@ const EMAIL = 'mara@firm.test';
 const NAME = 'Mara Rossi';
 const FIRST_NAME = 'Mara';
 const AGENT_NAME = `Claude di ${FIRST_NAME}`;
-// /entra asks every 3 s; two rounds and a margin.
+// /join asks every 3 s; two rounds and a margin.
 const CONNECT_TIMEOUT_MS = 10_000;
 // Software drawing on a test server takes about 50 s to the first frame.
 const MAP_TIMEOUT_MS = 120_000;
@@ -119,15 +119,15 @@ test('NewUserPath_LogInPageToTheMapWithTheirAgent_InItalianOnAPhone', async ({ p
     await test.step('the approval mail links to the invite page: give a name', async () => {
       const [mail] = await server.mails();
       expect(mail.to).toEqual([EMAIL]);
-      const link = new RegExp(`${server.base}/invito/[\\w-]+`).exec(mail.text)?.[0];
+      const link = new RegExp(`${server.base}/invite/[\\w-]+`).exec(mail.text)?.[0];
       expect(link, 'the mail carries the invite link').toBeTruthy();
       await page.goto(link);
       await page.getByLabel('Il tuo nome').fill(NAME);
       await act(page.getByRole('button', { name: 'Entra' }));
-      await page.waitForURL(url => url.pathname === '/entra');
+      await page.waitForURL(url => url.pathname === '/join');
     });
 
-    await test.step('/entra: the address for the agent, then word that it is connected', async () => {
+    await test.step('/join: the address for the agent, then word that it is connected', async () => {
       await expect(page.getByRole('heading', { level: 1 })).toHaveText('Collega il tuo agente');
       await expect(page.getByRole('button', { name: 'Copia l’indirizzo' })).toBeEnabled();
       await expect(page.getByRole('status')).toHaveText('In attesa del tuo agente');

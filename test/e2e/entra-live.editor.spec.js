@@ -1,4 +1,4 @@
-// /entra follows the agent: the open page says when it connects and offers the map, and a returning person is welcomed back.
+// /join follows the agent: the open page says when it connects and offers the map, and a returning person is welcomed back.
 // Shots of every state go to BIT4I_ENTRA_SHOTS when set.
 import { test, expect } from '@playwright/test';
 import { createHash, randomBytes } from 'node:crypto';
@@ -56,7 +56,7 @@ test('Entra_AgentConnects_OpenPageSaysSoAndOffersTheMap_ThenAReturningLinkWelcom
     await other.getByLabel('Work email').fill('mara@firm.test');
     await other.getByRole('button', { name: 'Send link' }).click();
     await expect.poll(async () => (await server.mails()).length).toBe(1);
-    const link = new RegExp(`${server.base}/invito/[\\w-]+`).exec((await server.mails())[0].text)[0];
+    const link = new RegExp(`${server.base}/invite/[\\w-]+`).exec((await server.mails())[0].text)[0];
     // A browser that did not ask and says a machine drives it, like a mail scanner, is welcomed but not signed in.
     const scanner = await (await browser.newContext({ locale: 'en-US' })).newPage();
     await scanner.goto(link);

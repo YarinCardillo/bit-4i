@@ -39,7 +39,7 @@ for (const [name, size] of [['phone', { width: 390, height: 844 }], ['desktop', 
     await page.addInitScript(() => {
       window.EventSource = class { constructor() { queueMicrotask(() => this.onmessage({ data: JSON.stringify({ type: 'hello', rev: 0 }) })); } };
     });
-    await page.goto('/?debug&weather=clear&ora=23:30');
+    await page.goto('/?debug&weather=clear&hour=23:30');
     await expect(page.locator('.game-bubble')).toHaveText('Free donuts in the kitchen');
     await expect(page.locator('.game-name')).toHaveText(NAMES);
     const shown = await page.evaluate(() => {

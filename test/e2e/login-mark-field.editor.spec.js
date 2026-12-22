@@ -76,7 +76,7 @@ test('Type_OnThePhone_IsLargeEnoughToRead', async ({ page }) => {
 });
 
 test('DeadEnd_InvalidLink_HasTheBandsAndTheWayToTheMapUnderTheSentence', async ({ page }) => {
-  await page.goto(server.base + '/invito/not-a-real-token');
+  await page.goto(server.base + '/invite/not-a-real-token');
   await expect(page.locator('.mark-field canvas')).toBeVisible();
   const sentence = page.locator('.login-question');
   await expect(sentence).toHaveText('This link is not valid. Ask whoever invited you for a new one');
@@ -136,6 +136,6 @@ test('MarkField_ReducedMotion_IsStill', async ({ page }) => {
 });
 
 test('MarkField_Join_HasTheSameBackground', async ({ page }) => {
-  await page.goto(server.base + '/entra');
+  await page.goto(server.base + '/join');
   await expect(page.locator('.mark-field canvas')).toBeVisible();
 });
