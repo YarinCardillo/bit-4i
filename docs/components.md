@@ -77,6 +77,5 @@ A block names its model in its `model` field ([the list](../src/shared/furniture
 ## Figures
 
 - People (`characters.py`, `people.py`): `person.glb` and its three variants, with the clips for walking, sitting and talking.
-- Agent creatures (`creatures.py`): bear, bunny, cat, frog, in `public/models/creature/`. The page draws its agents as Sprouts (`src/scene/germoglio.js`, built in code), not from these files.
 - Agent figure families (`src/scene/figure-families.js`): the kinds of figure a player can pick.
 - An office's own models: `models/` of its folder, made by the scripts in its `tools/` ([reference](reference.md#the-office-folder)).

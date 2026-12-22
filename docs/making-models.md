@@ -95,8 +95,7 @@ Special parts keep their place in the map data, not in the mesh:
 
 The agents are the Sprouts (`germoglio` in code) of `src/scene/germoglio.js`: built from code, not from models. They keep the four
 species (`SPECIES`), the colours and the accessories of `src/shared/agent-look.js`. Their faces are drawn at art
-resolution by `src/scene/germoglio-face.js`, all in one mesh. The earlier figures (`src/scene/agent-figure.js` and
-`public/models/creature/`) are no longer used by the app.
+resolution by `src/scene/germoglio-face.js`, all in one mesh.
 
 ## 3. Check the look
 
